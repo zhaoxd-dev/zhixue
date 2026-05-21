@@ -92,21 +92,23 @@ export default function HomeworkListScreen() {
     try {
       const result = await uploadService.cropImage(pendingImageUrl, bbox)
       setShowRegionSelector(false)
+      setPendingImageUrl(null)
       await createHomeworkWithImage(result.url)
     } catch (err: any) {
       const detail = err?.response?.data?.detail || err?.response?.data || err?.message
       console.error('[CropImage] failed:', detail, 'status:', err?.response?.status)
-      setShowRegionSelector(false)
-      await createHomeworkWithImage(pendingImageUrl)
+      Alert.alert('裁剪失败', detail || '请重试')
+      // Do not close modal on error so user can try again or cancel
     } finally {
       setCropping(false)
     }
   }
 
   const handleUseFullImage = async () => {
+    const url = pendingImageUrl
     setShowRegionSelector(false)
-    if (pendingImageUrl) {
-      await createHomeworkWithImage(pendingImageUrl)
+    if (url) {
+      await createHomeworkWithImage(url)
     }
   }
 
@@ -168,7 +170,7 @@ export default function HomeworkListScreen() {
           visible={showRegionSelector}
           onDismiss={() => {
             setShowRegionSelector(false)
-            if (pendingImageUrl) createHomeworkWithImage(pendingImageUrl)
+            setPendingImageUrl(null)
           }}
           dismissable={false}
           contentContainerStyle={styles.modalWide}
@@ -179,7 +181,10 @@ export default function HomeworkListScreen() {
             imageUrl={pendingImageUrl || ''}
             onSelect={handleRegionSelect}
             onUseFullImage={handleUseFullImage}
-            onCancel={() => setShowRegionSelector(false)}
+            onCancel={() => {
+              setShowRegionSelector(false)
+              setPendingImageUrl(null)
+            }}
             loading={cropping}
           />
         </Modal>
