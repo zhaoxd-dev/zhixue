@@ -1,0 +1,4 @@
+D:/xiaodong/zx/code/mobile/android/app/.cxx/Debug/2e48t386/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
+D:/xiaodong/zx/code/mobile/android/app/.cxx/Debug/2e48t386/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
+D:/xiaodong/zx/code/mobile/android/app/.cxx/Debug/2e48t386/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
+D:/xiaodong/zx/code/mobile/android/app/.cxx/Debug/2e48t386/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir

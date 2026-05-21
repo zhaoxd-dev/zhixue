@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Build outputs
+android/app/build/
+android/build/
+ios/build/
+DerivedData/
+*.apk
+*.aab
+*.ipa
+
+# Metro / React Native
+.expo/
+*.jsbundle
+*.bundle
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Claude temporary files
+.claude/
+tmp/

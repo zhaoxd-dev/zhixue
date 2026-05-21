@@ -1,0 +1,109 @@
+{
+  "buildFiles": [
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-gesture-handler\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-image-picker\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-reanimated\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-safe-area-context\\android\\src\\main\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-screens\\android\\src\\main\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-share\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-svg\\android\\src\\main\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-vector-icons\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-webview\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native-worklets\\android\\build\\generated\\source\\codegen\\jni\\CMakeLists.txt",
+    "D:\\xiaodong\\zx\\code\\mobile\\node_modules\\react-native\\ReactAndroid\\cmake-utils\\default-app-setup\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\haiyi\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\.cxx\\Debug\\2e48t386\\x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\haiyi\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\.cxx\\Debug\\2e48t386\\x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "react_codegen_RNVectorIconsSpec::@479809fae146501fd34d": {
+      "artifactName": "react_codegen_RNVectorIconsSpec",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_rnreanimated::@8afabad14bfffa3f8b9a": {
+      "artifactName": "react_codegen_rnreanimated",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_safeareacontext::@7984cd80db47aa7b952a": {
+      "artifactName": "react_codegen_safeareacontext",
+      "abi": "x86_64",
+      "output": "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_safeareacontext.so",
+      "runtimeFiles": [
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\1c50bd473f95dfa25c59ea4ee2aadfa5\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.x86_64\\libfbjni.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\jsi\\libs\\android.x86_64\\libjsi.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\reactnative\\libs\\android.x86_64\\libreactnative.so"
+      ]
+    },
+    "react_codegen_rngesturehandler_codegen::@39f233abcd2c728bc6ec": {
+      "artifactName": "react_codegen_rngesturehandler_codegen",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_RNCWebViewSpec::@eb48929f9f7453740a6c": {
+      "artifactName": "react_codegen_RNCWebViewSpec",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_RNImagePickerSpec::@f66ee9a2efecfb28bee4": {
+      "artifactName": "react_codegen_RNImagePickerSpec",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_rnscreens::@25bcbd507e98d3a854ad": {
+      "artifactName": "react_codegen_rnscreens",
+      "abi": "x86_64",
+      "output": "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_rnscreens.so",
+      "runtimeFiles": [
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\reactnative\\libs\\android.x86_64\\libreactnative.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\jsi\\libs\\android.x86_64\\libjsi.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\1c50bd473f95dfa25c59ea4ee2aadfa5\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.x86_64\\libfbjni.so"
+      ]
+    },
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "artifactName": "appmodules",
+      "abi": "x86_64",
+      "output": "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libappmodules.so",
+      "runtimeFiles": [
+        "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_safeareacontext.so",
+        "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_rnscreens.so",
+        "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_rnsvg.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\1c50bd473f95dfa25c59ea4ee2aadfa5\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.x86_64\\libfbjni.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\jsi\\libs\\android.x86_64\\libjsi.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\reactnative\\libs\\android.x86_64\\libreactnative.so"
+      ]
+    },
+    "react_codegen_rnsvg::@4f40eb209d0c0b4a3b65": {
+      "artifactName": "react_codegen_rnsvg",
+      "abi": "x86_64",
+      "output": "D:\\xiaodong\\zx\\code\\mobile\\android\\app\\build\\intermediates\\cxx\\Debug\\2e48t386\\obj\\x86_64\\libreact_codegen_rnsvg.so",
+      "runtimeFiles": [
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\reactnative\\libs\\android.x86_64\\libreactnative.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\6224f9e49462f0b032cf6ff0ef7d7f19\\transformed\\react-android-0.85.3-debug\\prefab\\modules\\jsi\\libs\\android.x86_64\\libjsi.so",
+        "C:\\Users\\haiyi\\.gradle\\caches\\8.13\\transforms\\1c50bd473f95dfa25c59ea4ee2aadfa5\\transformed\\fbjni-0.7.0\\prefab\\modules\\fbjni\\libs\\android.x86_64\\libfbjni.so"
+      ]
+    },
+    "react_codegen_rnworklets::@68f58d84d4754f193387": {
+      "artifactName": "react_codegen_rnworklets",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    },
+    "react_codegen_RNShareSpec::@e6c4c2b5aedb2ea213b7": {
+      "artifactName": "react_codegen_RNShareSpec",
+      "abi": "x86_64",
+      "runtimeFiles": []
+    }
+  }
+}
