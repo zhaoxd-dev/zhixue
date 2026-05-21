@@ -35,6 +35,7 @@ export default function ErrorListScreen() {
   const [selectMode, setSelectMode] = useState(false)
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
   const [exporting, setExporting] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   const loadData = useCallback(async () => {
     if (!activeChild) return
@@ -118,6 +119,34 @@ export default function ErrorListScreen() {
     } finally {
       setExporting(false)
     }
+  }
+
+  const handleBatchDelete = async () => {
+    if (selectedIds.size === 0) return
+    Alert.alert(
+      '确认删除',
+      `确定要删除选中的 ${selectedIds.size} 条错题吗？`,
+      [
+        { text: '取消', style: 'cancel' },
+        {
+          text: '删除',
+          style: 'destructive',
+          onPress: async () => {
+            setDeleting(true)
+            try {
+              await errorBookService.batchDelete(Array.from(selectedIds))
+              setSelectMode(false)
+              setSelectedIds(new Set())
+              await loadData()
+            } catch (err: any) {
+              Alert.alert('删除失败', err.response?.data?.detail || err.message || '请稍后重试')
+            } finally {
+              setDeleting(false)
+            }
+          },
+        },
+      ]
+    )
   }
 
   const renderHeader = () => (
@@ -280,17 +309,30 @@ export default function ErrorListScreen() {
             {selectedIds.size === entries.length ? '取消全选' : '全选'}
           </Button>
           <Text style={styles.selectedCount}>{selectedIds.size} 项已选</Text>
-          <Button
-            mode="contained"
-            icon="file-pdf-box"
-            onPress={handleExportPdf}
-            loading={exporting}
-            disabled={selectedIds.size === 0 || exporting}
-            buttonColor={colors.primary}
-            compact
-          >
-            导出PDF
-          </Button>
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Button
+              mode="contained"
+              icon="delete"
+              onPress={handleBatchDelete}
+              loading={deleting}
+              disabled={selectedIds.size === 0 || deleting}
+              buttonColor={colors.danger}
+              compact
+            >
+              删除
+            </Button>
+            <Button
+              mode="contained"
+              icon="file-pdf-box"
+              onPress={handleExportPdf}
+              loading={exporting}
+              disabled={selectedIds.size === 0 || exporting}
+              buttonColor={colors.primary}
+              compact
+            >
+              导出PDF
+            </Button>
+          </View>
         </View>
       )}
     </View>

@@ -84,4 +84,13 @@ export const errorBookService = {
     })
     return data
   },
+
+  async remove(entryId: number): Promise<void> {
+    await api.delete(`/errorbook/${entryId}`)
+  },
+
+  async batchDelete(entryIds: number[]): Promise<{ deleted: number }> {
+    const { data } = await api.post('/errorbook/batch-delete', { entry_ids: entryIds })
+    return data
+  },
 }

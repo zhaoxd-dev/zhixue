@@ -35,6 +35,11 @@ export const homeworkService = {
     await api.delete(`/homework/${entryId}`)
   },
 
+  async batchDelete(entryIds: number[]): Promise<{ deleted: number }> {
+    const { data } = await api.post('/homework/batch-delete', { entry_ids: entryIds })
+    return data
+  },
+
   async analyze(entryId: number, modelId?: string): Promise<HomeworkEntry> {
     const { data } = await api.post(`/homework/${entryId}/analyze`, { model_id: modelId })
     return data

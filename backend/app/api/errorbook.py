@@ -555,6 +555,52 @@ async def list_error_book(
     return items
 
 
+@router.delete("/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_error_entry(
+    entry_id: int,
+    db: AsyncSession = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    _user=Depends(require_writable),
+):
+    """删除错题记录。"""
+    result = await db.execute(
+        select(ErrorBookEntry).where(ErrorBookEntry.id == entry_id)
+    )
+    entry = result.scalar_one_or_none()
+    if not entry:
+        raise HTTPException(status_code=404, detail="错题不存在")
+    await _verify_child_ownership(entry.child_id, user_id, db)
+    await db.delete(entry)
+    await db.commit()
+
+
+class BatchDeleteRequest(BaseModel):
+    entry_ids: list[int]
+
+
+@router.post("/batch-delete")
+async def batch_delete_error_entries(
+    data: BatchDeleteRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    _user=Depends(require_writable),
+):
+    """批量删除错题记录。"""
+    deleted = 0
+    for entry_id in data.entry_ids:
+        result = await db.execute(
+            select(ErrorBookEntry).where(ErrorBookEntry.id == entry_id)
+        )
+        entry = result.scalar_one_or_none()
+        if entry is None:
+            continue
+        await _verify_child_ownership(entry.child_id, user_id, db)
+        await db.delete(entry)
+        deleted += 1
+    await db.commit()
+    return {"deleted": deleted}
+
+
 @router.post("/batch-status")
 async def batch_update_status(
     data: BatchStatusUpdate,

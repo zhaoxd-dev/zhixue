@@ -261,6 +261,33 @@ async def delete_homework(
     await db.commit()
 
 
+class BatchDeleteRequest(BaseModel):
+    entry_ids: list[int]
+
+
+@router.post("/batch-delete")
+async def batch_delete_homework(
+    data: BatchDeleteRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    _user=Depends(require_writable),
+):
+    """批量删除作业记录。"""
+    deleted = 0
+    for entry_id in data.entry_ids:
+        result = await db.execute(
+            select(ErrorBookEntry).where(ErrorBookEntry.id == entry_id)
+        )
+        entry = result.scalar_one_or_none()
+        if entry is None:
+            continue
+        await _verify_child_ownership(entry.child_id, user_id, db)
+        await db.delete(entry)
+        deleted += 1
+    await db.commit()
+    return {"deleted": deleted}
+
+
 @router.post("/{entry_id}/analyze", response_model=HomeworkResponse)
 async def analyze_homework(
     entry_id: int,
