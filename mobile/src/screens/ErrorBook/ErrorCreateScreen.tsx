@@ -400,6 +400,7 @@ export default function ErrorCreateScreen() {
         <Modal
           visible={showRegionSelector}
           onDismiss={() => setShowRegionSelector(false)}
+          dismissable={false}
           contentContainerStyle={styles.modalWide}
         >
           <Text variant="titleMedium" style={styles.modalTitle}>选择题目区域</Text>
@@ -408,6 +409,7 @@ export default function ErrorCreateScreen() {
             imageUrl={originalImageUrl || ''}
             onSelect={handleRegionSelect}
             onUseFullImage={handleUseFullImage}
+            onCancel={() => setShowRegionSelector(false)}
             loading={cropping}
           />
         </Modal>

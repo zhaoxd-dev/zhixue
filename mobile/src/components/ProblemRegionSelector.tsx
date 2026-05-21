@@ -19,6 +19,7 @@ interface Props {
   initialBbox?: BBox  // optional initial selection (default: centered 50%)
   onSelect: (bbox: BBox) => void
   onUseFullImage: () => void
+  onCancel?: () => void
   loading?: boolean
 }
 
@@ -29,7 +30,7 @@ const MIN_BBOX_PERCENT = 5
 
 const DEFAULT_BBOX: BBox = { x: 10, y: 10, width: 80, height: 80 }
 
-export default function ProblemRegionSelector({ imageUrl, initialBbox, onSelect, onUseFullImage, loading }: Props) {
+export default function ProblemRegionSelector({ imageUrl, initialBbox, onSelect, onUseFullImage, onCancel, loading }: Props) {
   const [containerW, setContainerW] = useState(Dimensions.get('window').width - 48)
   const containerH = 360
   const [displayRect, setDisplayRect] = useState<Rect2D>({ x: 0, y: 0, width: 0, height: 0 })
@@ -258,6 +259,11 @@ export default function ProblemRegionSelector({ imageUrl, initialBbox, onSelect,
       </View>
 
       <View style={styles.actions}>
+        {onCancel && (
+          <Button mode="outlined" onPress={onCancel} style={styles.btn} textColor="#888">
+            取消
+          </Button>
+        )}
         <Button mode="outlined" onPress={onUseFullImage} style={styles.btn}>
           选择全部（原图）
         </Button>
