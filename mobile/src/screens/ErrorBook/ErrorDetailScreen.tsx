@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useLayoutEffect } from 'react'
 import { ScrollView, View, StyleSheet, Image, Text, Alert, TouchableOpacity } from 'react-native'
 import { Card, Text as PaperText, Button, Chip, Divider, TextInput, Portal, Modal, IconButton } from 'react-native-paper'
 import { useNavigation, useRoute } from '@react-navigation/native'
@@ -14,10 +14,40 @@ export default function ErrorDetailScreen() {
   const route = useRoute<any>()
   const navigation = useNavigation<any>()
   const [entry, setEntry] = useState<ErrorBookItem>(route.params?.entry)
+  const [loading, setLoading] = useState(false)
   const [editingReflection, setEditingReflection] = useState(false)
   const [reflectionText, setReflectionText] = useState(entry.stuck_points || '')
   const [kpPickerVisible, setKpPickerVisible] = useState(false)
   const [kpSearchResults, setKpSearchResults] = useState<KnowledgePoint[]>([])
+
+  // Set header with back button
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => (
+        <IconButton
+          icon="arrow-left"
+          size={24}
+          onPress={() => navigation.goBack()}
+        />
+      ),
+    })
+  }, [navigation])
+
+  // Load full entry data when coming from external navigation (e.g. knowledge graph)
+  // that only provides a partial entry object.
+  useEffect(() => {
+    const partial = route.params?.entry as ErrorBookItem | undefined
+    if (!partial?.id) return
+    // ErrorBookBrief from knowledge graph lacks created_at; full ErrorBookItem has it.
+    const needsFetch = !partial.created_at
+    if (!needsFetch) return
+
+    setLoading(true)
+    errorBookService.get(partial.id)
+      .then((full) => setEntry(full))
+      .catch(() => { /* keep partial data on error */ })
+      .finally(() => setLoading(false))
+  }, [route.params?.entry?.id])
   const [kpSearch, setKpSearch] = useState('')
 
   const renderMathText = (t: string) => {

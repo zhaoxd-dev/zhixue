@@ -13,6 +13,9 @@ import {
   forceManyBody,
   forceCenter,
   forceCollide,
+  forceRadial,
+  forceX,
+  forceY,
   SimulationNodeDatum,
   SimulationLinkDatum,
 } from 'd3-force'
@@ -27,6 +30,8 @@ interface SimNode extends SimulationNodeDatum {
   difficulty: number
   mastery_level: number
   radius: number
+  parent_id: string | null
+  children_count: number
 }
 
 interface SimLink extends SimulationLinkDatum<SimNode> {
@@ -59,6 +64,7 @@ const RELATION_COLORS: Record<string, string> = {
   prerequisite: '#f59e0b',
   extension: '#6366f1',
   parallel: '#10b981',
+  parent_child: '#94a3b8', // Gray color for parent-child hierarchy
 }
 
 const MIN_RADIUS = 18
@@ -234,15 +240,33 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
 
     const nodeMap = new Map(nodes.map((n) => [n.id, n]))
 
-    const sNodes: SimNode[] = nodes.map((n) => ({
-      id: n.id,
-      label: n.label,
-      subject: n.subject,
-      grade: n.grade,
-      difficulty: n.difficulty,
-      mastery_level: n.mastery_level,
-      radius: MIN_RADIUS + (n.difficulty / 5) * (MAX_RADIUS - MIN_RADIUS),
-    }))
+    const sNodes: SimNode[] = nodes.map((n) => {
+      // Parent nodes have children, child nodes have parent_id
+      // Root nodes (no parent, may have children) get full size
+      // Child nodes (has parent) get smaller size
+      const isChild = n.parent_id !== null && n.parent_id !== undefined
+      const isParent = n.children_count > 0
+
+      // Calculate radius:
+      // - Child nodes: smaller (0.7x)
+      // - Parent/Root nodes: normal size based on difficulty
+      let radius = MIN_RADIUS + (n.difficulty / 5) * (MAX_RADIUS - MIN_RADIUS)
+      if (isChild && !isParent) {
+        radius = MIN_RADIUS + (n.difficulty / 5) * (MAX_RADIUS - MIN_RADIUS) * 0.7
+      }
+
+      return {
+        id: n.id,
+        label: n.label,
+        subject: n.subject,
+        grade: n.grade,
+        difficulty: n.difficulty,
+        mastery_level: n.mastery_level,
+        radius,
+        parent_id: n.parent_id ? String(n.parent_id) : null,
+        children_count: n.children_count,
+      }
+    })
 
     const sLinks: SimLink[] = edges
       .filter((e) => nodeMap.has(e.source) && nodeMap.has(e.target))
@@ -253,19 +277,68 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
         relation_type: e.relation_type,
       }))
 
+    // Add parent-child links for hierarchical layout
+    nodes.forEach((n) => {
+      if (n.parent_id && nodeMap.has(String(n.parent_id))) {
+        const parentId = String(n.parent_id)
+        const linkId = `parent-${parentId}-${n.id}`
+        // Avoid duplicate links
+        if (!sLinks.find((l) => l.source === parentId && l.target === n.id)) {
+          sLinks.push({
+            id: linkId,
+            source: parentId,
+            target: n.id,
+            relation_type: 'parent_child',
+          })
+        }
+      }
+    })
+
+    // Build a map of parent to children for radial layout
+    const parentToChildren: Record<string, string[]> = {}
+    nodes.forEach((n) => {
+      if (n.parent_id) {
+        const pid = String(n.parent_id)
+        if (!parentToChildren[pid]) parentToChildren[pid] = []
+        parentToChildren[pid].push(n.id)
+      }
+    })
+
     const simulation = forceSimulation<SimNode>(sNodes)
       .force(
         'link',
         forceLink<SimNode, SimLink>(sLinks)
           .id((d) => d.id)
-          .distance(80)
+          .distance((d) => {
+            // Parent-child links are shorter to keep families together
+            const link = d as SimLink
+            return link.relation_type === 'parent_child' ? 40 : 120
+          })
+          .strength((d) => {
+            // Parent-child links are stronger
+            const link = d as SimLink
+            return link.relation_type === 'parent_child' ? 2 : 0.3
+          })
       )
-      .force('charge', forceManyBody().strength(-200))
+      .force('charge', forceManyBody().strength((d) => {
+        // Nodes with parents repel less (stay closer to family)
+        const node = d as SimNode
+        if (node.parent_id) return -100
+        if (node.children_count > 0) return -300
+        return -200
+      }))
       .force('center', forceCenter(dimensions.width / 2, dimensions.height / 2))
-      .force('collide', forceCollide<SimNode>().radius((d) => d.radius + 6))
+      .force('collide', forceCollide<SimNode>().radius((d) => d.radius + 12).strength(1))
+      .force('radial', forceRadial((d) => {
+        // Child nodes are placed at a specific radius from their parent
+        const node = d as SimNode
+        if (node.parent_id) return 80
+        return 0
+      }, dimensions.width / 2, dimensions.height / 2).strength(0.3))
       .stop()
 
-    const ticks = Math.min(150, 30 + nodes.length * 2)
+    // More ticks for better convergence
+    const ticks = Math.min(400, 80 + nodes.length * 4)
     for (let i = 0; i < ticks; i++) simulation.tick()
 
     setSimNodes([...sNodes])
@@ -376,6 +449,10 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                 const masteryFrac = node.mastery_level / 5
                 const ringColor = masteryFrac >= 0.8 ? '#52c41a' : masteryFrac >= 0.4 ? '#faad14' : '#d1d5db'
 
+                // Visual distinction for child nodes
+                const isChild = node.parent_id !== null
+                const isParent = node.children_count > 0
+
                 return (
                   <React.Fragment key={node.id}>
                     {isFocused && (
@@ -397,6 +474,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                       strokeOpacity={0.7}
                       opacity={opacity}
                     />
+                    {/* Main node circle - child nodes get dashed border */}
                     <Circle
                       cx={node.x}
                       cy={node.y}
@@ -405,7 +483,18 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                       stroke={strokeColor}
                       strokeWidth={strokeWidth}
                       opacity={opacity}
+                      strokeDasharray={isChild ? "4,2" : undefined}
                     />
+                    {/* Parent indicator - small dot at bottom */}
+                    {isParent && (
+                      <Circle
+                        cx={node.x}
+                        cy={node.y! + node.radius - 4}
+                        r={3}
+                        fill="#fff"
+                        opacity={opacity * 0.8}
+                      />
+                    )}
                     <SvgText
                       x={node.x}
                       y={node.y! + 1}
@@ -413,7 +502,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                       fill="#fff"
                       textAnchor="middle"
                       alignmentBaseline="central"
-                      fontWeight="600"
+                      fontWeight={isParent ? "700" : "600"}
                       opacity={opacity}
                     >
                       {node.label.length > 4 ? node.label.slice(0, 4) + '…' : node.label}

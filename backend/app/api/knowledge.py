@@ -1,4 +1,6 @@
 from typing import List, Optional
+import logging
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
@@ -26,8 +28,96 @@ from app.schemas.schemas import (
     MasteryWithKnowledge,
 )
 
-router = APIRouter()
+logger = logging.getLogger(__name__)
 
+
+def latex_to_unicode(text: str) -> str:
+    """将 LaTeX 数学符号转换为 Unicode"""
+    # 希腊字母
+    greek = {
+        'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'delta': 'δ', 'epsilon': 'ε',
+        'zeta': 'ζ', 'eta': 'η', 'theta': 'θ', 'iota': 'ι', 'kappa': 'κ',
+        'lambda': 'λ', 'mu': 'μ', 'nu': 'ν', 'xi': 'ξ', 'omicron': 'ο',
+        'pi': 'π', 'rho': 'ρ', 'sigma': 'σ', 'tau': 'τ', 'upsilon': 'υ',
+        'phi': 'φ', 'chi': 'χ', 'psi': 'ψ', 'omega': 'ω',
+        'Alpha': 'Α', 'Beta': 'Β', 'Gamma': 'Γ', 'Delta': 'Δ', 'Epsilon': 'Ε',
+        'Zeta': 'Ζ', 'Eta': 'Η', 'Theta': 'Θ', 'Iota': 'Ι', 'Kappa': 'Κ',
+        'Lambda': 'Λ', 'Mu': 'Μ', 'Nu': 'Ν', 'Xi': 'Ξ', 'Omicron': 'Ο',
+        'Pi': 'Π', 'Rho': 'Ρ', 'Sigma': 'Σ', 'Tau': 'Τ', 'Upsilon': 'Υ',
+        'Phi': 'Φ', 'Chi': 'Χ', 'Psi': 'Ψ', 'Omega': 'Ω',
+    }
+
+    # 上标数字
+    superscripts = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+                    '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+                    '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾',
+                    'n': 'ⁿ', 'i': 'ⁱ'}
+
+    # 下标数字
+    subscripts = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+                  '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+                  '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎'}
+
+    # 常见数学符号
+    symbols = {
+        'sqrt': '√', 'pm': '±', 'times': '×', 'div': '÷', 'cdot': '·',
+        'infty': '∞', 'neq': '≠', 'leq': '≤', 'geq': '≥', 'approx': '≈',
+        'equiv': '≡', 'sim': '∼', 'propto': '∝', 'in': '∈', 'notin': '∉',
+        'subset': '⊂', 'supset': '⊃', 'cup': '∪', 'cap': '∩',
+        'forall': '∀', 'exists': '∃', 'nexists': '∄', 'emptyset': '∅',
+        'nabla': '∇', 'partial': '∂', 'int': '∫', 'iint': '∬', 'iiint': '∭',
+        'oint': '∮', 'sum': '∑', 'prod': '∏', 'coprod': '∐',
+        'rightarrow': '→', 'leftarrow': '←', 'Rightarrow': '⇒', 'Leftarrow': '⇐',
+        'leftrightarrow': '↔', 'Leftrightarrow': '⇔', 'mapsto': '↦',
+        'angle': '∠', 'perp': '⊥', 'parallel': '∥', 'triangle': '△',
+        'square': '□', 'circ': '○', 'deg': '°', 'prime': '′', 'Prime': '″',
+        'hbar': 'ℏ', 'ell': 'ℓ', 'Re': 'ℜ', 'Im': 'ℑ', 'aleph': 'ℵ',
+        'Delta': 'Δ',  # 三角形或判别式
+    }
+
+    result = text
+
+    # 处理 \frac{a}{b} -> a/b
+    result = re.sub(r'\\frac\{([^}]+)\}\{([^}]+)\}', r'(\1)/(\2)', result)
+
+    # 处理 \sqrt{x} -> √x
+    result = re.sub(r'\\sqrt\{([^}]+)\}', r'√(\1)', result)
+    result = re.sub(r'\\sqrt(\w)', r'√\1', result)
+
+    # 处理上标 ^n
+    def replace_superscript(match):
+        content = match.group(1)
+        if content.startswith('{') and content.endswith('}'):
+            content = content[1:-1]
+        # 转换每个字符
+        return ''.join(superscripts.get(c, c) for c in content)
+    result = re.sub(r'\^(\w|\{[^}]+\})', replace_superscript, result)
+
+    # 处理下标 _n
+    def replace_subscript(match):
+        content = match.group(1)
+        if content.startswith('{') and content.endswith('}'):
+            content = content[1:-1]
+        return ''.join(subscripts.get(c, c) for c in content)
+    result = re.sub(r'_(\w|\{[^}]+\})', replace_subscript, result)
+
+    # 处理 \command 形式的符号
+    for cmd, sym in {**greek, **symbols}.items():
+        result = re.sub(r'\\' + cmd + r'(?![a-zA-Z])', sym, result)
+
+    # 移除多余的空格和花括号
+    result = result.replace('{', '').replace('}', '')
+    result = re.sub(r'\s+', ' ', result).strip()
+
+    return result
+
+
+def convert_formulas_to_unicode(formulas: list[str]) -> list[str]:
+    """将公式列表中的 LaTeX 转换为 Unicode"""
+    return [latex_to_unicode(f) for f in formulas]
+
+
+router = APIRouter()
 
 # ====================== Knowledge Points ======================
 
@@ -661,6 +751,7 @@ async def get_knowledge_graph(
             children_count=children_count_map.get(p.id, 0),
             error_count=error_count_map.get(p.id, 0),
             content=p.content,
+            formulas=getattr(p, 'formulas', None),
         )
         for p in points
     ]
@@ -721,6 +812,7 @@ async def get_knowledge_graph(
                     children_count=children_count_map.get(p.id, 0),
                     error_count=error_count_map.get(p.id, 0),
                     content=p.content,
+                    formulas=getattr(p, 'formulas', None),
                 )
             )
 
@@ -854,6 +946,12 @@ class RecognizedPoint(BaseModel):
     matched_point_id: Optional[int] = None
     confidence: float = 0.0
     is_new: bool = False
+    children: List['RecognizedPoint'] = Field(default_factory=list)  # Hierarchical structure
+    formulas: List[str] = Field(default_factory=list)  # Unicode math formulas
+
+    class Config:
+        # Allow recursive model
+        arbitrary_types_allowed = True
 
 
 class RecognizeImageResponse(BaseModel):
@@ -885,34 +983,89 @@ async def recognize_image_knowledge(
                 url.lstrip("/"),
             )
             if os.path.isfile(file_path):
-                with open(file_path, "rb") as f:
-                    b64 = base64.b64encode(f.read()).decode()
-                ext = os.path.splitext(file_path)[1].lower().lstrip(".")
-                mime = {"jpg": "jpeg", "jpeg": "jpeg", "png": "png", "gif": "gif", "webp": "webp"}.get(ext, "jpeg")
-                resolved_urls.append(f"data:image/{mime};base64,{b64}")
+                file_size = os.path.getsize(file_path)
+                logger.info(f"[recognize-image] Reading image file: {file_path}, size={file_size/1024:.1f}KB")
+
+                # 如果图片大于 1MB，压缩处理
+                if file_size > 1024 * 1024:
+                    try:
+                        from PIL import Image
+                        import io
+
+                        img = Image.open(file_path)
+                        # 转换为 RGB（去除 alpha 通道）
+                        if img.mode in ('RGBA', 'P'):
+                            img = img.convert('RGB')
+
+                        # 计算缩放比例，目标大小 1MB 左右
+                        # JPEG 压缩率大约 10:1，所以目标像素约为 1MB * 10 * 1024 / 3 (RGB) ≈ 300万像素
+                        max_pixels = 3_000_000
+                        current_pixels = img.width * img.height
+                        if current_pixels > max_pixels:
+                            ratio = (max_pixels / current_pixels) ** 0.5
+                            new_size = (int(img.width * ratio), int(img.height * ratio))
+                            img = img.resize(new_size, Image.LANCZOS)
+                            logger.info(f"[recognize-image] Image resized to {new_size}")
+
+                        # 保存为 JPEG，质量 85
+                        buffer = io.BytesIO()
+                        img.save(buffer, format='JPEG', quality=85, optimize=True)
+                        b64 = base64.b64encode(buffer.getvalue()).decode()
+                        logger.info(f"[recognize-image] Image compressed: original={file_size/1024:.1f}KB, compressed={len(buffer.getvalue())/1024:.1f}KB")
+                    except Exception as e:
+                        logger.warning(f"[recognize-image] Image compression failed: {e}, using original")
+                        with open(file_path, "rb") as f:
+                            b64 = base64.b64encode(f.read()).decode()
+                else:
+                    with open(file_path, "rb") as f:
+                        b64 = base64.b64encode(f.read()).decode()
+
+                resolved_urls.append(f"data:image/jpeg;base64,{b64}")
+                logger.info(f"[recognize-image] Image converted to base64, data_uri_length={len(resolved_urls[-1])}")
             else:
+                logger.warning(f"[recognize-image] Image file not found: {file_path}")
                 resolved_urls.append(url)
         else:
             resolved_urls.append(url)
 
     subject_hint = f" (科目: {data.subject})" if data.subject else ""
-    prompt = f"""请仔细分析这张图片{subject_hint}, 识别其中涉及的所有知识点。
+    prompt = f"""请仔细分析这张图片{subject_hint}, 识别其中涉及的所有知识点及其层级关系。
 
-请以JSON数组格式返回, 每个元素包含:
+请以JSON数组格式返回, 支持嵌套结构表示知识点层级。每个元素包含:
 - "title": 知识点名称 (简洁准确)
 - "confidence": 置信度 (0-1)
+- "children": 子知识点数组 (可选, 表示该知识点包含的子知识点)
+- "formulas": 相关公式数组 (可选, 使用Unicode数学符号, 如 "x² + y² = 1", "√2", "π" 等)
+
+层级示例:
+- 父知识点: "一元二次方程", 子知识点: ["判别式", "求根公式"]
+- 父知识点: "平面几何", 子知识点: ["三角形", "四边形"], 其中"三角形"又有子知识点: ["等边三角形", "直角三角形"]
 
 只返回JSON数组, 不要其他文字。示例:
-[{{"title": "二次方程求解", "confidence": 0.9}}, {{"title": "因式分解", "confidence": 0.7}}]"""
+[
+  {{
+    "title": "一元二次方程",
+    "confidence": 0.95,
+    "formulas": ["ax² + bx + c = 0", "x = (-b ± √(b²-4ac)) / 2a"],
+    "children": [
+      {{"title": "判别式", "confidence": 0.92, "formulas": ["Δ = b² - 4ac"]}},
+      {{"title": "求根公式", "confidence": 0.88}}
+    ]
+  }},
+  {{"title": "因式分解", "confidence": 0.85, "formulas": ["a² - b² = (a+b)(a-b)"]}}
+]"""
 
     try:
+        logger.info(f"[recognize-image] Starting AI call with model_id={data.model_id}, image_url={data.image_url[:50]}...")
         ai_response = await call_llm_multimodal(
             system_prompt="你是一个K-12教育知识点识别专家。请从图片中识别涉及的知识点。",
             text_content=prompt,
             image_urls=resolved_urls,
             model_full_id=data.model_id,
         )
-    except Exception:
+        logger.info(f"[recognize-image] AI call completed, response length={len(ai_response) if ai_response else 0}")
+    except Exception as e:
+        logger.error(f"[recognize-image] AI call failed: {type(e).__name__}: {str(e)}", exc_info=True)
         return RecognizeImageResponse(recognized=[], raw_text="AI服务暂不可用")
 
     # 解析AI返回的JSON
@@ -939,27 +1092,43 @@ async def recognize_image_knowledge(
     existing_result = await db.execute(existing_stmt)
     existing_points = existing_result.all()
 
-    # 简单模糊匹配
-    recognized: list[RecognizedPoint] = []
-    for item in recognized_names:
-        title = item.get("title", "")
-        confidence = item.get("confidence", 0.5)
-        if not title:
-            continue
+    # Recursive function to process recognized points with hierarchy
+    def process_recognized(items: list[dict], parent_title: str = "") -> list[RecognizedPoint]:
+        results: list[RecognizedPoint] = []
+        for item in items:
+            title = item.get("title", "")
+            confidence = item.get("confidence", 0.5)
+            if not title:
+                continue
 
-        # 尝试精确匹配或包含匹配
-        matched_id = None
-        for ep in existing_points:
-            if ep.title == title or title in ep.title or ep.title in title:
-                matched_id = ep.id
-                break
+            # Try exact or partial match with existing points
+            matched_id = None
+            for ep in existing_points:
+                if ep.title == title or title in ep.title or ep.title in title:
+                    matched_id = ep.id
+                    break
 
-        recognized.append(RecognizedPoint(
-            title=title,
-            matched_point_id=matched_id,
-            confidence=confidence,
-            is_new=matched_id is None,
-        ))
+            # Process children recursively
+            children_items = item.get("children", [])
+            children = process_recognized(children_items, title) if isinstance(children_items, list) else []
+
+            # Get formulas (list of unicode strings) and convert LaTeX to Unicode
+            formulas = item.get("formulas", [])
+            if not isinstance(formulas, list):
+                formulas = []
+            formulas = [latex_to_unicode(f) for f in formulas]
+
+            results.append(RecognizedPoint(
+                title=title,
+                matched_point_id=matched_id,
+                confidence=confidence,
+                is_new=matched_id is None,
+                children=children,
+                formulas=formulas,
+            ))
+        return results
+
+    recognized = process_recognized(recognized_names)
 
     return RecognizeImageResponse(recognized=recognized, raw_text=raw_text)
 

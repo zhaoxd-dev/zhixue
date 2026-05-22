@@ -109,6 +109,17 @@ export default function MainTabs() {
           tabBarLabel: '错题本',
           tabBarIcon: ({ color, size }) => <Icon name="book-alert" size={size} color={color} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: () => {
+            const state = navigation.getState()
+            const errorBookRoute = state.routes.find((r: any) => r.name === 'ErrorBookTab')
+            const errorBookState = errorBookRoute?.state
+            // If currently on a deeper screen (e.g. ErrorDetail), reset to ErrorList
+            if (errorBookState && errorBookState.index > 0) {
+              navigation.navigate('ErrorBookTab', { screen: 'ErrorList' })
+            }
+          },
+        })}
       />
       <Tab.Screen
         name="ProfileTab"

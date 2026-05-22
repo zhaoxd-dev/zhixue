@@ -91,6 +91,7 @@ class KnowledgePoint(Base):
     difficulty: Mapped[int] = mapped_column(Integer, default=1) # 1-5
     source: Mapped[str] = mapped_column(String(20), default=KnowledgeSource.CURRICULUM.value)
     tags: Mapped[Optional[dict]] = mapped_column(JSON, default=list)
+    formulas: Mapped[Optional[list]] = mapped_column(JSON, default=list)  # Unicode math formulas
     parent_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("knowledge_points.id", ondelete="SET NULL"), nullable=True
     )

@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react'
-import { View, StyleSheet, Alert, ScrollView, TouchableOpacity } from 'react-native'
+import { View, StyleSheet, Alert, ScrollView, TouchableOpacity, TouchableWithoutFeedback, Keyboard } from 'react-native'
 import {
   Text,
   Chip,
@@ -25,6 +25,7 @@ import { colors, spacing } from '../../theme'
 import type { KnowledgeGraph, GraphNode, RecognizedPoint, ErrorBookItem, ErrorBookBrief } from '../../types'
 import { SUBJECTS, GRADE_LABELS } from '../../types'
 import ForceGraph from './ForceGraph'
+import FormulaInput from '../../components/FormulaInput'
 
 type OperationType = 'create' | 'edit' | 'connect' | 'delete' | 'recognize' | null
 
@@ -59,9 +60,14 @@ export default function KnowledgeGraphScreen() {
 
   // Recognize state
   const [recognizeResults, setRecognizeResults] = useState<RecognizedPoint[]>([])
-  const [recognizeSelected, setRecognizeSelected] = useState<Set<number>>(new Set())
-  const [recognizeEdited, setRecognizeEdited] = useState<Record<number, string>>({})
+  const [recognizeSelected, setRecognizeSelected] = useState<Set<string>>(new Set())  // Use path like "0-1-2"
+  const [recognizeEdited, setRecognizeEdited] = useState<Record<string, string>>({})  // path -> title
+  const [recognizeFormulas, setRecognizeFormulas] = useState<Record<string, string[]>>({})  // path -> formulas
+  const [recognizeExpanded, setRecognizeExpanded] = useState<Set<string>>(new Set())  // expanded nodes
   const [recognizeBusy, setRecognizeBusy] = useState(false)
+
+  // Create/Edit form state with formulas
+  const [formFormulas, setFormFormulas] = useState<string[]>([])
 
   // Error book picker state
   const [errorEntries, setErrorEntries] = useState<ErrorBookItem[]>([])
@@ -139,6 +145,7 @@ export default function KnowledgeGraphScreen() {
     setFormTitle('')
     setFormSubject('math')
     setFormDifficulty(3)
+    setFormFormulas([])
   }
 
   const openEdit = () => {
@@ -148,6 +155,7 @@ export default function KnowledgeGraphScreen() {
     setFormSubject(selectedNode.subject)
     setFormDifficulty(selectedNode.difficulty)
     setFormContent(selectedNode.content || '')
+    setFormFormulas(selectedNode.formulas || [])
   }
 
   const handleSave = async () => {
@@ -160,6 +168,7 @@ export default function KnowledgeGraphScreen() {
           difficulty: formDifficulty,
           subject: formSubject,
           content: formContent.trim() || undefined,
+          formulas: formFormulas.filter(f => f.trim()),
         })
       } else {
         await knowledgeService.createPoint({
@@ -168,9 +177,11 @@ export default function KnowledgeGraphScreen() {
           title: formTitle.trim(),
           difficulty: formDifficulty,
           parent_id: selectedNode ? Number(selectedNode.id) : undefined,
+          formulas: formFormulas.filter(f => f.trim()),
         })
       }
       setFormTitle('')
+      setFormFormulas([])
       setOperationType(null)
       loadGraph()
     } catch (err: any) {
@@ -198,6 +209,94 @@ export default function KnowledgeGraphScreen() {
   }
 
   // ============ Connect ============
+
+  // Recursive render for recognition tree
+  const renderRecognizeTree = (items: RecognizedPoint[], prefix: string = '', depth: number = 0): React.ReactNode => {
+    return items.map((item, idx) => {
+      const path = prefix ? `${prefix}-${idx}` : String(idx)
+      const isExpanded = recognizeExpanded.has(path)
+      const hasChildren = item.children && item.children.length > 0
+      const formulas = recognizeFormulas[path] || item.formulas || []
+
+      return (
+        <View key={path}>
+          <View style={[styles.recognizeItem, { marginLeft: depth * 20 }]}>
+            <Checkbox
+              status={recognizeSelected.has(path) ? 'checked' : 'unchecked'}
+              onPress={() => toggleRecognizeSelect(path)}
+            />
+            <View style={styles.recognizeContent}>
+              <View style={styles.recognizeRow}>
+                {hasChildren && (
+                  <IconButton
+                    icon={isExpanded ? 'chevron-down' : 'chevron-right'}
+                    size={20}
+                    onPress={() => toggleRecognizeExpanded(path)}
+                    style={styles.expandButton}
+                  />
+                )}
+                <TextInput
+                  value={recognizeEdited[path] ?? item.title}
+                  onChangeText={(t) => updateRecognizeTitle(path, t)}
+                  mode="outlined"
+                  dense
+                  style={[styles.recognizeInput, { flex: 1 }]}
+                />
+              </View>
+              <View style={styles.recognizeMeta}>
+                <Text style={styles.infoText}>置信度 {(item.confidence * 100).toFixed(0)}%</Text>
+                {item.is_new ? (
+                  <Chip compact textStyle={{ fontSize: 10 }} style={{ backgroundColor: '#fef3c7' }}>新知识点</Chip>
+                ) : (
+                  <Chip compact textStyle={{ fontSize: 10 }} style={{ backgroundColor: '#dcfce7' }}>已存在</Chip>
+                )}
+                {formulas.length > 0 && (
+                  <Chip compact textStyle={{ fontSize: 10 }} style={{ backgroundColor: '#e0f2fe' }}>
+                    {formulas.length}个公式
+                  </Chip>
+                )}
+              </View>
+              {/* Formula editing */}
+              {isExpanded && (
+                <View style={styles.formulaSection}>
+                  <Text style={styles.formulaLabel}>相关公式:</Text>
+                  {formulas.map((formula, fidx) => (
+                    <View key={fidx} style={styles.formulaRow}>
+                      <FormulaInput
+                        value={formula}
+                        onChangeText={(text) => {
+                          const newFormulas = [...formulas]
+                          newFormulas[fidx] = text
+                          updateRecognizeFormulas(path, newFormulas)
+                        }}
+                      />
+                      <IconButton
+                        icon="delete"
+                        size={20}
+                        onPress={() => {
+                          const newFormulas = formulas.filter((_, i) => i !== fidx)
+                          updateRecognizeFormulas(path, newFormulas)
+                        }}
+                      />
+                    </View>
+                  ))}
+                  <Button
+                    mode="outlined"
+                    onPress={() => updateRecognizeFormulas(path, [...formulas, ''])}
+                    style={styles.addFormulaBtn}
+                  >
+                    + 添加公式
+                  </Button>
+                </View>
+              )}
+            </View>
+          </View>
+          {/* Render children */}
+          {hasChildren && isExpanded && renderRecognizeTree(item.children!, path, depth + 1)}
+        </View>
+      )
+    })
+  }
 
   const openConnect = () => {
     setOperationType('connect')
@@ -294,8 +393,20 @@ export default function KnowledgeGraphScreen() {
           filterSubject,
         )
         setRecognizeResults(result.recognized)
-        setRecognizeSelected(new Set(result.recognized.map((_, i) => i)))
+        // Initialize selection with all root items (using path "0", "1", etc.)
+        const allPaths = new Set<string>()
+        const collectPaths = (items: RecognizedPoint[], prefix: string = '') => {
+          items.forEach((_, i) => {
+            const path = prefix ? `${prefix}-${i}` : String(i)
+            allPaths.add(path)
+            if (_.children) collectPaths(_.children, path)
+          })
+        }
+        collectPaths(result.recognized)
+        setRecognizeSelected(allPaths)
         setRecognizeEdited({})
+        setRecognizeFormulas({})
+        setRecognizeExpanded(new Set())
         setOperationType('recognize')
       } catch (err: any) {
         Alert.alert('识别失败', err.response?.data?.detail || err.message || '请稍后重试')
@@ -305,45 +416,134 @@ export default function KnowledgeGraphScreen() {
     })
   }
 
-  const toggleRecognizeSelect = (idx: number) => {
+  // Toggle selection for a node and all its children
+  const toggleRecognizeSelect = (path: string) => {
     setRecognizeSelected((prev) => {
       const next = new Set(prev)
-      if (next.has(idx)) next.delete(idx)
-      else next.add(idx)
+      const isSelected = next.has(path)
+
+      // Toggle this node
+      if (isSelected) {
+        next.delete(path)
+      } else {
+        next.add(path)
+      }
+
+      // Also toggle all descendants
+      const toggleDescendants = (items: RecognizedPoint[], currentPath: string) => {
+        items.forEach((_, i) => {
+          const childPath = `${currentPath}-${i}`
+          if (isSelected) {
+            next.delete(childPath)
+          } else {
+            next.add(childPath)
+          }
+          if (_.children) toggleDescendants(_.children, childPath)
+        })
+      }
+
+      // Find the item at this path and toggle its children
+      const findAndToggle = (items: RecognizedPoint[], currentPath: string, targetPath: string): boolean => {
+        if (currentPath === targetPath) {
+          if (items) toggleDescendants(items, currentPath)
+          return true
+        }
+        for (let i = 0; i < items.length; i++) {
+          const childPath = currentPath ? `${currentPath}-${i}` : String(i)
+          if (findAndToggle(items[i].children || [], childPath, targetPath)) {
+            return true
+          }
+        }
+        return false
+      }
+
+      findAndToggle(recognizeResults, '', path)
       return next
     })
   }
 
-  const updateRecognizeTitle = (idx: number, title: string) => {
-    setRecognizeEdited((prev) => ({ ...prev, [idx]: title }))
+  const updateRecognizeTitle = (path: string, title: string) => {
+    setRecognizeEdited((prev) => ({ ...prev, [path]: title }))
+  }
+
+  const updateRecognizeFormulas = (path: string, formulas: string[]) => {
+    setRecognizeFormulas((prev) => ({ ...prev, [path]: formulas }))
+  }
+
+  const toggleRecognizeExpanded = (path: string) => {
+    setRecognizeExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(path)) next.delete(path)
+      else next.add(path)
+      return next
+    })
+  }
+
+  // Recursive function to add recognized points with hierarchy
+  const addRecognizedRecursive = async (
+    items: RecognizedPoint[],
+    parentId: number | null = null,
+    prefix: string = ''
+  ): Promise<void> => {
+    if (!activeChild) return
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i]
+      const path = prefix ? `${prefix}-${i}` : String(i)
+
+      // Skip if not selected
+      if (!recognizeSelected.has(path)) continue
+
+      const title = recognizeEdited[path] || item.title
+      const formulas = recognizeFormulas[path] || item.formulas || []
+
+      let createdId: number | null = null
+
+      if (item.is_new) {
+        // Create new point
+        const result = await knowledgeService.createPoint({
+          subject: filterSubject || 'other',
+          grade: activeChild.grade || 7,
+          title,
+          difficulty: 3,
+          parent_id: parentId,
+          formulas,
+        })
+        createdId = result.id
+      } else if (item.matched_point_id) {
+        // Update existing point with formulas if provided
+        createdId = item.matched_point_id
+        if (formulas.length > 0) {
+          try {
+            await knowledgeService.updatePoint(createdId, { formulas })
+          } catch {
+            // Ignore update errors
+          }
+        }
+      }
+
+      // Recursively add children
+      if (item.children && createdId) {
+        await addRecognizedRecursive(item.children, createdId, path)
+      }
+    }
   }
 
   const handleAddRecognized = async () => {
     if (!activeChild) return
-    const toAdd = recognizeResults
-      .map((r, i) => ({ ...r, _idx: i }))
-      .filter((r) => recognizeSelected.has(r._idx))
 
-    if (toAdd.length === 0) {
+    if (recognizeSelected.size === 0) {
       setOperationType(null)
       return
     }
 
     try {
-      for (const item of toAdd) {
-        const title = recognizeEdited[item._idx] || item.title
-        if (item.is_new) {
-          await knowledgeService.createPoint({
-            subject: filterSubject || 'other',
-            grade: activeChild.grade || 7,
-            title,
-            difficulty: 3,
-          })
-        }
-        // If matched existing, no action needed — it's already in the graph
-      }
+      await addRecognizedRecursive(recognizeResults)
       setOperationType(null)
       setRecognizeResults([])
+      setRecognizeSelected(new Set())
+      setRecognizeEdited({})
+      setRecognizeFormulas({})
       loadGraph()
     } catch (err: any) {
       Alert.alert('添加失败', err.response?.data?.detail || err.message || '请稍后重试')
@@ -452,6 +652,15 @@ export default function KnowledgeGraphScreen() {
                 <Text style={styles.contentText}>{nodeInfo.node.content}</Text>
               </View>
             )}
+            {/* Formulas display */}
+            {nodeInfo.node.formulas && nodeInfo.node.formulas.length > 0 && (
+              <View style={styles.formulasDisplay}>
+                <Text style={styles.formulasDisplayLabel}>相关公式</Text>
+                {nodeInfo.node.formulas.map((formula, idx) => (
+                  <Text key={idx} style={styles.formulaDisplayText}>{formula}</Text>
+                ))}
+              </View>
+            )}
             <View style={styles.masteryRow}>
               <Text style={styles.infoText}>掌握度</Text>
               <ProgressBar
@@ -518,52 +727,88 @@ export default function KnowledgeGraphScreen() {
         <Modal
           visible={operationType === 'create' || operationType === 'edit'}
           onDismiss={() => setOperationType(null)}
-          contentContainerStyle={styles.modal}
+          contentContainerStyle={styles.modalScroll}
         >
-          <Text variant="titleMedium" style={styles.modalTitle}>
-            {operationType === 'edit'
-              ? `编辑: ${selectedNode?.label}`
-              : selectedNode
-                ? `创建子知识点 (父: ${selectedNode.label})`
-                : '创建知识点'}
-          </Text>
-          <TextInput
-            label="知识点名称"
-            value={formTitle}
-            onChangeText={setFormTitle}
-            mode="outlined"
-            style={styles.input}
-          />
-          <View style={styles.formRow}>
-            {['math', 'chinese', 'english', 'physics'].map((s) => (
-              <Chip key={s} selected={formSubject === s} onPress={() => setFormSubject(s)} compact style={styles.chip}>
-                {SUBJECTS[s]}
-              </Chip>
-            ))}
-          </View>
-          <View style={styles.formRow}>
-            <Text style={styles.infoText}>难度: </Text>
-            {[1, 2, 3, 4, 5].map((d) => (
-              <Chip key={d} selected={formDifficulty === d} onPress={() => setFormDifficulty(d)} compact style={styles.chip}>
-                {d}
-              </Chip>
-            ))}
-          </View>
-          {operationType === 'edit' && (
-            <TextInput
-              label="感悟（选填）"
-              value={formContent}
-              onChangeText={setFormContent}
-              mode="outlined"
-              multiline
-              numberOfLines={3}
-              style={styles.input}
-              placeholder="记录你对这个知识点的理解..."
-            />
-          )}
-          <Button mode="contained" onPress={handleSave} buttonColor={colors.primary} style={styles.submitBtn}>
-            {operationType === 'edit' ? '保存' : '创建'}
-          </Button>
+          <ScrollView
+            style={styles.modalScrollView}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+          >
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+              <View style={{ flex: 1 }}>
+                <Text variant="titleMedium" style={styles.modalTitle}>
+                {operationType === 'edit'
+                  ? `编辑: ${selectedNode?.label}`
+                  : selectedNode
+                    ? `创建子知识点 (父: ${selectedNode.label})`
+                    : '创建知识点'}
+              </Text>
+              <TextInput
+                label="知识点名称"
+                value={formTitle}
+                onChangeText={setFormTitle}
+                mode="outlined"
+                style={styles.input}
+              />
+              <View style={styles.formRow}>
+                {['math', 'chinese', 'english', 'physics'].map((s) => (
+                  <Chip key={s} selected={formSubject === s} onPress={() => setFormSubject(s)} compact style={styles.chip}>
+                    {SUBJECTS[s]}
+                  </Chip>
+                ))}
+              </View>
+              <View style={styles.formRow}>
+                <Text style={styles.infoText}>难度: </Text>
+                {[1, 2, 3, 4, 5].map((d) => (
+                  <Chip key={d} selected={formDifficulty === d} onPress={() => setFormDifficulty(d)} compact style={styles.chip}>
+                    {d}
+                  </Chip>
+                ))}
+              </View>
+              {operationType === 'edit' && (
+                <>
+                  <TextInput
+                    label="感悟（选填）"
+                    value={formContent}
+                    onChangeText={setFormContent}
+                    mode="outlined"
+                    multiline
+                    numberOfLines={3}
+                    style={styles.input}
+                    placeholder="记录你对这个知识点的理解..."
+                  />
+                  {/* Formulas section */}
+                  <View style={styles.formulasSection}>
+                    <Text style={styles.formulasSectionTitle}>相关公式</Text>
+                    {formFormulas.map((formula, idx) => (
+                      <FormulaInput
+                        key={idx}
+                        value={formula}
+                        onChangeText={(text) => {
+                          const newFormulas = [...formFormulas]
+                          newFormulas[idx] = text
+                          setFormFormulas(newFormulas)
+                        }}
+                        label={`公式 ${idx + 1}`}
+                        onDelete={() => setFormFormulas(formFormulas.filter((_, i) => i !== idx))}
+                      />
+                    ))}
+                    <Button
+                      mode="outlined"
+                      onPress={() => setFormFormulas([...formFormulas, ''])}
+                      style={styles.addFormulaBtn}
+                    >
+                      + 添加公式
+                    </Button>
+                  </View>
+                </>
+              )}
+              <Button mode="contained" onPress={handleSave} buttonColor={colors.primary} style={styles.submitBtn}>
+                {operationType === 'edit' ? '保存' : '创建'}
+              </Button>
+              </View>
+            </TouchableWithoutFeedback>
+          </ScrollView>
         </Modal>
       </Portal>
 
@@ -633,32 +878,16 @@ export default function KnowledgeGraphScreen() {
           ) : recognizeResults.length === 0 ? (
             <Text style={styles.emptyText}>未识别到知识点</Text>
           ) : (
-            <ScrollView style={styles.recognizeList}>
-              {recognizeResults.map((item, idx) => (
-                <View key={idx} style={styles.recognizeItem}>
-                  <Checkbox
-                    status={recognizeSelected.has(idx) ? 'checked' : 'unchecked'}
-                    onPress={() => toggleRecognizeSelect(idx)}
-                  />
-                  <View style={styles.recognizeContent}>
-                    <TextInput
-                      value={recognizeEdited[idx] ?? item.title}
-                      onChangeText={(t) => updateRecognizeTitle(idx, t)}
-                      mode="outlined"
-                      dense
-                      style={styles.recognizeInput}
-                    />
-                    <View style={styles.recognizeMeta}>
-                      <Text style={styles.infoText}>置信度 {(item.confidence * 100).toFixed(0)}%</Text>
-                      {item.is_new ? (
-                        <Chip compact textStyle={{ fontSize: 10 }} style={{ backgroundColor: '#fef3c7' }}>新知识点</Chip>
-                      ) : (
-                        <Chip compact textStyle={{ fontSize: 10 }} style={{ backgroundColor: '#dcfce7' }}>已存在</Chip>
-                      )}
-                    </View>
-                  </View>
+            <ScrollView
+              style={styles.recognizeList}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            >
+              <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <View style={{ flex: 1 }}>
+                  {renderRecognizeTree(recognizeResults)}
                 </View>
-              ))}
+              </TouchableWithoutFeedback>
             </ScrollView>
           )}
           <View style={styles.modalActions}>
@@ -825,6 +1054,8 @@ const styles = StyleSheet.create({
   connectionError: { fontSize: 11, color: '#f59e0b', marginTop: 1 },
   infoActions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md, flexWrap: 'wrap' },
   modal: { backgroundColor: colors.surface, margin: 20, padding: 20, borderRadius: 12 },
+  modalScroll: { backgroundColor: colors.surface, margin: 20, borderRadius: 12, maxHeight: '80%' },
+  modalScrollView: { padding: 20 },
   modalWide: { backgroundColor: colors.surface, margin: 16, padding: 16, borderRadius: 12, maxHeight: '80%' },
   modalTitle: { marginBottom: spacing.lg },
   modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.md, marginTop: spacing.md },
@@ -847,6 +1078,16 @@ const styles = StyleSheet.create({
   contentRow: { marginTop: spacing.sm, paddingVertical: spacing.xs },
   contentLabel: { fontSize: 11, color: colors.textSecondary, marginBottom: 2 },
   contentText: { fontSize: 13, color: colors.textPrimary, lineHeight: 18, fontStyle: 'italic' },
+  formulasDisplay: { marginTop: spacing.sm, paddingVertical: spacing.xs },
+  formulasDisplayLabel: { fontSize: 11, color: colors.textSecondary, marginBottom: 4 },
+  formulaDisplayText: { fontSize: 14, color: colors.textPrimary, lineHeight: 20, fontFamily: 'monospace', marginBottom: 2 },
+  formulasSection: { marginTop: spacing.sm, width: '100%' },
+  formulasSectionTitle: { fontSize: 14, color: colors.textSecondary, marginBottom: spacing.sm },
+  addFormulaBtn: { marginTop: spacing.xs },
+  recognizeRow: { flexDirection: 'row', alignItems: 'center' },
+  expandButton: { margin: 0, marginRight: 4 },
+  formulaSection: { marginTop: spacing.sm, paddingLeft: spacing.md },
+  formulaLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: 4 },
   legend: {
     position: 'absolute',
     top: 60,

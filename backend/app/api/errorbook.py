@@ -825,44 +825,44 @@ async def export_error_book_pdf(
             # 继续处理，不中断 PDF 生成
 
 
-        # --- Detect Chinese font availability ---
-        font_paths = [
+    # --- Detect Chinese font availability ---
+    font_paths = [
             "C:/Windows/Fonts/msyh.ttc",  # Microsoft YaHei
             "C:/Windows/Fonts/simsun.ttc",  # SimSun
             "C:/Windows/Fonts/simhei.ttf",  # SimHei
-        ]
-        chinese_font_path: str | None = None
-        for fp in font_paths:
+    ]
+    chinese_font_path: str | None = None
+    for fp in font_paths:
             if os.path.isfile(fp):
                 chinese_font_path = fp
                 break
-        use_chinese = chinese_font_path is not None
+    use_chinese = chinese_font_path is not None
 
-        pdf = ErrorBookPDF(
+    pdf = ErrorBookPDF(
             child_name=child.name,
             child_grade=child.grade,
             use_chinese_font=use_chinese,
-        )
+    )
 
-        if chinese_font_path:
+    if chinese_font_path:
             pdf.add_font("Chinese", "", chinese_font_path)
             pdf.add_font("Chinese", "B", chinese_font_path)
             pdf.add_font("Chinese", "I", chinese_font_path)
 
-        pdf.alias_nb_pages()
-        pdf.set_auto_page_break(auto=True, margin=20)
-        pdf.add_page()
+    pdf.alias_nb_pages()
+    pdf.set_auto_page_break(auto=True, margin=20)
+    pdf.add_page()
 
-        font_family = "Chinese" if use_chinese else "Helvetica"
+    font_family = "Chinese" if use_chinese else "Helvetica"
 
-        # Status labels
-        status_labels = {
+    # Status labels
+    status_labels = {
             "unresolved": "未解决" if use_chinese else "Unresolved",
             "resolved": "已解决" if use_chinese else "Resolved",
             "mastered": "已掌握" if use_chinese else "Mastered",
-        }
+    }
 
-        for idx, entry in enumerate(entries, start=1):
+    for idx, entry in enumerate(entries, start=1):
             # Section header
             subject_display = SUBJECTS_MAP.get(entry.subject or "", entry.subject or "N/A")
             if not use_chinese:
@@ -882,10 +882,10 @@ async def export_error_book_pdf(
                         titles.append(id_to_title[kid])
                     else:
                         titles.append(str(kid))
-            if titles:
-                pdf.set_font(font_family, "I", 9)
-                kp_label = "知识点: " if use_chinese else "Knowledge Points: "
-                pdf.cell(0, 7, kp_label + ", ".join(titles), new_x="LMARGIN", new_y="NEXT")
+                if titles:
+                    pdf.set_font(font_family, "I", 9)
+                    kp_label = "知识点: " if use_chinese else "Knowledge Points: "
+                    pdf.cell(0, 7, kp_label + ", ".join(titles), new_x="LMARGIN", new_y="NEXT")
 
             # Problem content
             if entry.problem_content:

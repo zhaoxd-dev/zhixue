@@ -36,6 +36,7 @@ export interface KnowledgePoint {
   difficulty: number
   source: string
   tags: string[] | null
+  formulas?: string[]  // Unicode math formulas
   parent_id: number | null
   created_at: string
 }
@@ -61,6 +62,7 @@ export interface GraphNode {
   children_count: number
   error_count: number
   content: string | null
+  formulas?: string[]  // Unicode math formulas
 }
 
 export interface ErrorBookBrief {
@@ -86,6 +88,8 @@ export interface RecognizedPoint {
   matched_point_id: number | null
   confidence: number
   is_new: boolean
+  children?: RecognizedPoint[]  // Hierarchical structure
+  formulas?: string[]  // Unicode math formulas
 }
 
 export interface RecognizeImageResponse {

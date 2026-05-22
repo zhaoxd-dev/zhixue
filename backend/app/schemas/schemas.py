@@ -71,6 +71,7 @@ class KnowledgePointCreate(BaseModel):
     difficulty: int = Field(default=1, ge=1, le=5)
     source: str = "curriculum"
     tags: List[str] = Field(default_factory=list)
+    formulas: List[str] = Field(default_factory=list)  # Unicode math formulas
     parent_id: Optional[int] = None
 
 
@@ -80,6 +81,7 @@ class KnowledgePointUpdate(BaseModel):
     content: Optional[str] = None
     difficulty: Optional[int] = Field(None, ge=1, le=5)
     tags: Optional[List[str]] = None
+    formulas: Optional[List[str]] = None  # Unicode math formulas
     parent_id: Optional[int] = None
     subject: Optional[str] = None
 
@@ -94,6 +96,7 @@ class KnowledgePointResponse(BaseModel):
     difficulty: int
     source: str
     tags: Optional[List[str]] = None
+    formulas: Optional[List[str]] = None  # Unicode math formulas
     parent_id: Optional[int] = None
     created_at: datetime
 
@@ -152,6 +155,7 @@ class GraphNode(BaseModel):
     children_count: int = 0
     error_count: int = 0
     content: Optional[str] = None
+    formulas: Optional[List[str]] = None  # Unicode math formulas
 
 
 class GraphEdge(BaseModel):

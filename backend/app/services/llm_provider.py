@@ -81,7 +81,7 @@ class ProviderConfig:
 # —— Custom Model Parsing ——
 
 # 模型 ID 中包含以下关键词时自动标记为多模态
-_MULTIMODAL_KEYWORDS = re.compile(r"v1|vision|4o|4v|multimodal", re.IGNORECASE)
+_MULTIMODAL_KEYWORDS = re.compile(r"v1|vision|4o|4v|multimodal|k2\.6", re.IGNORECASE)
 
 
 # 常见缩写保持全大写
@@ -293,6 +293,7 @@ def _build_provider_registry() -> dict[str, ProviderConfig]:
 
 # Module-level singleton (rebuilt on first access)
 _registry: dict[str, ProviderConfig] | None = None
+_multimodal_cache: list[tuple[ProviderConfig, ModelInfo]] | None = None  # 缓存多模态模型列表
 
 
 def get_provider_registry() -> dict[str, ProviderConfig]:
@@ -314,6 +315,27 @@ def get_available_models() -> list[dict]:
             info["provider_name"] = provider.name
             result.append(info)
     return result
+
+
+def get_multimodal_models() -> list[tuple[ProviderConfig, ModelInfo]]:
+    """返回所有可用的多模态模型列表 (缓存)"""
+    global _multimodal_cache
+    if _multimodal_cache is None:
+        registry = get_provider_registry()
+        _multimodal_cache = []
+        for provider in registry.values():
+            if not provider.is_available:
+                continue
+            for model in provider.models:
+                if model.is_multimodal:
+                    _multimodal_cache.append((provider, model))
+    return _multimodal_cache
+
+
+def invalidate_model_cache():
+    """清除多模态模型缓存 (当配置变更时调用)"""
+    global _multimodal_cache
+    _multimodal_cache = None
 
 
 def resolve_model(model_full_id: str | None) -> tuple[ProviderConfig, ModelInfo]:
@@ -391,7 +413,14 @@ async def call_llm_multimodal(
       尊重用户选择的模型, 不做自动切换。如果模型不支持多模态,
       直接发送 (图片可能被忽略)。适用于用户在 UI 中明确选择模型的场景。
     """
-    provider, model = resolve_model(model_full_id)
+    logger.info(f"[call_llm_multimodal] Starting with model_full_id={model_full_id}, image_count={len(image_urls)}")
+
+    try:
+        provider, model = resolve_model(model_full_id)
+        logger.info(f"[call_llm_multimodal] Resolved model: provider={provider.name}, model={model.id}, is_multimodal={model.is_multimodal}, is_available={provider.is_available}")
+    except Exception as e:
+        logger.error(f"[call_llm_multimodal] Failed to resolve model: {type(e).__name__}: {e}")
+        raise
 
     if auto_switch_multimodal:
         # 如果选的不是多模态模型, 自动找同 provider 的多模态模型
@@ -399,21 +428,36 @@ async def call_llm_multimodal(
             multimodal_model = next((m for m in provider.models if m.is_multimodal), None)
             if multimodal_model:
                 model = multimodal_model
+                logger.info(
+                    "当前模型不支持多模态, 切换到同 provider [%s] 的 %s",
+                    provider.name, model.id
+                )
 
-        # 如果当前 provider 无多模态模型, 尝试其他 provider
+        # 如果当前 provider 无多模态模型, 尝试其他 provider (使用缓存)
         if not model.is_multimodal:
-            registry = get_provider_registry()
-            for p in registry.values():
-                if not p.is_available or p.id == provider.id:
-                    continue
-                mm = next((m for m in p.models if m.is_multimodal), None)
-                if mm:
+            multimodal_list = get_multimodal_models()
+            # 优先选择同 provider 的其他模型 (如果有)
+            same_provider_mm = next(
+                (p, m) for p, m in multimodal_list if p.id == provider.id
+            )
+            if same_provider_mm:
+                provider, model = same_provider_mm
+                logger.info(
+                    "当前 provider [%s] 无多模态模型, 切换到同 provider 的 %s",
+                    provider.name, model.id
+                )
+            else:
+                # 选择第一个可用的其他 provider 的多模态模型
+                other_provider_mm = next(
+                    ((p, m) for p, m in multimodal_list if p.id != provider.id),
+                    None
+                )
+                if other_provider_mm:
+                    provider, model = other_provider_mm
                     logger.info(
-                        "当前 provider [%s] 无多模态模型, 切换到 [%s] 的 %s",
-                        provider.name, p.name, mm.id
+                        "切换到其他 provider [%s] 的多模态模型 %s",
+                        provider.name, model.id
                     )
-                    provider, model = p, mm
-                    break
 
         # 所有 provider 均无多模态模型 → 降级为纯文本调用
         if not model.is_multimodal:
@@ -458,23 +502,21 @@ async def stream_llm(
         mm = next((m for m in provider.models if m.is_multimodal), None)
         if mm:
             model = mm
+            logger.info("流式调用: 切换到同 provider [%s] 的多模态模型 %s", provider.name, mm.id)
         else:
-            # 尝试其他 provider 的多模态模型
-            registry = get_provider_registry()
-            found = False
-            for p in registry.values():
-                if not p.is_available or p.id == provider.id:
-                    continue
-                mm = next((m for m in p.models if m.is_multimodal), None)
-                if mm:
-                    logger.info(
-                        "流式调用: [%s] 无多模态模型, 切换到 [%s] 的 %s",
-                        provider.name, p.name, mm.id
-                    )
-                    provider, model = p, mm
-                    found = True
-                    break
-            if not found:
+            # 尝试其他 provider 的多模态模型 (使用缓存)
+            multimodal_list = get_multimodal_models()
+            other_mm = next(
+                ((p, m) for p, m in multimodal_list if p.id != provider.id),
+                None
+            )
+            if other_mm:
+                provider, model = other_mm
+                logger.info(
+                    "流式调用: [%s] 无多模态模型, 切换到 [%s] 的 %s",
+                    provider.name, provider.name, model.id
+                )
+            else:
                 # 无可用多模态模型 → 剥离图片内容
                 logger.warning("流式调用: 无多模态模型, 剥离消息中的图片内容")
                 messages = _strip_image_content(messages)
@@ -581,8 +623,11 @@ async def _call_openai_compat_multimodal(
     }
 
     user_blocks: list[dict] = [{"type": "text", "text": text_content}]
-    for url in image_urls:
+    logger.info(f"[_call_openai_compat_multimodal] Processing {len(image_urls)} image URLs")
+    for i, url in enumerate(image_urls):
         resolved = await _resolve_image_url(url)
+        is_data_uri = resolved.startswith("data:")
+        logger.info(f"[_call_openai_compat_multimodal] Image {i}: original_len={len(url)}, resolved_len={len(resolved)}, is_data_uri={is_data_uri}")
         user_blocks.append({"type": "image_url", "image_url": {"url": resolved}})
 
     body = {
@@ -592,17 +637,33 @@ async def _call_openai_compat_multimodal(
             {"role": "user", "content": user_blocks},
         ],
     }
+    logger.info(f"[_call_openai_compat_multimodal] Request body prepared: model={model_id}, messages={len(body['messages'])}, blocks={len(user_blocks)}")
+
+    logger.info(f"[_call_openai_compat_multimodal] Starting call: provider={provider.name}, model={model_id}, api_url={provider.api_url}, api_key_present={bool(provider.api_key)}")
 
     try:
-        async with httpx.AsyncClient(timeout=120.0, verify=False) as client:
+        async with httpx.AsyncClient(timeout=300.0, verify=False) as client:
+            logger.info(f"[_call_openai_compat_multimodal] Sending POST request to {provider.api_url} with 300s timeout")
             response = await client.post(provider.api_url, headers=headers, json=body)
+            logger.info(f"[_call_openai_compat_multimodal] Response received: status={response.status_code}")
             response.raise_for_status()
             data = response.json()
-            return data["choices"][0]["message"]["content"]
+            result = data["choices"][0]["message"]["content"]
+            logger.info(f"[_call_llm_multimodal] Success: response length={len(result)}")
+            return result
     except httpx.HTTPStatusError as e:
-        return f"[{provider.name}] API 请求失败 (HTTP {e.response.status_code}): {e.response.text}"
+        error_text = e.response.text[:500] if e.response.text else "(empty response)"
+        logger.error(
+            "[_call_openai_compat_multimodal] HTTP error: provider=%s, status=%d, response=%s",
+            provider.name, e.response.status_code, error_text
+        )
+        return f"[{provider.name}] API 请求失败 (HTTP {e.response.status_code}): {error_text}"
+    except httpx.TimeoutException as e:
+        logger.error(f"[_call_openai_compat_multimodal] Timeout error: provider={provider.name}, timeout=300s")
+        return f"[{provider.name}] API 请求超时 (300s)"
     except Exception as e:
-        return f"[{provider.name}] API 调用异常: {str(e)}"
+        logger.error(f"[_call_openai_compat_multimodal] Unexpected error: {type(e).__name__}: {e}", exc_info=True)
+        return f"[{provider.name}] API 调用异常: {type(e).__name__}: {str(e)[:200]}"
 
 
 async def _stream_openai_compat(
