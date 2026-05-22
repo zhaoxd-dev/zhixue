@@ -331,6 +331,24 @@ export default function KnowledgeGraphScreen() {
     }
   }
 
+  const handleDisconnect = async (relationId: string) => {
+    Alert.alert('断开连接', '确定要断开这个连接吗？', [
+      { text: '取消', style: 'cancel' },
+      {
+        text: '断开',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await knowledgeService.deleteRelation(Number(relationId))
+            loadGraph()
+          } catch (err: any) {
+            Alert.alert('断开失败', err.response?.data?.detail || err.message || '请稍后重试')
+          }
+        },
+      },
+    ])
+  }
+
   const openErrorPicker = async () => {
     if (!activeChild) return
     try {
@@ -677,12 +695,20 @@ export default function KnowledgeGraphScreen() {
                 {nodeInfo.connections.map((edge) => {
                   const otherId = edge.source === selectedNode?.id ? edge.target : edge.source
                   const otherNode = graph.nodes.find((n) => n.id === otherId)
-                  const relLabel = { prerequisite: '前置', extension: '拓展', parallel: '平行' }[edge.relation_type] || edge.relation_type
+                  const relLabel = { prerequisite: '前置', extension: '拓展', parallel: '平行', parent_child: '父子' }[edge.relation_type] || edge.relation_type
                   return (
                     <View key={edge.id} style={styles.connectionItem}>
-                      <Text style={styles.connectionText}>
-                        {relLabel} → {otherNode?.label || otherId}
-                      </Text>
+                      <View style={styles.connectionRow}>
+                        <Text style={styles.connectionText}>
+                          {relLabel} → {otherNode?.label || otherId}
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() => handleDisconnect(edge.id)}
+                          style={styles.disconnectButton}
+                        >
+                          <Text style={styles.disconnectText}>断开</Text>
+                        </TouchableOpacity>
+                      </View>
                       {edge.description && (
                         <Text style={styles.connectionDesc}>{edge.description}</Text>
                       )}
@@ -1049,9 +1075,12 @@ const styles = StyleSheet.create({
   masteryBar: { flex: 1, height: 6, borderRadius: 3 },
   connectionSection: { marginTop: spacing.sm },
   connectionItem: { paddingVertical: 4 },
-  connectionText: { fontSize: 12, color: colors.textPrimary },
+  connectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  connectionText: { fontSize: 12, color: colors.textPrimary, flex: 1 },
   connectionDesc: { fontSize: 11, color: colors.textSecondary, fontStyle: 'italic', marginTop: 1 },
   connectionError: { fontSize: 11, color: '#f59e0b', marginTop: 1 },
+  disconnectButton: { paddingHorizontal: 8, paddingVertical: 2, marginLeft: 8 },
+  disconnectText: { fontSize: 11, color: '#ef4444' },
   infoActions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md, flexWrap: 'wrap' },
   modal: { backgroundColor: colors.surface, margin: 20, padding: 20, borderRadius: 12 },
   modalScroll: { backgroundColor: colors.surface, margin: 20, borderRadius: 12, maxHeight: '80%' },
@@ -1088,6 +1117,7 @@ const styles = StyleSheet.create({
   expandButton: { margin: 0, marginRight: 4 },
   formulaSection: { marginTop: spacing.sm, paddingLeft: spacing.md },
   formulaLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: 4 },
+  formulaRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
   legend: {
     position: 'absolute',
     top: 60,
