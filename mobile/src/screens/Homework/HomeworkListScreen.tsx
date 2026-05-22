@@ -30,6 +30,10 @@ export default function HomeworkListScreen() {
   const [selectMode, setSelectMode] = useState(false)
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
   const [deleting, setDeleting] = useState(false)
+  const [importing, setImporting] = useState(false)
+
+  // Add to error book option
+  const [addToErrorBook, setAddToErrorBook] = useState(false)
 
   const loadEntries = useCallback(async () => {
     if (!activeChild) return
@@ -100,14 +104,42 @@ export default function HomeworkListScreen() {
     )
   }
 
+  const handleBatchAddToErrorBook = async () => {
+    if (selectedIds.size === 0) return
+    Alert.alert(
+      '导入错题本',
+      `确定将选中的 ${selectedIds.size} 条记录导入错题本吗？`,
+      [
+        { text: '取消', style: 'cancel' },
+        {
+          text: '导入',
+          onPress: async () => {
+            setImporting(true)
+            try {
+              await homeworkService.batchAddToErrorBook(Array.from(selectedIds))
+              setSelectMode(false)
+              setSelectedIds(new Set())
+              await loadEntries()
+            } catch (err: any) {
+              Alert.alert('导入失败', err.response?.data?.detail || err.message || '请稍后重试')
+            } finally {
+              setImporting(false)
+            }
+          },
+        },
+      ]
+    )
+  }
+
   const createHomeworkWithImage = useCallback(async (imageUrl: string) => {
     if (!activeChild) return
     const entry = await homeworkService.create({
       child_id: activeChild.id,
       problem_image_url: imageUrl,
+      add_to_errorbook: addToErrorBook,
     })
     navigation.navigate('HomeworkDetail', { entryId: entry.id })
-  }, [activeChild, navigation])
+  }, [activeChild, navigation, addToErrorBook])
 
   const handleUpload = async (source: 'camera' | 'gallery') => {
     if (source === 'camera') {
@@ -154,6 +186,7 @@ export default function HomeworkListScreen() {
       setShowRegionSelector(false)
       setPendingImageUrl(null)
       await createHomeworkWithImage(result.url)
+      setAddToErrorBook(false)
     } catch (err: any) {
       const detail = err?.response?.data?.detail || err?.response?.data || err?.message
       console.error('[CropImage] failed:', detail, 'status:', err?.response?.status)
@@ -167,6 +200,8 @@ export default function HomeworkListScreen() {
   const handleUseFullImage = async () => {
     const url = pendingImageUrl
     setShowRegionSelector(false)
+    setPendingImageUrl(null)
+    setAddToErrorBook(false)
     if (url) {
       await createHomeworkWithImage(url)
     }
@@ -263,12 +298,12 @@ export default function HomeworkListScreen() {
       )}
 
       {/* Select mode toggle */}
-      {!selectMode && entries.length > 0 && (
+      {entries.length > 0 && (
         <IconButton
-          icon="checkbox-multiple-marked-outline"
+          icon={selectMode ? 'close' : 'checkbox-multiple-marked-outline'}
           size={22}
           onPress={toggleSelectMode}
-          iconColor={colors.textSecondary}
+          iconColor={selectMode ? colors.danger : colors.textSecondary}
           style={styles.selectToggle}
         />
       )}
@@ -280,17 +315,30 @@ export default function HomeworkListScreen() {
             {selectedIds.size === entries.length ? '取消全选' : '全选'}
           </Button>
           <Text style={styles.selectedCount}>{selectedIds.size} 项已选</Text>
-          <Button
-            mode="contained"
-            icon="delete"
-            onPress={handleBatchDelete}
-            loading={deleting}
-            disabled={selectedIds.size === 0 || deleting}
-            buttonColor={colors.danger}
-            compact
-          >
-            删除
-          </Button>
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Button
+              mode="contained"
+              icon="book-plus"
+              onPress={handleBatchAddToErrorBook}
+              loading={importing}
+              disabled={selectedIds.size === 0 || importing || deleting}
+              buttonColor={colors.primary}
+              compact
+            >
+              导入错题本
+            </Button>
+            <Button
+              mode="contained"
+              icon="delete"
+              onPress={handleBatchDelete}
+              loading={deleting}
+              disabled={selectedIds.size === 0 || deleting || importing}
+              buttonColor={colors.danger}
+              compact
+            >
+              删除
+            </Button>
+          </View>
         </View>
       )}
 
@@ -301,12 +349,20 @@ export default function HomeworkListScreen() {
           onDismiss={() => {
             setShowRegionSelector(false)
             setPendingImageUrl(null)
+            setAddToErrorBook(false)
           }}
           dismissable={false}
           contentContainerStyle={styles.modalWide}
         >
           <Text variant="titleMedium" style={styles.modalTitle}>选择题目区域</Text>
           <Text style={styles.regionHint}>拖动角点框选要辅导的题目</Text>
+          <View style={styles.checkboxRow}>
+            <Checkbox
+              status={addToErrorBook ? 'checked' : 'unchecked'}
+              onPress={() => setAddToErrorBook(!addToErrorBook)}
+            />
+            <Text style={styles.checkboxLabel}>同时加入错题本</Text>
+          </View>
           <ProblemRegionSelector
             imageUrl={pendingImageUrl || ''}
             onSelect={handleRegionSelect}
@@ -314,6 +370,7 @@ export default function HomeworkListScreen() {
             onCancel={() => {
               setShowRegionSelector(false)
               setPendingImageUrl(null)
+              setAddToErrorBook(false)
             }}
             loading={cropping}
           />
@@ -355,4 +412,6 @@ const styles = StyleSheet.create({
     borderTopColor: '#e5e7eb',
   },
   selectedCount: { fontSize: 13, color: colors.textSecondary },
+  checkboxRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.sm },
+  checkboxLabel: { fontSize: 14, color: colors.textPrimary },
 })

@@ -39,5 +39,10 @@ export const tutorService = {
     return res
   },
 
+  async exportToErrorBook(sessionId: number): Promise<{ entry_id: number; problem_content: string; subject: string | null }> {
+    const { data } = await api.post(`/tutor/sessions/${sessionId}/export-to-errorbook`)
+    return data
+  },
+
   // Streaming is handled by sseClient.ts utility
 }

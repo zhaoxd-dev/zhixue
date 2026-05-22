@@ -33,6 +33,7 @@ class HomeworkCreate(BaseModel):
     child_attempt: Optional[str] = None
     child_attempt_image_url: Optional[str] = None
     model_id: Optional[str] = None  # "provider:model"
+    add_to_errorbook: bool = False  # 是否同时加入错题本
 
 
 def _filter_kp_ids(v):
@@ -58,6 +59,8 @@ class HomeworkResponse(BaseModel):
     status: str = "unresolved"
     created_at: datetime
     resolved_at: Optional[datetime] = None
+
+    entry_type: Optional[str] = None
 
     model_config = {"from_attributes": True}
 
@@ -196,6 +199,7 @@ async def create_homework(
         knowledge_point_ids=data.knowledge_point_ids,
         child_attempt=data.child_attempt,
         child_attempt_image_url=data.child_attempt_image_url,
+        entry_type="both" if data.add_to_errorbook else "homework",
     )
 
     # 不自动 OCR 识别 — 用户手动点击"AI分析"时再调用，避免浪费 token
@@ -222,6 +226,11 @@ async def list_homework(
     stmt = (
         select(ErrorBookEntry)
         .where(ErrorBookEntry.child_id == child_id)
+        .where(
+            (ErrorBookEntry.entry_type == "homework") |
+            (ErrorBookEntry.entry_type == "both") |
+            (ErrorBookEntry.entry_type.is_(None))
+        )
     )
 
     if status_filter:
@@ -286,6 +295,34 @@ async def batch_delete_homework(
         deleted += 1
     await db.commit()
     return {"deleted": deleted}
+
+
+class BatchAddToErrorbookRequest(BaseModel):
+    entry_ids: list[int]
+
+
+@router.post("/batch-add-to-errorbook")
+async def batch_add_to_errorbook(
+    data: BatchAddToErrorbookRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    _user=Depends(require_writable),
+):
+    """将选中的作业记录批量导入错题本（entry_type 设为 both）。"""
+    updated = 0
+    for entry_id in data.entry_ids:
+        result = await db.execute(
+            select(ErrorBookEntry).where(ErrorBookEntry.id == entry_id)
+        )
+        entry = result.scalar_one_or_none()
+        if entry is None:
+            continue
+        await _verify_child_ownership(entry.child_id, user_id, db)
+        if entry.entry_type != "both":
+            entry.entry_type = "both"
+            updated += 1
+    await db.commit()
+    return {"updated": updated}
 
 
 @router.post("/{entry_id}/analyze", response_model=HomeworkResponse)

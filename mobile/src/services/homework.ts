@@ -7,6 +7,7 @@ export interface HomeworkCreate {
   problem_content?: string
   subject?: string
   model_id?: string
+  add_to_errorbook?: boolean
 }
 
 export const homeworkService = {
@@ -37,6 +38,11 @@ export const homeworkService = {
 
   async batchDelete(entryIds: number[]): Promise<{ deleted: number }> {
     const { data } = await api.post('/homework/batch-delete', { entry_ids: entryIds })
+    return data
+  },
+
+  async batchAddToErrorBook(entryIds: number[]): Promise<{ updated: number }> {
+    const { data } = await api.post('/homework/batch-add-to-errorbook', { entry_ids: entryIds })
     return data
   },
 

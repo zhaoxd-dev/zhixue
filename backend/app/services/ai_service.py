@@ -124,6 +124,8 @@ async def _resolve_image_url(url: str) -> str:
     将图片 URL 转换为 API 可接受的格式。
     对本地 /uploads/ 路径读取文件并转为 base64 data URI。
     """
+    import asyncio
+
     if url.startswith("/uploads/"):
         file_path = os.path.join(settings.UPLOAD_DIR, url[len("/uploads/"):])
         file_path = os.path.normpath(file_path)
@@ -141,8 +143,12 @@ async def _resolve_image_url(url: str) -> str:
         }
         mime_type = mime_map.get(ext, "image/jpeg")
 
-        with open(file_path, "rb") as f:
-            b64data = base64.b64encode(f.read()).decode("utf-8")
+        # Use run_in_executor to avoid blocking the async event loop
+        loop = asyncio.get_event_loop()
+        b64data = await loop.run_in_executor(
+            None,
+            lambda: base64.b64encode(open(file_path, "rb").read()).decode("utf-8"),
+        )
 
         return f"data:{mime_type};base64,{b64data}"
 

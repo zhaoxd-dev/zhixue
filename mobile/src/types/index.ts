@@ -138,6 +138,7 @@ export interface HomeworkEntry {
   analysis: string | null
   correct_solution: string | null
   status: 'unresolved' | 'resolved' | 'mastered'
+  entry_type: string | null
   created_at: string
   resolved_at: string | null
 }
@@ -171,6 +172,7 @@ export interface ErrorBookItem {
   analysis: string | null
   correct_solution: string | null
   status: 'unresolved' | 'resolved' | 'mastered'
+  entry_type: string | null
   created_at: string
   resolved_at: string | null
   knowledge_point_titles: string[]

@@ -181,6 +181,8 @@ def _build_provider_registry() -> dict[str, ProviderConfig]:
         zhipu.models = _parse_custom_models(settings.ZHIPU_MODELS, "zhipu")
     else:
         zhipu.models = [
+            ModelInfo("glm-5.1", "GLM 5.1", "zhipu", is_multimodal=True, description="智谱 GLM 5.1 旗舰模型"),
+            ModelInfo("glm-5.1-air", "GLM 5.1 Air", "zhipu", is_multimodal=True, description="智谱 GLM 5.1 Air 轻量版"),
             ModelInfo("glm-4-plus", "GLM-4 Plus", "zhipu", description="智谱旗舰模型"),
             ModelInfo("glm-4", "GLM-4", "zhipu", description="智谱标准模型"),
             ModelInfo("glm-4-flash", "GLM-4 Flash", "zhipu", description="智谱高速模型"),
@@ -267,6 +269,24 @@ def _build_provider_registry() -> dict[str, ProviderConfig]:
             ModelInfo("claude-3-5-haiku-20241022", "Claude 3.5 Haiku", "volcengine", description="Anthropic Claude 3.5 Haiku"),
         ]
     providers["volcengine"] = volcengine
+
+    # —— Moonshot (月之暗面 / Kimi) ——
+    moonshot = ProviderConfig(
+        id="moonshot",
+        name="Moonshot",
+        api_url=settings.MOONSHOT_API_BASE,
+        api_key=settings.MOONSHOT_API_KEY,
+    )
+    if settings.MOONSHOT_MODELS:
+        moonshot.models = _parse_custom_models(settings.MOONSHOT_MODELS, "moonshot")
+    else:
+        moonshot.models = [
+            ModelInfo("moonshot-v1-8k", "Kimi V1 8K", "moonshot", description="Moonshot 8K 上下文"),
+            ModelInfo("moonshot-v1-32k", "Kimi V1 32K", "moonshot", description="Moonshot 32K 上下文"),
+            ModelInfo("moonshot-v1-128k", "Kimi V1 128K", "moonshot", description="Moonshot 128K 上下文"),
+            ModelInfo("moonshot-v1-8k-vision-preview", "Kimi V1 8K Vision", "moonshot", is_multimodal=True, description="Moonshot 8K 多模态预览版"),
+        ]
+    providers["moonshot"] = moonshot
 
     return providers
 
@@ -503,7 +523,7 @@ def _strip_image_content(messages: list[dict]) -> list[dict]:
             combined = "\n".join(text_parts)
             if image_count > 0:
                 combined += f"\n\n[注意: 用户上传了 {image_count} 张图片, 但当前模型不支持图片输入, 请仅基于文字内容回答]"
-            stripped.append({"msg": msg, "content": combined})
+            stripped.append({"role": msg.get("role", "user"), "content": combined})
         else:
             stripped.append(msg)
     return stripped
@@ -615,6 +635,7 @@ async def _stream_openai_compat(
                     yield f'data: {json.dumps({"content": "", "done": True}, ensure_ascii=False)}\n\n'
                     return
 
+                chunk_count = 0
                 async for line in response.aiter_lines():
                     if not line.startswith("data: "):
                         continue
@@ -626,9 +647,15 @@ async def _stream_openai_compat(
                         delta = data.get("choices", [{}])[0].get("delta", {})
                         chunk = delta.get("content", "")
                         if chunk:
+                            chunk_count += 1
                             yield f'data: {json.dumps({"content": chunk, "done": False}, ensure_ascii=False)}\n\n'
                     except json.JSONDecodeError:
                         continue
+
+                logger.info(
+                    "[%s] stream 完成: model=%s, chunks=%d",
+                    provider.name, model_id, chunk_count,
+                )
     except Exception as e:
         yield f'data: {json.dumps({"content": f"[{provider.name}] 流式调用异常: {str(e)}", "done": False}, ensure_ascii=False)}\n\n'
 

@@ -60,6 +60,7 @@ class ErrorBookItemResponse(BaseModel):
     analysis: Optional[str] = None
     correct_solution: Optional[str] = None
     status: str = "unresolved"
+    entry_type: Optional[str] = None
     created_at: datetime
     resolved_at: Optional[datetime] = None
     knowledge_point_titles: list[str] = []  # resolved titles
@@ -195,6 +196,7 @@ async def create_error_entry(
         problem_image_url=data.problem_image_url,
         subject=data.subject,
         knowledge_point_ids=data.knowledge_point_ids or [],
+        entry_type="errorbook",
     )
     db.add(entry)
     await db.commit()
@@ -214,6 +216,7 @@ async def create_error_entry(
         analysis=entry.analysis,
         correct_solution=entry.correct_solution,
         status=entry.status,
+        entry_type=entry.entry_type,
         created_at=entry.created_at,
         resolved_at=entry.resolved_at,
         knowledge_point_titles=titles,
@@ -389,6 +392,7 @@ async def update_error_entry(
         analysis=entry.analysis,
         correct_solution=entry.correct_solution,
         status=entry.status,
+        entry_type=entry.entry_type,
         created_at=entry.created_at,
         resolved_at=entry.resolved_at,
         knowledge_point_titles=titles,
@@ -419,7 +423,13 @@ async def get_error_book_stats(
         sa_func.count(
             case((ErrorBookEntry.status == "mastered", ErrorBookEntry.id))
         ).label("mastered"),
-    ).where(ErrorBookEntry.child_id == child_id)
+    ).where(
+        ErrorBookEntry.child_id == child_id,
+    ).where(
+        (ErrorBookEntry.entry_type == "errorbook") |
+        (ErrorBookEntry.entry_type == "both") |
+        (ErrorBookEntry.entry_type.is_(None))
+    )
 
     result = await db.execute(overall_stmt)
     row = result.one()
@@ -445,6 +455,10 @@ async def get_error_book_stats(
     ).where(
         ErrorBookEntry.child_id == child_id,
         ErrorBookEntry.subject.is_not(None),
+    ).where(
+        (ErrorBookEntry.entry_type == "errorbook") |
+        (ErrorBookEntry.entry_type == "both") |
+        (ErrorBookEntry.entry_type.is_(None))
     ).group_by(ErrorBookEntry.subject)
 
     subj_result = await db.execute(subject_stmt)
@@ -485,7 +499,11 @@ async def list_error_book(
     """
     await _verify_child_ownership(child_id, user_id, db)
 
-    stmt = select(ErrorBookEntry).where(ErrorBookEntry.child_id == child_id)
+    stmt = select(ErrorBookEntry).where(ErrorBookEntry.child_id == child_id).where(
+        (ErrorBookEntry.entry_type == "errorbook") |
+        (ErrorBookEntry.entry_type == "both") |
+        (ErrorBookEntry.entry_type.is_(None))
+    )
 
     if status_filter:
         stmt = stmt.where(ErrorBookEntry.status == status_filter)
@@ -546,6 +564,7 @@ async def list_error_book(
                 analysis=entry.analysis,
                 correct_solution=entry.correct_solution,
                 status=entry.status,
+                entry_type=entry.entry_type,
                 created_at=entry.created_at,
                 resolved_at=entry.resolved_at,
                 knowledge_point_titles=titles,
@@ -673,7 +692,11 @@ async def export_error_book_pdf(
     child = await _verify_child_ownership(data.child_id, user_id, db)
 
     # --- Query entries ---
-    stmt = select(ErrorBookEntry).where(ErrorBookEntry.child_id == data.child_id)
+    stmt = select(ErrorBookEntry).where(ErrorBookEntry.child_id == data.child_id).where(
+        (ErrorBookEntry.entry_type == "errorbook") |
+        (ErrorBookEntry.entry_type == "both") |
+        (ErrorBookEntry.entry_type.is_(None))
+    )
 
     #优先使用 entry_ids 列表（如果提供）
     if data.entry_ids:
@@ -955,6 +978,10 @@ async def get_knowledge_summary(
         ErrorBookEntry.child_id == child_id,
         ErrorBookEntry.status == "unresolved",
         ErrorBookEntry.knowledge_point_ids.is_not(None),
+    ).where(
+        (ErrorBookEntry.entry_type == "errorbook") |
+        (ErrorBookEntry.entry_type == "both") |
+        (ErrorBookEntry.entry_type.is_(None))
     )
 
     result = await db.execute(stmt)
@@ -1033,6 +1060,7 @@ async def get_error_entry(
         analysis=entry.analysis,
         correct_solution=entry.correct_solution,
         status=entry.status,
+        entry_type=entry.entry_type,
         created_at=entry.created_at,
         resolved_at=entry.resolved_at,
         knowledge_point_titles=titles,

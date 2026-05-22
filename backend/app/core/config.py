@@ -56,8 +56,13 @@ class Settings(BaseSettings):
     VOLCENGINE_API_BASE: str = "https://ark.cn-beijing.volces.com/api/coding/v3/chat/completions"
     VOLCENGINE_MODELS: str = ""
 
+    # Moonshot (月之暗面 / Kimi)
+    MOONSHOT_API_KEY: str = ""
+    MOONSHOT_API_BASE: str = "https://api.moonshot.cn/v1/chat/completions"
+    MOONSHOT_MODELS: str = ""
+
     # 默认模型 ID (格式: provider:model, 例如 "qwen:qwen-max")
-    DEFAULT_MODEL_ID: str = "qwen:qwen-max"
+    DEFAULT_MODEL_ID: str = "zhipu:glm-5.1"
 
     # Legacy aliases (backward compat)
     @property

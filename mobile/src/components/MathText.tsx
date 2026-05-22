@@ -1,5 +1,6 @@
-import React, { useMemo, useCallback, useRef } from 'react'
-import { View, StyleSheet, Dimensions } from 'react-native'
+import React, { useMemo } from 'react'
+import { View, StyleSheet, Modal, TouchableOpacity, Platform } from 'react-native'
+import { Text, IconButton } from 'react-native-paper'
 import WebView from 'react-native-webview'
 
 interface Props {
@@ -14,8 +15,54 @@ const KATEX_CSS_CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min
 const KATEX_JS_CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'
 
 /**
- * Renders text containing LaTeX math ($...$ or $$...$$) using KaTeX in a WebView.
- * Falls back to plain text rendering if no math delimiters are found.
+ * Split text into segments: plain text and math expressions.
+ * Handles both $...$ (inline) and $$...$$ (display) math.
+ */
+function parseMathSegments(text: string): Array<{ type: 'text' | 'math'; content: string }> {
+  const segments: Array<{ type: 'text' | 'math'; content: string }> = []
+  let remaining = text
+
+  while (remaining.length > 0) {
+    // Check for display math $$...$$ first
+    const displayStart = remaining.indexOf('$$')
+    if (displayStart !== -1) {
+      const displayEnd = remaining.indexOf('$$', displayStart + 2)
+      if (displayEnd !== -1) {
+        if (displayStart > 0) {
+          segments.push({ type: 'text', content: remaining.substring(0, displayStart) })
+        }
+        segments.push({ type: 'math', content: remaining.substring(displayStart + 2, displayEnd) })
+        remaining = remaining.substring(displayEnd + 2)
+        continue
+      }
+    }
+
+    // Check for inline math $...$
+    const inlineStart = remaining.indexOf('$')
+    if (inlineStart !== -1) {
+      const inlineEnd = remaining.indexOf('$', inlineStart + 1)
+      if (inlineEnd !== -1) {
+        if (inlineStart > 0) {
+          segments.push({ type: 'text', content: remaining.substring(0, inlineStart) })
+        }
+        segments.push({ type: 'math', content: remaining.substring(inlineStart + 1, inlineEnd) })
+        remaining = remaining.substring(inlineEnd + 1)
+        continue
+      }
+    }
+
+    // No more math delimiters
+    segments.push({ type: 'text', content: remaining })
+    break
+  }
+
+  return segments
+}
+
+/**
+ * Lightweight math text renderer for ScrollView contexts.
+ * Renders math as styled text (no WebView) to avoid Android layout issues.
+ * Tapping a message opens a modal with full KaTeX rendering.
  */
 export default function MathText({
   text,
@@ -24,31 +71,86 @@ export default function MathText({
   color = '#1a1a1a',
   backgroundColor = 'transparent',
 }: Props) {
-  const webViewRef = useRef<WebView>(null)
-  const [contentH, setContentH] = React.useState(0)
-
-  // Quick check: if no math delimiters, render as simple text
   const hasMath = useMemo(() => /\$[^$]+\$/.test(text), [text])
+  const segments = useMemo(() => hasMath ? parseMathSegments(text) : [], [text, hasMath])
 
-  const html = useMemo(() => {
-    if (!hasMath) return ''
+  const [modalVisible, setModalVisible] = React.useState(false)
 
-    // Escape text for safe HTML embedding
-    const escaped = text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
+  if (!hasMath) return null
 
-    // Convert LaTeX delimiters to KaTeX render calls
-    // Process display math ($$...$$) first, then inline ($...$)
-    const withDisplay = escaped.replace(/\$\$([^$]+)\$\$/g, (_m, formula) => {
-      return `<span class="katex-display" data-formula="${encodeURIComponent(formula)}"></span>`
-    })
-    const withInline = withDisplay.replace(/\$([^$]+)\$/g, (_m, formula) => {
-      return `<span class="katex-inline" data-formula="${encodeURIComponent(formula)}"></span>`
-    })
+  const html = buildKaTeXHtml(text, fontSize, lineH, color, backgroundColor)
 
-    return `<!DOCTYPE html>
+  return (
+    <View>
+      <TouchableOpacity
+        activeOpacity={0.7}
+        onPress={() => setModalVisible(true)}
+      >
+        <View style={styles.inlineContainer}>
+          {segments.map((seg, i) => {
+            if (seg.type === 'text') {
+              return (
+                <Text key={i} style={[styles.inlineText, { fontSize, lineHeight: lineH, color }]}>
+                  {seg.content}
+                </Text>
+              )
+            }
+            // Math segment — render with monospace style
+            return (
+              <Text key={i} style={[styles.mathSegment, { fontSize: fontSize - 1, lineHeight: lineH, color }]}>
+                {seg.content}
+              </Text>
+            )
+          })}
+        </View>
+      </TouchableOpacity>
+
+      {/* Full KaTeX rendering in modal (WebView outside ScrollView) */}
+      <Modal
+        visible={modalVisible}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalContainer}>
+          <View style={styles.modalHeader}>
+            <Text style={styles.modalTitle}>数学公式</Text>
+            <IconButton icon="close" size={24} onPress={() => setModalVisible(false)} />
+          </View>
+          <WebView
+            source={{ html }}
+            originWhitelist={['*']}
+            style={styles.modalWebView}
+            javaScriptEnabled
+            domStorageEnabled={false}
+            cacheEnabled
+          />
+        </View>
+      </Modal>
+    </View>
+  )
+}
+
+function buildKaTeXHtml(
+  text: string,
+  fontSize: number,
+  lineH: number,
+  color: string,
+  backgroundColor: string,
+): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+
+  const withDisplay = escaped.replace(/\$\$([^$]+)\$\$/g, (_m, formula) => {
+    return `<span class="katex-display" data-formula="${encodeURIComponent(formula)}"></span>`
+  })
+  const withInline = withDisplay.replace(/\$([^$]+)\$/g, (_m, formula) => {
+    return `<span class="katex-inline" data-formula="${encodeURIComponent(formula)}"></span>`
+  })
+
+  return `<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -57,18 +159,18 @@ export default function MathText({
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: ${fontSize}px;
-    line-height: ${lineH}px;
+    font-size: ${fontSize + 2}px;
+    line-height: ${lineH + 4}px;
     color: ${color};
     background-color: ${backgroundColor};
-    padding: 0;
+    padding: 16px;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
   .katex-inline { display: inline; }
-  .katex-display { display: block; text-align: center; margin: 4px 0; }
-  .katex { font-size: ${fontSize + 1}px; }
-  .katex-display .katex { font-size: ${fontSize + 2}px; }
+  .katex-display { display: block; text-align: center; margin: 8px 0; }
+  .katex { font-size: ${fontSize + 3}px; }
+  .katex-display .katex { font-size: ${fontSize + 4}px; }
 </style>
 </head>
 <body>
@@ -81,74 +183,62 @@ export default function MathText({
       setTimeout(renderAll, 100);
       return;
     }
-    var inlineEls = document.querySelectorAll('.katex-inline');
-    inlineEls.forEach(function(el) {
+    document.querySelectorAll('.katex-inline').forEach(function(el) {
       try {
         katex.render(decodeURIComponent(el.getAttribute('data-formula')), el, { throwOnError: false, displayMode: false });
       } catch(e) {
         el.textContent = '$' + decodeURIComponent(el.getAttribute('data-formula')) + '$';
       }
     });
-    var displayEls = document.querySelectorAll('.katex-display');
-    displayEls.forEach(function(el) {
+    document.querySelectorAll('.katex-display').forEach(function(el) {
       try {
         katex.render(decodeURIComponent(el.getAttribute('data-formula')), el, { throwOnError: false, displayMode: true });
       } catch(e) {
         el.textContent = '$$' + decodeURIComponent(el.getAttribute('data-formula')) + '$$';
       }
     });
-    // Report height to RN
-    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'height', height: document.body.scrollHeight }));
   }
   renderAll();
 })();
 </script>
 </body>
 </html>`
-  }, [text, hasMath, fontSize, lineH, color, backgroundColor])
-
-  const handleMessage = useCallback((event: any) => {
-    try {
-      const data = JSON.parse(event.nativeEvent.data)
-      if (data.type === 'height' && data.height > 0) {
-        setContentH(Math.ceil(data.height))
-      }
-    } catch {}
-  }, [])
-
-  if (!hasMath) {
-    // No math — render as plain text in a simple HTML WebView for consistency
-    // Actually, let caller handle the no-math case. Return null and let them use <Text>.
-    return null
-  }
-
-  return (
-    <View style={[styles.container, { height: contentH || lineH * 3 }]}>
-      <WebView
-        ref={webViewRef}
-        source={{ html }}
-        originWhitelist={['*']}
-        scrollEnabled={false}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        onMessage={handleMessage}
-        style={styles.webview}
-        javaScriptEnabled
-        domStorageEnabled={false}
-        cacheEnabled
-        incognito={false}
-      />
-    </View>
-  )
 }
 
 const styles = StyleSheet.create({
-  container: {
-    overflow: 'hidden',
+  inlineContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
   },
-  webview: {
-    opacity: 0.99, // force rendering
-    backgroundColor: 'transparent',
+  inlineText: {
+    color: '#1a1a1a',
+  },
+  mathSegment: {
+    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
+    color: '#1565C0',
+    backgroundColor: 'rgba(21, 101, 192, 0.06)',
+    paddingHorizontal: 3,
+    borderRadius: 3,
+  },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#e0e0e0',
+  },
+  modalTitle: {
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  modalWebView: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
 })
