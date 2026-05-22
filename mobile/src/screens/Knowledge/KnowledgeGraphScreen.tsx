@@ -27,6 +27,18 @@ import { SUBJECTS, GRADE_LABELS } from '../../types'
 import ForceGraph from './ForceGraph'
 import FormulaInput from '../../components/FormulaInput'
 
+const SUBJECT_COLORS: Record<string, string> = {
+  math: '#6366f1',
+  chinese: '#ec4899',
+  english: '#3b82f6',
+  physics: '#f59e0b',
+  chemistry: '#10b981',
+  biology: '#84cc16',
+  history: '#8b5cf6',
+  geography: '#06b6d4',
+  politics: '#ef4444',
+}
+
 type OperationType = 'create' | 'edit' | 'connect' | 'delete' | 'recognize' | null
 
 export default function KnowledgeGraphScreen() {
@@ -603,8 +615,12 @@ export default function KnowledgeGraphScreen() {
     const connectedEdges = graph.edges.filter(
       (e) => e.source === selectedNode.id || e.target === selectedNode.id
     )
-    return { node: selectedNode, connections: connectedEdges }
-  }, [selectedNode, graph.edges])
+    // Find child nodes (nodes that have this node as parent)
+    const childNodes = graph.nodes.filter(
+      (n) => n.parent_id === Number(selectedNode.id)
+    )
+    return { node: selectedNode, connections: connectedEdges, children: childNodes }
+  }, [selectedNode, graph.edges, graph.nodes])
 
   return (
     <View style={styles.container}>
@@ -688,6 +704,29 @@ export default function KnowledgeGraphScreen() {
               />
               <Text style={styles.infoText}>{nodeInfo.node.mastery_level}/5</Text>
             </View>
+
+            {/* Children nodes list */}
+            {nodeInfo.children.length > 0 && (
+              <View style={styles.childrenSection}>
+                <Text style={styles.sectionLabel}>子知识点 ({nodeInfo.children.length})</Text>
+                {nodeInfo.children.map((child) => (
+                  <TouchableOpacity
+                    key={child.id}
+                    style={styles.childItem}
+                    onPress={() => {
+                      setSelectedNode(child)
+                      setFocusedId(child.id)
+                    }}
+                  >
+                    <View style={styles.childRow}>
+                      <View style={[styles.childDot, { backgroundColor: SUBJECT_COLORS[child.subject] || colors.primary }]} />
+                      <Text style={styles.childText}>{child.label}</Text>
+                      <Chip compact style={styles.childChip}>{SUBJECTS[child.subject] || child.subject}</Chip>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
 
             {/* Connection descriptions & errors */}
             {nodeInfo.connections.length > 0 && (
@@ -1074,6 +1113,13 @@ const styles = StyleSheet.create({
   masteryRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
   masteryBar: { flex: 1, height: 6, borderRadius: 3 },
   connectionSection: { marginTop: spacing.sm },
+  childrenSection: { marginTop: spacing.sm, marginBottom: spacing.sm },
+  sectionLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: spacing.xs },
+  childItem: { paddingVertical: 4 },
+  childRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  childDot: { width: 8, height: 8, borderRadius: 4 },
+  childText: { fontSize: 12, color: colors.textPrimary, flex: 1 },
+  childChip: { backgroundColor: 'transparent' },
   connectionItem: { paddingVertical: 4 },
   connectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   connectionText: { fontSize: 12, color: colors.textPrimary, flex: 1 },
