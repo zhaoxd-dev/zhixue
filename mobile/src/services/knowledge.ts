@@ -5,6 +5,7 @@ export const knowledgeService = {
   async getGraph(childId: number, params: {
     subject?: string
     grade?: number
+    max_grade?: number
   }): Promise<KnowledgeGraph> {
     const { data } = await api.get(`/knowledge/graph/${childId}`, { params })
     return data
@@ -99,6 +100,58 @@ export const knowledgeService = {
   async getPointErrors(pointId: number, childId: number): Promise<ErrorBookBrief[]> {
     const { data } = await api.get(`/knowledge/points/${pointId}/errors`, {
       params: { child_id: childId },
+    })
+    return data
+  },
+
+  // 图片识别创建子节点
+  async recognizeChildrenFromImage(parentId: number, imageUri: string, modelId?: string): Promise<RecognizeImageResponse> {
+    // 创建FormData
+    const formData = new FormData()
+
+    // 处理图片URI
+    if (imageUri.startsWith('file://')) {
+      // React Native 文件路径
+      const fileName = imageUri.split('/').pop() || 'image.jpg'
+      const fileType = fileName.endsWith('.png') ? 'image/png' : 'image/jpeg'
+
+      formData.append('image', {
+        uri: imageUri,
+        name: fileName,
+        type: fileType,
+      } as any)
+    } else if (imageUri.startsWith('data:')) {
+      // base64 数据URI
+      const base64Data = imageUri.split(',')[1]
+      const mimeType = imageUri.match(/data:([^;]+);/)?.[1] || 'image/jpeg'
+      const fileName = `image.${mimeType.split('/')[1] || 'jpg'}`
+
+      formData.append('image', {
+        uri: imageUri,
+        name: fileName,
+        type: mimeType,
+      } as any)
+    }
+
+    if (modelId) {
+      formData.append('model_id', modelId)
+    }
+
+    const { data } = await api.post(`/knowledge/points/${parentId}/recognize-children`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+    return data
+  },
+
+  // 批量创建子节点（支持层级结构）
+  async batchCreateChildren(
+    parentId: number,
+    children: { title: string; formulas?: string[]; children?: { title: string; formulas?: string[]; children?: any[] }[] }[]
+  ): Promise<KnowledgePoint[]> {
+    const { data } = await api.post(`/knowledge/points/${parentId}/batch-create-children`, {
+      children,
     })
     return data
   },

@@ -86,7 +86,54 @@ Entry point: `backend/app/main.py` — registers all routers, auto-creates table
 - `src/services/` — 12 API service modules, one per backend router
 - `src/stores/` — Zustand state management
 - `src/types/` — 55+ TypeScript type definitions
-- Knowledge graph: `UniverseCanvas.tsx` — force-directed layout with breadcrumb drill-down, multi-selection, drag, position persistence
+- Knowledge graph: `UniverseCanvas.tsx` — **enhanced force-directed layout** with hierarchical clustering, anti-overlap, breadcrumb drill-down, multi-selection, drag, position persistence
+
+#### Knowledge Graph Layout Algorithm
+
+The frontend knowledge graph uses an optimized force-directed layout with the following design principles:
+
+**1. Anti-Overlap Mechanism**
+- Dynamic minimum distance based on node radii: `(r1 + r2) * 1.5 + 40px`
+- Extra repulsion force (3x) when nodes overlap
+- Cross-grade nodes get additional 1.5x repulsion multiplier
+- Iterations increased to 400 for stable convergence
+- Strong repulsion coefficient: `8000`
+
+**2. Hierarchical Clustering**
+- **Parent-Child Gravity**: Strong attraction between parent and child nodes
+  - Ideal distance: `parentRadius + 60 + sqrt(childCount) * 10`
+  - Force coefficient: `0.8` (stronger than chapter cohesion)
+- **Chapter Cohesion**: Weaker attraction to chapter centers (`0.06`)
+
+**3. Relationship-Based Spring Forces**
+Different relation types have different ideal distances:
+
+| Relation Type | Ideal Distance | Description |
+|--------------|----------------|-------------|
+| `parent_child` | 90px | Tight clustering for hierarchy |
+| `prerequisite` | 160px | Closer for learning sequence |
+| `extension` | 240px | Medium distance for related concepts |
+| `parallel` | 280px | Further for parallel topics |
+
+**4. Child Node Orbital Layout**
+- Dynamic orbit radius based on child count and sizes
+- Sorted by mastery level (higher mastery = top position)
+- Radius variation for large children to prevent overlap
+
+**Key Parameters:**
+```typescript
+const iterations = 400;        // Increased for stability
+const c_rep = 8000;            // Strong repulsion for anti-overlap
+const c_spring = 0.12;         // Gentle spring
+const c_chapter = 0.05;        // Weak chapter cohesion
+const c_hierarchy = 1.0;       // Strong parent-child gravity
+const crossGradeRepulsion = 1.5; // Extra repulsion for cross-grade nodes
+```
+
+**View Modes:**
+- **Overview Mode**: All galaxy nodes (parent knowledge points) visible with force-directed layout
+- **Focus Mode**: Selected node centered, children arranged in orbital ring, related nodes at relationship-appropriate distances
+
 - Vite proxies `/api` and `/uploads` to `http://localhost:8000`
 - Theme: Indigo `#6366f1`, 8px border radius
 
@@ -96,7 +143,58 @@ Entry point: `backend/app/main.py` — registers all routers, auto-creates table
 - `src/services/` — API layer (auth, children, homework, knowledge, tutor, errorbooks, upload)
 - `src/stores/` — Zustand (authStore, childStore)
 - `src/utils/sseClient.ts` — SSE streaming for AI tutor
-- Knowledge graph: SVG-based force-directed layout (d3-force + react-native-svg)
+- Knowledge graph: SVG-based force-directed layout (d3-force + react-native-svg) with **hierarchical focus mode**
+
+#### Knowledge Graph Hierarchy (Focus Mode)
+
+The knowledge graph implements a hierarchical browsing system to handle large numbers of knowledge points without UI clutter:
+
+**Two View Modes:**
+- **Root View** — Shows only top-level knowledge points (nodes without `parent_id`). Clean, uncluttered entry point.
+- **Focus View** — Centers on a selected node, displaying it with its descendants (up to configurable depth) and related connections.
+
+**Key Files:**
+- `src/screens/Knowledge/KnowledgeGraphScreen.tsx` — State management, filtering logic, navigation UI
+- `src/screens/Knowledge/ForceGraph.tsx` — Visual rendering, force simulation, node styling
+
+**State Management:**
+```typescript
+focusMode: 'root' | 'node'          // Current view mode
+focusNodeId: string | null           // Center node in focus mode
+visibleDepth: number                 // How many levels of children to show (1-3)
+focusHistory: string[]               // Navigation stack for back button
+```
+
+**Node Filtering Logic:**
+- Root view: `nodes.filter(n => n.parent_id === null)`
+- Focus view: Recursive collection of focus node + children up to `visibleDepth`, plus connected nodes
+
+**Visual Hierarchy:**
+| Node Type | Size | Style |
+|-----------|------|-------|
+| Focus center | MAX_RADIUS (36px) | Golden stroke, glow effect |
+| Direct children | 75% of max | Solid border |
+| Grandchildren | 55% of max | Slight dashed border |
+| Deeper nodes | 40% of max | More transparent |
+
+**Parent Nodes:** Display an orange badge with child count in top-right corner.
+
+**Navigation:**
+- Tap parent node in root view → Enter focus mode
+- Back button → Return to previous focus node
+- "Return to Root" button → Exit to root view
+- Depth selector (1/2/3) → Adjust visible levels
+
+**Creating with Parent Selection:**
+When creating a new knowledge point, users can select parent via:
+1. "Top-level" option (no parent)
+2. Currently selected node (default if one selected)
+3. Search modal to find any node by name (shows hierarchy path like "数学 > 代数 > 方程")
+
+**Implementation Notes:**
+- Force simulation uses stronger radial force in focus mode to arrange children around center
+- Parent-child links have shorter distance (50px) and higher strength (2.0) than relation links
+- Focus node attracts more strongly in charge force (-500 vs -150)
 
 ## Conventions
 

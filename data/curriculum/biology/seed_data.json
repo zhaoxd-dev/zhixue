@@ -1,0 +1,656 @@
+{
+  "metadata": {
+    "subject": "biology",
+    "curriculum": "人教版",
+    "version": "1.0.0",
+    "description": "K-12生物知识点种子数据，覆盖初中(7-8年级)、高中(10-12年级)核心知识体系",
+    "created_at": "2025-01-01",
+    "total_grades": 12
+  },
+  "knowledge_points": [
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第一章 认识生物",
+      "title": "生物的特征",
+      "content": "了解生物的基本特征，能够区分生物与非生物",
+      "difficulty": 1,
+      "tags": ["生物", "特征", "基础"],
+      "children": [
+        {"title": "生命特征", "content": "新陈代谢、生长发育、繁殖、遗传变异、应激性是生物的基本生命特征"},
+        {"title": "生物与非生物", "content": "生物具有生命特征，非生物不具备生命特征，如石头、水属于非生物"},
+        {"title": "应激性", "content": "生物对外界刺激作出反应的特性，如含羞草叶片闭合、飞蛾扑火"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第一章 认识生物",
+      "title": "调查周边环境中的生物",
+      "content": "学习科学调查方法，认识身边的生物种类",
+      "difficulty": 1,
+      "tags": ["调查", "方法", "生物多样性"],
+      "children": [
+        {"title": "调查法", "content": "科学调查的一般步骤：明确目的、制定方案、实施调查、记录整理、分析结果"},
+        {"title": "生物分类", "content": "按照形态结构分为植物、动物和其他生物；按照生活环境分为陆生生物和水生生物"},
+        {"title": "记录方法", "content": "调查记录包括生物名称、数量、生活环境、形态特征等"}
+      ],
+      "relations": [{"target": "生物的特征", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第二章 了解生物圈",
+      "title": "生物与环境的关系",
+      "content": "理解生物与环境的相互影响，认识生态因素",
+      "difficulty": 2,
+      "tags": ["环境", "生态因素", "适应"],
+      "children": [
+        {"title": "生态因素", "content": "影响生物生活和分布的因素，包括非生物因素（光、温度、水）和生物因素"},
+        {"title": "生物对环境的适应", "content": "生物形态结构和生理功能适应环境，如仙人掌的刺、北极熊的白毛"},
+        {"title": "生物对环境的影响", "content": "生物也能改变环境，如植物防风固沙、蚯蚓改良土壤"}
+      ],
+      "relations": [{"target": "生物的特征", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第二章 了解生物圈",
+      "title": "生态系统",
+      "content": "掌握生态系统的组成、结构和功能",
+      "difficulty": 2,
+      "tags": ["生态系统", "食物链", "能量流动"],
+      "children": [
+        {"title": "生态系统的组成", "content": "由生物部分（生产者、消费者、分解者）和非生物部分（阳光、空气、水）组成"},
+        {"title": "食物链和食物网", "content": "生产者与消费者之间的吃与被吃关系形成食物链，多条食物链交织成食物网"},
+        {"title": "能量流动", "content": "能量沿食物链单向流动、逐级递减，传递效率约为10%-20%"},
+        {"title": "生态平衡", "content": "生态系统中各种生物数量和比例维持相对稳定的状态"}
+      ],
+      "relations": [{"target": "生物与环境的关系", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第二章 了解生物圈",
+      "title": "生物圈",
+      "content": "认识地球上最大的生态系统——生物圈",
+      "difficulty": 1,
+      "tags": ["生物圈", "圈层", "地球"],
+      "children": [
+        {"title": "生物圈的范围", "content": "以海平面为标准，向上约10千米，向下约10千米，厚度约20千米的圈层"},
+        {"title": "生物圈的组成", "content": "包括大气圈的底部、水圈的大部和岩石圈的表面"},
+        {"title": "保护生物圈", "content": "生物圈是人类和其他生物共同的家园，需要保护生物多样性"}
+      ],
+      "relations": [{"target": "生态系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第三章 细胞是生命活动的基本单位",
+      "title": "显微镜的使用",
+      "content": "掌握显微镜的结构和正确使用方法",
+      "difficulty": 2,
+      "tags": ["显微镜", "观察", "细胞"],
+      "children": [
+        {"title": "显微镜结构", "content": "光学显微镜由目镜、物镜、镜筒、载物台、反光镜、粗准焦螺旋、细准焦螺旋等组成"},
+        {"title": "使用方法", "content": "取镜安放、对光、放置标本、观察、收镜五个步骤"},
+        {"title": "成像特点", "content": "显微镜成倒像，物像放大倍数=目镜倍数×物镜倍数"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第三章 细胞是生命活动的基本单位",
+      "title": "植物细胞",
+      "content": "掌握植物细胞的基本结构和功能",
+      "difficulty": 2,
+      "tags": ["植物细胞", "细胞壁", "叶绿体"],
+      "children": [
+        {"title": "细胞壁", "content": "植物细胞最外层，具有保护和支持作用，维持细胞形态"},
+        {"title": "细胞膜", "content": "控制物质进出细胞，具有选择透过性"},
+        {"title": "细胞质", "content": "细胞膜以内、细胞核以外的部分，含有叶绿体和液泡等结构"},
+        {"title": "细胞核", "content": "含有遗传物质，是细胞生命活动的控制中心"}
+      ],
+      "relations": [{"target": "显微镜的使用", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第三章 细胞是生命活动的基本单位",
+      "title": "动物细胞",
+      "content": "掌握动物细胞的基本结构和功能，比较动植物细胞的异同",
+      "difficulty": 2,
+      "tags": ["动物细胞", "细胞膜", "细胞核"],
+      "children": [
+        {"title": "动物细胞结构", "content": "包括细胞膜、细胞质、细胞核，没有细胞壁、叶绿体和液泡"},
+        {"title": "动植物细胞比较", "content": "相同点：都有细胞膜、细胞质、细胞核；不同点：植物有细胞壁、叶绿体、液泡"},
+        {"title": "细胞学说", "content": "细胞是生物体结构和功能的基本单位，除病毒外生物都由细胞构成"}
+      ],
+      "relations": [{"target": "植物细胞", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第四章 细胞的生活",
+      "title": "细胞的生活需要物质和能量",
+      "content": "理解细胞的生活需要物质和能量，认识细胞中的能量转换器",
+      "difficulty": 3,
+      "tags": ["细胞", "物质", "能量", "叶绿体", "线粒体"],
+      "children": [
+        {"title": "细胞中的物质", "content": "无机物（水、无机盐）和有机物（糖类、脂质、蛋白质、核酸）"},
+        {"title": "细胞膜控制物质进出", "content": "有用物质进入、废物排出、有害物质阻挡"},
+        {"title": "能量转换器", "content": "叶绿体将光能转化为化学能，线粒体将化学能释放供细胞利用"}
+      ],
+      "relations": [{"target": "植物细胞", "type": "prerequisite"}, {"target": "动物细胞", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第四章 细胞的生活",
+      "title": "细胞核是控制中心",
+      "content": "理解细胞核含有遗传信息，是细胞的控制中心",
+      "difficulty": 2,
+      "tags": ["细胞核", "遗传", "DNA"],
+      "children": [
+        {"title": "遗传信息", "content": "细胞核中的DNA携带遗传信息，控制生物的遗传和发育"},
+        {"title": "克隆羊多莉", "content": "多莉的遗传性状与供核母羊一致，证明细胞核控制遗传"},
+        {"title": "染色体", "content": "由DNA和蛋白质组成，是遗传物质的主要载体"}
+      ],
+      "relations": [{"target": "细胞的生活需要物质和能量", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第五章 生物体的结构层次",
+      "title": "细胞的分裂和分化",
+      "content": "理解细胞分裂和分化的概念及意义",
+      "difficulty": 3,
+      "tags": ["细胞分裂", "细胞分化", "生长"],
+      "children": [
+        {"title": "细胞分裂", "content": "一个细胞分成两个细胞，使细胞数目增多，遗传物质先复制后平分"},
+        {"title": "细胞生长", "content": "细胞体积由小变大，受细胞表面积与体积比限制"},
+        {"title": "细胞分化", "content": "细胞在形态、结构和功能上发生差异性变化，形成不同组织"},
+        {"title": "细胞癌变", "content": "细胞异常分裂和分化，形成肿瘤，可无限增殖并转移"}
+      ],
+      "relations": [{"target": "细胞核是控制中心", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第五章 生物体的结构层次",
+      "title": "动物体的结构层次",
+      "content": "掌握动物体的结构层次：细胞→组织→器官→系统→个体",
+      "difficulty": 2,
+      "tags": ["结构层次", "组织", "器官", "系统"],
+      "children": [
+        {"title": "动物组织", "content": "上皮组织、结缔组织、肌肉组织、神经组织四大基本组织"},
+        {"title": "器官", "content": "不同组织按一定次序结合形成具有一定功能的结构，如心脏、胃"},
+        {"title": "系统", "content": "多个器官按一定次序组合完成一项或几项生理功能，如消化系统、呼吸系统"}
+      ],
+      "relations": [{"target": "细胞的分裂和分化", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 7,
+      "chapter": "第五章 生物体的结构层次",
+      "title": "植物体的结构层次",
+      "content": "掌握植物体的结构层次：细胞→组织→器官→个体",
+      "difficulty": 2,
+      "tags": ["结构层次", "组织", "器官"],
+      "children": [
+        {"title": "植物组织", "content": "分生组织、保护组织、营养组织、输导组织、机械组织"},
+        {"title": "植物器官", "content": "营养器官（根、茎、叶）和生殖器官（花、果实、种子）"},
+        {"title": "绿色开花植物", "content": "由根、茎、叶、花、果实、种子六大器官组成"}
+      ],
+      "relations": [{"target": "细胞的分裂和分化", "type": "prerequisite"}, {"target": "动物体的结构层次", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 8,
+      "chapter": "第一章 动物的主要类群",
+      "title": "无脊椎动物",
+      "content": "认识无脊椎动物的主要类群及其特征",
+      "difficulty": 2,
+      "tags": ["无脊椎动物", "腔肠动物", "节肢动物"],
+      "children": [
+        {"title": "腔肠动物", "content": "身体呈辐射对称，有口无肛门，如水螅、水母、珊瑚虫"},
+        {"title": "环节动物", "content": "身体由许多相似的体节组成，如蚯蚓、沙蚕"},
+        {"title": "节肢动物", "content": "身体分部，足和触角分节，体表有外骨骼，如蝗虫、蜘蛛、虾"},
+        {"title": "软体动物", "content": "身体柔软，有外套膜和贝壳，如河蚌、蜗牛、乌贼"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "biology",
+      "grade": 8,
+      "chapter": "第一章 动物的主要类群",
+      "title": "脊椎动物",
+      "content": "认识脊椎动物的主要类群及其进化历程",
+      "difficulty": 2,
+      "tags": ["脊椎动物", "鱼类", "鸟类", "哺乳类"],
+      "children": [
+        {"title": "鱼类", "content": "生活在水中，用鳃呼吸，用鳍游泳，体表有鳞片"},
+        {"title": "两栖类", "content": "幼体水生用鳃呼吸，成体水陆两栖用肺和皮肤呼吸，如青蛙"},
+        {"title": "爬行类", "content": "体表有角质鳞片或甲，用肺呼吸，卵生，如蛇、龟、鳄鱼"},
+        {"title": "鸟类", "content": "体表被羽，前肢变成翼，用肺呼吸，体温恒定"},
+        {"title": "哺乳类", "content": "体表被毛，胎生哺乳，体温恒定，如人、虎、鲸"}
+      ],
+      "relations": [{"target": "无脊椎动物", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 8,
+      "chapter": "第二章 动物的运动和行为",
+      "title": "动物的运动",
+      "content": "理解动物运动的结构基础和运动原理",
+      "difficulty": 3,
+      "tags": ["运动", "骨骼", "肌肉", "关节"],
+      "children": [
+        {"title": "运动系统组成", "content": "由骨、骨连结（关节）和骨骼肌三部分组成"},
+        {"title": "关节结构", "content": "关节面、关节囊、关节腔三部分，既牢固又灵活"},
+        {"title": "运动的产生", "content": "骨骼肌受神经刺激收缩，牵动骨绕关节活动"},
+        {"title": "运动的意义", "content": "有利于觅食、避敌、繁殖和适应环境变化"}
+      ],
+      "relations": [{"target": "脊椎动物", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 8,
+      "chapter": "第三章 细菌和真菌",
+      "title": "细菌和真菌",
+      "content": "认识细菌和真菌的形态结构、营养方式和生殖方式",
+      "difficulty": 3,
+      "tags": ["细菌", "真菌", "微生物"],
+      "children": [
+        {"title": "细菌", "content": "单细胞原核生物，无成形细胞核，分裂生殖，如大肠杆菌、乳酸菌"},
+        {"title": "真菌", "content": "有单细胞（酵母菌）和多细胞（霉菌、蘑菇），有成形细胞核，孢子生殖"},
+        {"title": "细菌和真菌在自然界的作用", "content": "作为分解者参与物质循环，引起动植物和人患病，与动植物共生"},
+        {"title": "人类对细菌和真菌的利用", "content": "食品制作（发酵）、疾病防治（抗生素）、环境保护（污水处理）"}
+      ],
+      "relations": [{"target": "细胞的生活需要物质和能量", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 8,
+      "chapter": "第四章 生物的多样性",
+      "title": "生物的多样性",
+      "content": "认识生物多样性的三个层次及其保护",
+      "difficulty": 2,
+      "tags": ["生物多样性", "基因", "物种", "生态系统"],
+      "children": [
+        {"title": "生物种类多样性", "content": "一定区域内生物种类（物种）的丰富程度"},
+        {"title": "基因多样性", "content": "同种生物不同个体基因组成有差异，是生物多样性的实质"},
+        {"title": "生态系统多样性", "content": "生物群落及其生态过程的多样性"},
+        {"title": "生物多样性保护", "content": "建立自然保护区、迁地保护、建立种质库、加强法制教育"}
+      ],
+      "relations": [{"target": "生态系统", "type": "prerequisite"}, {"target": "脊椎动物", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第一章 走近细胞",
+      "title": "细胞是生命活动的基本单位",
+      "content": "从分子水平理解细胞的结构和功能，建立细胞是生命活动基本单位的观念",
+      "difficulty": 3,
+      "tags": ["细胞", "生命系统", "显微镜"],
+      "children": [
+        {"title": "生命系统的结构层次", "content": "细胞→组织→器官→系统→个体→种群→群落→生态系统→生物圈"},
+        {"title": "细胞的多样性和统一性", "content": "不同细胞形态功能各异，但都有细胞膜、细胞质、遗传物质等基本结构"},
+        {"title": "原核细胞和真核细胞", "content": "原核细胞无核膜包被的细胞核，真核细胞有核膜包被的细胞核"}
+      ],
+      "relations": [{"target": "植物细胞", "type": "prerequisite"}, {"target": "动物细胞", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第二章 组成细胞的分子",
+      "title": "蛋白质和核酸",
+      "content": "掌握蛋白质和核酸的结构、功能及其在生命活动中的重要作用",
+      "difficulty": 4,
+      "tags": ["蛋白质", "核酸", "氨基酸", "DNA", "RNA"],
+      "children": [
+        {"title": "蛋白质的结构", "content": "由氨基酸通过肽键连接形成多肽链，经折叠形成具有特定空间结构的蛋白质"},
+        {"title": "蛋白质的功能", "content": "结构蛋白、催化（酶）、运输、免疫、调节等多种功能"},
+        {"title": "核酸的种类", "content": "DNA（脱氧核糖核酸）和RNA（核糖核酸），是遗传信息的载体"},
+        {"title": "DNA的结构", "content": "双螺旋结构，由脱氧核苷酸组成，碱基互补配对（A-T、G-C）"}
+      ],
+      "relations": [{"target": "细胞核是控制中心", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第二章 组成细胞的分子",
+      "title": "糖类和脂质",
+      "content": "掌握糖类和脂质的种类、结构和功能",
+      "difficulty": 3,
+      "tags": ["糖类", "脂质", "能源", "储能"],
+      "children": [
+        {"title": "糖类的种类", "content": "单糖（葡萄糖、果糖）、二糖（蔗糖、麦芽糖）、多糖（淀粉、纤维素、糖原）"},
+        {"title": "糖类的功能", "content": "主要能源物质，构成细胞结构（纤维素是细胞壁成分）"},
+        {"title": "脂质的种类", "content": "脂肪、磷脂、固醇（胆固醇、性激素、维生素D）"},
+        {"title": "脂质的功能", "content": "储能物质、构成细胞膜、调节生命活动"}
+      ],
+      "relations": [{"target": "细胞的生活需要物质和能量", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第三章 细胞的基本结构",
+      "title": "细胞器和生物膜系统",
+      "content": "掌握各种细胞器的结构和功能，理解生物膜系统的概念",
+      "difficulty": 4,
+      "tags": ["细胞器", "生物膜", "内质网", "高尔基体"],
+      "children": [
+        {"title": "主要细胞器", "content": "线粒体（动力车间）、叶绿体（养料制造车间）、内质网、高尔基体、核糖体、溶酶体、液泡、中心体"},
+        {"title": "分泌蛋白的合成和运输", "content": "核糖体→内质网→高尔基体→细胞膜，需要线粒体供能"},
+        {"title": "生物膜系统", "content": "细胞膜、核膜和细胞器膜共同构成生物膜系统，在结构和功能上紧密联系"},
+        {"title": "细胞核的结构和功能", "content": "核膜、核仁、染色质，是遗传信息库和细胞代谢、遗传的控制中心"}
+      ],
+      "relations": [{"target": "蛋白质和核酸", "type": "prerequisite"}, {"target": "细胞是生命活动的基本单位", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第四章 细胞的物质输入和输出",
+      "title": "细胞的物质运输",
+      "content": "理解细胞膜的选择透过性和物质跨膜运输的方式",
+      "difficulty": 4,
+      "tags": ["物质运输", "跨膜运输", "主动运输", "被动运输"],
+      "children": [
+        {"title": "被动运输", "content": "自由扩散（高浓度→低浓度，不需载体和能量）和协助扩散（需载体）"},
+        {"title": "主动运输", "content": "低浓度→高浓度，需要载体蛋白和能量，如小肠吸收葡萄糖、氨基酸"},
+        {"title": "胞吞和胞吐", "content": "大分子物质进出细胞的方式，依赖细胞膜的流动性"},
+        {"title": "渗透作用", "content": "水分子通过半透膜从低浓度溶液向高浓度溶液扩散"}
+      ],
+      "relations": [{"target": "细胞器和生物膜系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第五章 细胞的能量供应和利用",
+      "title": "光合作用",
+      "content": "掌握光合作用的过程、影响因素及其在农业生产中的应用",
+      "difficulty": 4,
+      "tags": ["光合作用", "叶绿体", "光反应", "暗反应"],
+      "children": [
+        {"title": "光合色素", "content": "叶绿素a、叶绿素b、叶黄素、胡萝卜素，分布在类囊体薄膜上"},
+        {"title": "光反应", "content": "在类囊体薄膜上进行，水的光解产生氧气和[H]，合成ATP"},
+        {"title": "暗反应", "content": "在叶绿体基质中进行，CO₂固定和C₃还原，合成有机物"},
+        {"title": "影响光合作用的因素", "content": "光照强度、CO₂浓度、温度、水分、矿质元素"}
+      ],
+      "relations": [{"target": "细胞器和生物膜系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第五章 细胞的能量供应和利用",
+      "title": "细胞呼吸",
+      "content": "掌握有氧呼吸和无氧呼吸的过程、场所和意义",
+      "difficulty": 4,
+      "tags": ["细胞呼吸", "有氧呼吸", "无氧呼吸", "线粒体"],
+      "children": [
+        {"title": "有氧呼吸", "content": "在细胞质基质和线粒体中进行，将葡萄糖彻底氧化分解为CO₂和H₂O，释放大量能量"},
+        {"title": "无氧呼吸", "content": "在细胞质基质中进行，产物为乳酸或酒精和CO₂，释放少量能量"},
+        {"title": "呼吸作用的意义", "content": "为生命活动提供能量，为其他化合物合成提供中间产物"},
+        {"title": "影响呼吸作用的因素", "content": "温度、氧气浓度、水分、CO₂浓度"}
+      ],
+      "relations": [{"target": "光合作用", "type": "related"}, {"target": "细胞器和生物膜系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 10,
+      "chapter": "第六章 细胞的生命历程",
+      "title": "细胞增殖",
+      "content": "掌握细胞有丝分裂的过程、特征和意义",
+      "difficulty": 4,
+      "tags": ["有丝分裂", "细胞周期", "染色体"],
+      "children": [
+        {"title": "细胞周期", "content": "连续分裂的细胞从一次分裂完成到下一次分裂完成为止，包括分裂间期和分裂期"},
+        {"title": "有丝分裂过程", "content": "前期（染色质螺旋化）、中期（染色体排列赤道板）、后期（着丝点分裂）、末期（细胞质分裂）"},
+        {"title": "有丝分裂的意义", "content": "保持亲子代细胞遗传物质的稳定性，对生物遗传有重要意义"},
+        {"title": "无丝分裂", "content": "细胞核先延长，中部向内凹陷缢裂成两个细胞核，如蛙红细胞"}
+      ],
+      "relations": [{"target": "细胞的分裂和分化", "type": "prerequisite"}, {"target": "蛋白质和核酸", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第一章 遗传因子的发现",
+      "title": "孟德尔的豌豆杂交实验",
+      "content": "掌握分离定律和自由组合定律的实质及应用",
+      "difficulty": 4,
+      "tags": ["孟德尔", "分离定律", "自由组合定律", "遗传"],
+      "children": [
+        {"title": "分离定律", "content": "杂合子中等位基因随同源染色体分离而分离，分别进入不同配子，F₂表现型比3:1"},
+        {"title": "自由组合定律", "content": "非同源染色体上的非等位基因自由组合，F₂表现型比9:3:3:1"},
+        {"title": "假说演绎法", "content": "观察现象→提出问题→作出假说→演绎推理→实验验证→得出结论"},
+        {"title": "孟德尔成功的原因", "content": "选择豌豆作材料、由简到繁的研究思路、运用统计学方法、科学设计实验程序"}
+      ],
+      "relations": [{"target": "细胞增殖", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第二章 基因和染色体的关系",
+      "title": "减数分裂和受精作用",
+      "content": "掌握减数分裂的过程和受精作用的意义",
+      "difficulty": 5,
+      "tags": ["减数分裂", "受精作用", "染色体", "配子"],
+      "children": [
+        {"title": "减数分裂过程", "content": "染色体复制一次，细胞分裂两次，产生染色体数目减半的配子"},
+        {"title": "减数第一次分裂", "content": "同源染色体联会、四分体形成、交叉互换、同源染色体分离"},
+        {"title": "减数第二次分裂", "content": "着丝点分裂，姐妹染色单体分离，类似有丝分裂"},
+        {"title": "受精作用", "content": "精子和卵细胞融合，染色体数目恢复到体细胞水平，维持遗传稳定性"}
+      ],
+      "relations": [{"target": "孟德尔的豌豆杂交实验", "type": "prerequisite"}, {"target": "细胞增殖", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第三章 基因的本质",
+      "title": "DNA是主要的遗传物质",
+      "content": "通过经典实验理解DNA是遗传物质的证据",
+      "difficulty": 4,
+      "tags": ["DNA", "遗传物质", "肺炎双球菌", "噬菌体"],
+      "children": [
+        {"title": "格里菲思实验", "content": "肺炎双球菌转化实验，证明存在转化因子使R型菌转化为S型菌"},
+        {"title": "艾弗里实验", "content": "证明DNA是转化因子，是遗传物质"},
+        {"title": "赫尔希-蔡斯实验", "content": "T₂噬菌体侵染大肠杆菌实验，证明DNA是遗传物质"},
+        {"title": "RNA是遗传物质", "content": "烟草花叶病毒实验证明RNA也可以是遗传物质"}
+      ],
+      "relations": [{"target": "蛋白质和核酸", "type": "prerequisite"}, {"target": "减数分裂和受精作用", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第三章 基因的本质",
+      "title": "DNA的复制和基因表达",
+      "content": "掌握DNA复制、转录和翻译的过程",
+      "difficulty": 5,
+      "tags": ["DNA复制", "转录", "翻译", "基因表达"],
+      "children": [
+        {"title": "DNA复制", "content": "半保留复制，边解旋边复制，需要模板、原料、能量和酶"},
+        {"title": "转录", "content": "以DNA一条链为模板合成RNA的过程，在细胞核中进行"},
+        {"title": "翻译", "content": "以mRNA为模板，在核糖体上合成蛋白质的过程"},
+        {"title": "中心法则", "content": "遗传信息从DNA流向RNA，再流向蛋白质；逆转录病毒中RNA可流向DNA"}
+      ],
+      "relations": [{"target": "DNA是主要的遗传物质", "type": "prerequisite"}, {"target": "蛋白质的结构", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第五章 基因突变及其他变异",
+      "title": "生物的变异",
+      "content": "掌握基因突变、基因重组和染色体变异的类型和意义",
+      "difficulty": 4,
+      "tags": ["基因突变", "基因重组", "染色体变异", "变异"],
+      "children": [
+        {"title": "基因突变", "content": "DNA分子中碱基对的增添、缺失或替换，产生新基因，是变异的根本来源"},
+        {"title": "基因重组", "content": "减数分裂过程中同源染色体交叉互换和非同源染色体自由组合导致"},
+        {"title": "染色体变异", "content": "染色体结构变异（缺失、重复、倒位、易位）和染色体数目变异"},
+        {"title": "人类遗传病", "content": "单基因遗传病、多基因遗传病和染色体异常遗传病"}
+      ],
+      "relations": [{"target": "DNA的复制和基因表达", "type": "prerequisite"}, {"target": "减数分裂和受精作用", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第六章 生物的进化",
+      "title": "生物进化",
+      "content": "理解现代生物进化理论的核心内容",
+      "difficulty": 4,
+      "tags": ["进化", "自然选择", "种群", "物种"],
+      "children": [
+        {"title": "达尔文的自然选择学说", "content": "过度繁殖、生存斗争、遗传变异、适者生存"},
+        {"title": "现代生物进化理论", "content": "种群是进化的基本单位，突变和基因重组提供原材料，自然选择决定方向"},
+        {"title": "基因频率", "content": "某个基因占全部等位基因数的比率，是衡量进化的指标"},
+        {"title": "物种形成", "content": "经过地理隔离和生殖隔离形成新物种"}
+      ],
+      "relations": [{"target": "生物的变异", "type": "prerequisite"}, {"target": "孟德尔的豌豆杂交实验", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 11,
+      "chapter": "第七章 现代生物进化理论",
+      "title": "共同进化与生物多样性",
+      "content": "理解共同进化和生物多样性的形成",
+      "difficulty": 3,
+      "tags": ["共同进化", "生物多样性", "协同进化"],
+      "children": [
+        {"title": "共同进化", "content": "不同物种之间、生物与无机环境之间在相互影响中不断进化和发展"},
+        {"title": "生物多样性的形成", "content": "经过漫长的进化历程，形成基因多样性、物种多样性和生态系统多样性"},
+        {"title": "中性学说", "content": "分子水平上大多数进化改变和物种内的大多数变异是由中性突变随机固定引起的"}
+      ],
+      "relations": [{"target": "生物进化", "type": "prerequisite"}, {"target": "生物的多样性", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第一章 人体的内环境与稳态",
+      "title": "内环境稳态",
+      "content": "理解内环境的组成和稳态的调节机制",
+      "difficulty": 4,
+      "tags": ["内环境", "稳态", "神经调节", "体液调节"],
+      "children": [
+        {"title": "内环境的组成", "content": "血浆、组织液和淋巴构成细胞外液，是细胞生活的液体环境"},
+        {"title": "稳态的概念", "content": "正常机体通过调节作用，使各器官系统协调活动，维持内环境相对稳定"},
+        {"title": "稳态的调节机制", "content": "神经-体液-免疫调节网络是维持稳态的主要调节机制"},
+        {"title": "稳态的意义", "content": "内环境稳态是机体进行正常生命活动的必要条件"}
+      ],
+      "relations": [{"target": "细胞的物质运输", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第二章 动物和人体生命活动的调节",
+      "title": "神经调节",
+      "content": "掌握神经调节的基本方式和反射弧的结构",
+      "difficulty": 4,
+      "tags": ["神经调节", "反射", "反射弧", "神经递质"],
+      "children": [
+        {"title": "反射和反射弧", "content": "反射是神经调节的基本方式，反射弧由感受器、传入神经、神经中枢、传出神经、效应器组成"},
+        {"title": "兴奋的传导", "content": "神经纤维上以电信号（神经冲动）形式双向传导，神经元之间通过突触单向传递"},
+        {"title": "神经递质", "content": "突触前膜释放神经递质作用于突触后膜，引起兴奋或抑制"},
+        {"title": "神经系统分级调节", "content": "脊髓低级中枢受脑中高级中枢的调控"}
+      ],
+      "relations": [{"target": "内环境稳态", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第二章 动物和人体生命活动的调节",
+      "title": "体液调节",
+      "content": "掌握激素调节的特点和主要激素的作用",
+      "difficulty": 4,
+      "tags": ["激素", "体液调节", "甲状腺激素", "胰岛素"],
+      "children": [
+        {"title": "激素调节的特点", "content": "微量高效、通过体液运输、作用于靶器官和靶细胞"},
+        {"title": "甲状腺激素", "content": "促进新陈代谢和生长发育，提高神经系统兴奋性"},
+        {"title": "胰岛素和胰高血糖素", "content": "胰岛素降血糖，胰高血糖素升血糖，二者相互拮抗维持血糖平衡"},
+        {"title": "反馈调节", "content": "系统工作的效果反过来作为信息抑制该系统的工作，如甲状腺激素的分级调节"}
+      ],
+      "relations": [{"target": "神经调节", "type": "related"}, {"target": "内环境稳态", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第四章 种群和群落",
+      "title": "种群和群落",
+      "content": "掌握种群的数量特征和群落的结构",
+      "difficulty": 3,
+      "tags": ["种群", "群落", "种群密度", "群落演替"],
+      "children": [
+        {"title": "种群的特征", "content": "种群密度、出生率和死亡率、迁入率和迁出率、年龄组成、性别比例"},
+        {"title": "种群数量变化", "content": "J型曲线（理想条件）和S型曲线（有限环境），环境容纳量K值"},
+        {"title": "群落的结构", "content": "垂直结构和水平结构，群落中物种的种间关系（竞争、捕食、寄生、互利共生）"},
+        {"title": "群落演替", "content": "初生演替和次生演替，人类活动会影响演替的速度和方向"}
+      ],
+      "relations": [{"target": "生态系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第五章 生态系统及其稳定性",
+      "title": "生态系统的功能",
+      "content": "深入理解生态系统的能量流动、物质循环和信息传递",
+      "difficulty": 4,
+      "tags": ["能量流动", "物质循环", "碳循环", "信息传递"],
+      "children": [
+        {"title": "能量流动", "content": "单向流动、逐级递减，传递效率10%-20%，能量金字塔不可倒置"},
+        {"title": "物质循环", "content": "碳循环、氮循环等，物质在生物群落和无机环境之间循环往复"},
+        {"title": "碳循环", "content": "CO₂通过光合作用进入生物群落，通过呼吸作用和分解作用返回大气"},
+        {"title": "信息传递", "content": "物理信息、化学信息、行为信息，调节种间关系维持生态系统稳定"}
+      ],
+      "relations": [{"target": "种群和群落", "type": "prerequisite"}, {"target": "生态系统", "type": "prerequisite"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "第六章 生态环境的保护",
+      "title": "生态环境保护",
+      "content": "认识全球生态环境问题和保护生物多样性的措施",
+      "difficulty": 3,
+      "tags": ["环境保护", "全球变暖", "臭氧层", "生物多样性"],
+      "children": [
+        {"title": "全球生态环境问题", "content": "全球气候变化、臭氧层破坏、酸雨、水资源短缺、土地荒漠化、海洋污染"},
+        {"title": "生物多样性保护", "content": "就地保护（建立自然保护区）、迁地保护、加强教育和法制管理"},
+        {"title": "可持续发展", "content": "在不牺牲未来几代人需要的情况下，满足当代人的需求"}
+      ],
+      "relations": [{"target": "生态系统的功能", "type": "prerequisite"}, {"target": "生物的多样性", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "选修 现代生物科技专题",
+      "title": "基因工程",
+      "content": "掌握基因工程的基本工具和操作程序",
+      "difficulty": 5,
+      "tags": ["基因工程", "限制酶", "载体", "转基因"],
+      "children": [
+        {"title": "基因工程工具", "content": "限制酶（分子手术刀）、DNA连接酶（分子缝合针）、载体（分子运输车）"},
+        {"title": "基因工程步骤", "content": "获取目的基因→构建基因表达载体→导入受体细胞→目的基因的检测与鉴定"},
+        {"title": "基因工程应用", "content": "转基因作物、基因治疗、生产药物（胰岛素、干扰素）"},
+        {"title": "蛋白质工程", "content": "通过基因修饰或合成，对现有蛋白质进行改造或制造新蛋白质"}
+      ],
+      "relations": [{"target": "DNA的复制和基因表达", "type": "prerequisite"}, {"target": "生物的变异", "type": "related"}]
+    },
+    {
+      "subject": "biology",
+      "grade": 12,
+      "chapter": "选修 现代生物科技专题",
+      "title": "细胞工程和胚胎工程",
+      "content": "了解植物组织培养、动物细胞培养和胚胎工程的基本技术",
+      "difficulty": 4,
+      "tags": ["细胞工程", "胚胎工程", "组织培养", "克隆"],
+      "children": [
+        {"title": "植物组织培养", "content": "在无菌条件下将植物器官、组织或细胞培养成完整植株，原理是细胞全能性"},
+        {"title": "动物细胞培养", "content": "从动物机体取出相关组织，分散成单个细胞后在适宜培养基中生长增殖"},
+        {"title": "动物体细胞核移植", "content": "将体细胞核移入去核卵母细胞中，重组细胞发育成新个体（克隆）"},
+        {"title": "胚胎工程", "content": "体外受精、胚胎移植、胚胎分割等技术，应用于畜牧业和医学"}
+      ],
+      "relations": [{"target": "基因工程", "type": "related"}, {"target": "细胞增殖", "type": "prerequisite"}]
+    }
+  ]
+}

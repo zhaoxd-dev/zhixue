@@ -1,0 +1,2055 @@
+[
+  {
+    "id": 1,
+    "title": "20以内数的认识",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 2,
+        "title": "1-10的认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 1,
+        "children": []
+      },
+      {
+        "id": 3,
+        "title": "11-20的认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "20以内的加法",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 5,
+        "title": "10以内的加法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 4,
+        "children": []
+      },
+      {
+        "id": 6,
+        "title": "20以内的进位加法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 4,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "20以内的减法",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 8,
+        "title": "10以内的减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 7,
+        "children": []
+      },
+      {
+        "id": 9,
+        "title": "20以内的退位减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 7,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "认识图形（一）",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 11,
+    "title": "认识图形（二）",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 12,
+    "title": "分类与整理",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 13,
+    "title": "100以内数的认识",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 14,
+        "title": "数的组成",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 13,
+        "children": []
+      },
+      {
+        "id": 15,
+        "title": "数的顺序与大小比较",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 13,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "100以内的加减法（一）",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 17,
+    "title": "100以内的加减法（二）",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 18,
+        "title": "不进位/不退位加减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 17,
+        "children": []
+      },
+      {
+        "id": 19,
+        "title": "进位加法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 17,
+        "children": []
+      },
+      {
+        "id": 20,
+        "title": "退位减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 17,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "表内乘法",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 22,
+        "title": "乘法的初步认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 21,
+        "children": []
+      },
+      {
+        "id": 23,
+        "title": "2-6的乘法口诀",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 21,
+        "children": []
+      },
+      {
+        "id": 24,
+        "title": "7-9的乘法口诀",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 21,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "表内除法",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 26,
+        "title": "除法的初步认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 25,
+        "children": []
+      },
+      {
+        "id": 27,
+        "title": "用乘法口诀求商",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 25,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "长度单位",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 29,
+    "title": "时间的认识",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 30,
+    "title": "角的初步认识",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 31,
+    "title": "观察物体",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 32,
+    "title": "数据收集整理",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 33,
+    "title": "万以内数的认识",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 34,
+    "title": "万以内的加法和减法",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 35,
+        "title": "三位数加三位数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 34,
+        "children": []
+      },
+      {
+        "id": 36,
+        "title": "三位数减三位数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 34,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "有余数的除法",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 38,
+    "title": "多位数乘一位数",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 39,
+        "title": "两位数乘一位数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 38,
+        "children": []
+      },
+      {
+        "id": 40,
+        "title": "三位数乘一位数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 38,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "分数的初步认识",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 42,
+        "title": "几分之一",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 41,
+        "children": []
+      },
+      {
+        "id": 43,
+        "title": "几分之几",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 41,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "title": "小数的初步认识",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 45,
+    "title": "周长",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 46,
+    "title": "时分秒",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 47,
+    "title": "质量单位",
+    "subject": "math",
+    "difficulty": 1,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 48,
+    "title": "大数的认识",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 49,
+        "title": "亿以内数的认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 48,
+        "children": []
+      },
+      {
+        "id": 50,
+        "title": "数的改写与近似数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 48,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "title": "三位数乘两位数",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 52,
+    "title": "除数是两位数的除法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 53,
+    "title": "运算定律",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 54,
+        "title": "加法运算定律",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 53,
+        "children": []
+      },
+      {
+        "id": 55,
+        "title": "乘法运算定律",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 53,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "title": "小数的意义和性质",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 57,
+        "title": "小数的意义",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 56,
+        "children": []
+      },
+      {
+        "id": 58,
+        "title": "小数的性质与大小比较",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 56,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "title": "小数的加法和减法",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 60,
+    "title": "平行与垂直",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 61,
+    "title": "三角形",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 62,
+    "title": "面积",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 63,
+    "title": "小数乘法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 64,
+        "title": "小数乘整数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 63,
+        "children": []
+      },
+      {
+        "id": 65,
+        "title": "小数乘小数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 63,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "title": "小数除法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 67,
+        "title": "除数是整数的小数除法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 66,
+        "children": []
+      },
+      {
+        "id": 68,
+        "title": "除数是小数的小数除法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 66,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "title": "简易方程",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 70,
+        "title": "用字母表示数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 69,
+        "children": []
+      },
+      {
+        "id": 71,
+        "title": "解方程",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 69,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "title": "因数与倍数",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 73,
+        "title": "因数和倍数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 72,
+        "children": []
+      },
+      {
+        "id": 74,
+        "title": "质数与合数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 72,
+        "children": []
+      },
+      {
+        "id": 75,
+        "title": "最大公因数与最小公倍数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 72,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "title": "分数的加法和减法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 77,
+        "title": "同分母分数加减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 76,
+        "children": []
+      },
+      {
+        "id": 78,
+        "title": "异分母分数加减法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 76,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "title": "多边形的面积",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 80,
+        "title": "平行四边形的面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 79,
+        "children": []
+      },
+      {
+        "id": 81,
+        "title": "三角形的面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 79,
+        "children": []
+      },
+      {
+        "id": 82,
+        "title": "梯形的面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 79,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "title": "长方体和正方体",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 84,
+        "title": "表面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 83,
+        "children": []
+      },
+      {
+        "id": 85,
+        "title": "体积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 83,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "title": "分数乘法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 87,
+        "title": "分数乘整数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 86,
+        "children": []
+      },
+      {
+        "id": 88,
+        "title": "分数乘分数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 86,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "title": "分数除法",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 90,
+        "title": "倒数的认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 89,
+        "children": []
+      },
+      {
+        "id": 91,
+        "title": "分数除法计算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 89,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "title": "比",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 93,
+    "title": "百分数",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 94,
+        "title": "百分数的意义和写法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 93,
+        "children": []
+      },
+      {
+        "id": 95,
+        "title": "百分数与分数小数的互化",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 93,
+        "children": []
+      },
+      {
+        "id": 96,
+        "title": "百分数的应用",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 93,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "title": "负数",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 98,
+    "title": "比例",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 99,
+        "title": "比例的意义和基本性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 98,
+        "children": []
+      },
+      {
+        "id": 100,
+        "title": "正比例与反比例",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 98,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "title": "圆",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 102,
+        "title": "圆的认识",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 101,
+        "children": []
+      },
+      {
+        "id": 103,
+        "title": "圆的周长",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 101,
+        "children": []
+      },
+      {
+        "id": 104,
+        "title": "圆的面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 101,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "title": "圆柱与圆锥",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 106,
+    "title": "扇形统计图",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 107,
+    "title": "有理数",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 108,
+        "title": "正数和负数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 107,
+        "children": []
+      },
+      {
+        "id": 109,
+        "title": "数轴与绝对值",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 107,
+        "children": []
+      },
+      {
+        "id": 110,
+        "title": "有理数的运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 107,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "title": "整式的加减",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 112,
+        "title": "单项式与多项式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 111,
+        "children": []
+      },
+      {
+        "id": 113,
+        "title": "合并同类项",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 111,
+        "children": []
+      },
+      {
+        "id": 114,
+        "title": "去括号与添括号",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 111,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "title": "一元一次方程",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 116,
+        "title": "等式的性质与方程",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 115,
+        "children": []
+      },
+      {
+        "id": 117,
+        "title": "解一元一次方程",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 115,
+        "children": []
+      },
+      {
+        "id": 118,
+        "title": "一元一次方程的应用",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 115,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "title": "几何图形初步",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 120,
+        "title": "直线、射线与线段",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 119,
+        "children": []
+      },
+      {
+        "id": 121,
+        "title": "角",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 119,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "title": "相交线与平行线",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 123,
+        "title": "相交线",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 122,
+        "children": []
+      },
+      {
+        "id": 124,
+        "title": "平行线的判定与性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 122,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "title": "二元一次方程组",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 126,
+        "title": "代入消元法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 125,
+        "children": []
+      },
+      {
+        "id": 127,
+        "title": "加减消元法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 125,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "title": "一元一次不等式",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 129,
+    "title": "数据的收集与整理",
+    "subject": "math",
+    "difficulty": 2,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 130,
+    "title": "整式的乘除与因式分解",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 131,
+        "title": "幂的运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 130,
+        "children": []
+      },
+      {
+        "id": 132,
+        "title": "整式的乘法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 130,
+        "children": []
+      },
+      {
+        "id": 133,
+        "title": "乘法公式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 130,
+        "children": []
+      },
+      {
+        "id": 134,
+        "title": "因式分解",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 130,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "title": "分式",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 136,
+    "title": "二次根式",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 137,
+        "title": "二次根式的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 136,
+        "children": []
+      },
+      {
+        "id": 138,
+        "title": "二次根式的运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 136,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "title": "一次函数",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 140,
+        "title": "函数的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 139,
+        "children": []
+      },
+      {
+        "id": 141,
+        "title": "正比例函数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 139,
+        "children": []
+      },
+      {
+        "id": 142,
+        "title": "一次函数的图象与性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 139,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "title": "全等三角形",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 144,
+        "title": "全等三角形的性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 143,
+        "children": []
+      },
+      {
+        "id": 145,
+        "title": "三角形全等的判定",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 143,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "title": "轴对称",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 147,
+    "title": "勾股定理",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 148,
+        "title": "勾股定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 147,
+        "children": []
+      },
+      {
+        "id": 149,
+        "title": "勾股定理的逆定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 147,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "title": "平行四边形",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 151,
+        "title": "平行四边形的性质与判定",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 150,
+        "children": []
+      },
+      {
+        "id": 152,
+        "title": "特殊平行四边形",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 150,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "title": "数据的分析",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 154,
+    "title": "一元二次方程",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 155,
+        "title": "一元二次方程的解法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 154,
+        "children": []
+      },
+      {
+        "id": 156,
+        "title": "判别式与根的情况",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 154,
+        "children": []
+      },
+      {
+        "id": 157,
+        "title": "韦达定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 154,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "title": "二次函数",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 159,
+        "title": "二次函数的图象",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 158,
+        "children": []
+      },
+      {
+        "id": 160,
+        "title": "二次函数的性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 158,
+        "children": []
+      },
+      {
+        "id": 161,
+        "title": "二次函数的应用",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 158,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "title": "反比例函数",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 163,
+    "title": "旋转",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 164,
+    "title": "相似三角形",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 165,
+        "title": "相似三角形的判定",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 164,
+        "children": []
+      },
+      {
+        "id": 166,
+        "title": "相似三角形的性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 164,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "title": "锐角三角函数",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 168,
+        "title": "三角函数的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 167,
+        "children": []
+      },
+      {
+        "id": 169,
+        "title": "解直角三角形",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 167,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "title": "圆（初中）",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 171,
+        "title": "圆的基本性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 170,
+        "children": []
+      },
+      {
+        "id": 172,
+        "title": "直线与圆的位置关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 170,
+        "children": []
+      },
+      {
+        "id": 173,
+        "title": "弧长与扇形面积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 170,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "title": "概率",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 175,
+        "title": "概率的基本概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 174,
+        "children": []
+      },
+      {
+        "id": 176,
+        "title": "概率的计算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 174,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "title": "集合",
+    "subject": "math",
+    "difficulty": 3,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 178,
+        "title": "集合的概念与表示",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 177,
+        "children": []
+      },
+      {
+        "id": 179,
+        "title": "集合间的关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 177,
+        "children": []
+      },
+      {
+        "id": 180,
+        "title": "集合的运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 177,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "title": "常用逻辑用语",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": []
+  },
+  {
+    "id": 182,
+    "title": "函数的概念与性质",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 183,
+        "title": "函数的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 182,
+        "children": []
+      },
+      {
+        "id": 184,
+        "title": "函数的单调性",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 182,
+        "children": []
+      },
+      {
+        "id": 185,
+        "title": "函数的奇偶性",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 182,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "title": "指数函数与对数函数",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 187,
+        "title": "指数与指数函数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 186,
+        "children": []
+      },
+      {
+        "id": 188,
+        "title": "对数与对数函数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 186,
+        "children": []
+      },
+      {
+        "id": 189,
+        "title": "幂函数",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 186,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "title": "三角函数",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 191,
+        "title": "任意角与弧度制",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 190,
+        "children": []
+      },
+      {
+        "id": 192,
+        "title": "三角函数的定义",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 190,
+        "children": []
+      },
+      {
+        "id": 193,
+        "title": "三角函数的图象与性质",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 190,
+        "children": []
+      },
+      {
+        "id": 194,
+        "title": "三角函数的图象变换",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 190,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "title": "三角恒等变换",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 196,
+        "title": "两角和与差公式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 195,
+        "children": []
+      },
+      {
+        "id": 197,
+        "title": "二倍角公式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 195,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "title": "平面向量",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 199,
+        "title": "向量的概念与运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 198,
+        "children": []
+      },
+      {
+        "id": 200,
+        "title": "向量的坐标表示",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 198,
+        "children": []
+      },
+      {
+        "id": 201,
+        "title": "向量的数量积",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 198,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "title": "数列",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 203,
+        "title": "等差数列",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 202,
+        "children": []
+      },
+      {
+        "id": 204,
+        "title": "等比数列",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 202,
+        "children": []
+      },
+      {
+        "id": 205,
+        "title": "数列求和方法",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 202,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "title": "不等式",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 207,
+        "title": "一元二次不等式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 206,
+        "children": []
+      },
+      {
+        "id": 208,
+        "title": "基本不等式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 206,
+        "children": []
+      },
+      {
+        "id": 209,
+        "title": "线性规划",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 206,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "title": "立体几何初步",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 211,
+        "title": "空间几何体",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 210,
+        "children": []
+      },
+      {
+        "id": 212,
+        "title": "空间中的平行关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 210,
+        "children": []
+      },
+      {
+        "id": 213,
+        "title": "空间中的垂直关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 210,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 214,
+    "title": "直线与方程",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 215,
+        "title": "直线的斜率",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 214,
+        "children": []
+      },
+      {
+        "id": 216,
+        "title": "直线方程的各种形式",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 214,
+        "children": []
+      },
+      {
+        "id": 217,
+        "title": "两直线的位置关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 214,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "title": "圆与方程",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 219,
+        "title": "圆的方程",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 218,
+        "children": []
+      },
+      {
+        "id": 220,
+        "title": "直线与圆的位置关系",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 218,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 221,
+    "title": "解三角形",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 222,
+        "title": "正弦定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 221,
+        "children": []
+      },
+      {
+        "id": 223,
+        "title": "余弦定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 221,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 224,
+    "title": "导数及其应用",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 225,
+        "title": "导数的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 224,
+        "children": []
+      },
+      {
+        "id": 226,
+        "title": "求导法则",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 224,
+        "children": []
+      },
+      {
+        "id": 227,
+        "title": "导数的应用",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 224,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 228,
+    "title": "计数原理",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 229,
+        "title": "排列",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 228,
+        "children": []
+      },
+      {
+        "id": 230,
+        "title": "组合",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 228,
+        "children": []
+      },
+      {
+        "id": 231,
+        "title": "二项式定理",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 228,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 232,
+    "title": "概率与统计",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 233,
+        "title": "古典概型与几何概型",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 232,
+        "children": []
+      },
+      {
+        "id": 234,
+        "title": "条件概率与独立事件",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 232,
+        "children": []
+      },
+      {
+        "id": 235,
+        "title": "离散型随机变量",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 232,
+        "children": []
+      },
+      {
+        "id": 236,
+        "title": "二项分布与正态分布",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 232,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 237,
+    "title": "复数",
+    "subject": "math",
+    "difficulty": 4,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 238,
+        "title": "复数的概念",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 237,
+        "children": []
+      },
+      {
+        "id": 239,
+        "title": "复数的运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 237,
+        "children": []
+      },
+      {
+        "id": 240,
+        "title": "复数的几何意义",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 237,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 241,
+    "title": "圆锥曲线",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 242,
+        "title": "椭圆",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 241,
+        "children": []
+      },
+      {
+        "id": 243,
+        "title": "双曲线",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 241,
+        "children": []
+      },
+      {
+        "id": 244,
+        "title": "抛物线",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 241,
+        "children": []
+      },
+      {
+        "id": 245,
+        "title": "直线与圆锥曲线综合",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 241,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": 246,
+    "title": "空间向量与立体几何",
+    "subject": "math",
+    "difficulty": 5,
+    "parent_id": null,
+    "children": [
+      {
+        "id": 247,
+        "title": "空间向量及其运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 246,
+        "children": []
+      },
+      {
+        "id": 248,
+        "title": "空间向量的坐标运算",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 246,
+        "children": []
+      },
+      {
+        "id": 249,
+        "title": "向量法解立体几何",
+        "subject": "math",
+        "difficulty": 1,
+        "parent_id": 246,
+        "children": []
+      }
+    ]
+  }
+]

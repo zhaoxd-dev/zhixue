@@ -1,0 +1,864 @@
+{
+  "metadata": {
+    "subject": "physics",
+    "curriculum": "人教版",
+    "version": "1.0.0",
+    "description": "K-12物理知识点种子数据，覆盖初中(8-9年级)、高中(10-12年级)核心知识体系",
+    "created_at": "2025-01-01",
+    "total_grades": 12
+  },
+  "knowledge_points": [
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第一章 机械运动",
+      "title": "长度和时间的测量",
+      "content": "了解国际单位制中长度和时间的基本单位。会使用刻度尺测量长度，会估测时间和测量时间。知道误差的概念，了解减小误差的方法。",
+      "difficulty": 1,
+      "tags": ["测量", "单位", "误差"],
+      "children": [
+        {"title": "长度单位", "content": "米(m)、千米(km)、分米(dm)、厘米(cm)、毫米(mm)"},
+        {"title": "时间单位", "content": "秒(s)、分钟(min)、小时(h)"},
+        {"title": "刻度尺使用", "content": "量程、分度值、读数方法"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第一章 机械运动",
+      "title": "运动的描述",
+      "content": "知道机械运动的概念，理解参照物的概念，能根据参照物判断物体的运动状态。理解运动和静止的相对性。",
+      "difficulty": 2,
+      "tags": ["运动", "参照物", "相对性"],
+      "children": [
+        {"title": "机械运动", "content": "物体位置的变化"},
+        {"title": "参照物", "content": "判断运动状态时选作标准的物体"},
+        {"title": "相对静止", "content": "两物体速度相同则相对静止"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第一章 机械运动",
+      "title": "运动的快慢",
+      "content": "理解速度的概念，能用速度描述物体的运动。能进行速度的简单计算。理解匀速直线运动和变速直线运动的概念。",
+      "difficulty": 2,
+      "tags": ["速度", "运动", "计算"],
+      "children": [
+        {"title": "速度公式", "content": "v = s/t，单位：m/s或km/h"},
+        {"title": "匀速直线运动", "content": "速度不变的运动"},
+        {"title": "平均速度", "content": "总路程除以总时间"}
+      ],
+      "relations": [
+        {"to_title": "运动的描述", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第二章 声现象",
+      "title": "声音的产生与传播",
+      "content": "知道声音是由物体振动产生的。了解声音的传播需要介质，真空不能传声。知道声音在固体、液体、气体中的传播速度不同。",
+      "difficulty": 1,
+      "tags": ["声音", "振动", "传播"],
+      "children": [
+        {"title": "声源", "content": "正在发声的物体"},
+        {"title": "介质", "content": "声音传播需要的物质"},
+        {"title": "声速", "content": "340m/s(空气中)"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第二章 声现象",
+      "title": "声音的特性",
+      "content": "了解音调、响度、音色的概念。知道音调与频率有关，响度与振幅有关。能区分不同发声体的音色。",
+      "difficulty": 2,
+      "tags": ["声音", "音调", "响度", "音色"],
+      "children": [
+        {"title": "音调", "content": "声音的高低，由频率决定"},
+        {"title": "响度", "content": "声音的大小，由振幅决定"},
+        {"title": "音色", "content": "声音的特色，由发声体决定"}
+      ],
+      "relations": [
+        {"to_title": "声音的产生与传播", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第三章 物态变化",
+      "title": "温度与温度计",
+      "content": "了解温度的概念，知道摄氏温度的单位。会使用温度计测量温度。了解体温计的特殊构造和使用方法。",
+      "difficulty": 1,
+      "tags": ["温度", "测量", "物态"],
+      "children": [
+        {"title": "摄氏温度", "content": "单位：℃，冰水混合物0℃，沸水100℃"},
+        {"title": "温度计原理", "content": "液体热胀冷缩"},
+        {"title": "体温计", "content": "量程35-42℃，分度值0.1℃"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第三章 物态变化",
+      "title": "熔化和凝固",
+      "content": "知道熔化和凝固的概念。了解晶体和非晶体的区别，知道晶体有固定的熔点和凝固点。理解熔化吸热、凝固放热。",
+      "difficulty": 2,
+      "tags": ["物态变化", "熔化", "凝固"],
+      "children": [
+        {"title": "熔化", "content": "固态变液态，吸热"},
+        {"title": "凝固", "content": "液态变固态，放热"},
+        {"title": "熔点", "content": "晶体熔化时的温度"}
+      ],
+      "relations": [
+        {"to_title": "温度与温度计", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第三章 物态变化",
+      "title": "汽化和液化",
+      "content": "知道汽化和液化的概念。了解蒸发和沸腾两种方式。知道液体的沸点与气压有关。理解汽化吸热、液化放热。",
+      "difficulty": 2,
+      "tags": ["物态变化", "汽化", "液化"],
+      "children": [
+        {"title": "蒸发", "content": "任何温度下的汽化"},
+        {"title": "沸腾", "content": "达到沸点时的剧烈汽化"},
+        {"title": "液化", "content": "气态变液态，放热"}
+      ],
+      "relations": [
+        {"to_title": "熔化和凝固", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第四章 光现象",
+      "title": "光的直线传播",
+      "content": "知道光在同种均匀介质中沿直线传播。了解光速，知道光在真空中的传播速度。能解释影子、日食、月食等现象。",
+      "difficulty": 1,
+      "tags": ["光", "直线传播", "光速"],
+      "children": [
+        {"title": "光源", "content": "能够发光的物体"},
+        {"title": "光速", "content": "c = 3×10^8 m/s"},
+        {"title": "光年", "content": "光在一年中传播的距离"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第四章 光现象",
+      "title": "光的反射",
+      "content": "了解光的反射现象，知道光的反射定律。能区分镜面反射和漫反射。了解平面镜成像的特点。",
+      "difficulty": 2,
+      "tags": ["光", "反射", "平面镜"],
+      "children": [
+        {"title": "反射定律", "content": "反射角等于入射角"},
+        {"title": "镜面反射", "content": "平行光入射，反射光平行"},
+        {"title": "漫反射", "content": "平行光入射，反射光向各个方向"}
+      ],
+      "relations": [
+        {"to_title": "光的直线传播", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第五章 透镜及其应用",
+      "title": "透镜",
+      "content": "了解凸透镜和凹透镜的结构特点。知道凸透镜对光有会聚作用，凹透镜对光有发散作用。了解焦点和焦距的概念。",
+      "difficulty": 2,
+      "tags": ["透镜", "凸透镜", "凹透镜"],
+      "children": [
+        {"title": "凸透镜", "content": "中间厚边缘薄，会聚光线"},
+        {"title": "凹透镜", "content": "中间薄边缘厚，发散光线"},
+        {"title": "焦距", "content": "焦点到光心的距离"}
+      ],
+      "relations": [
+        {"to_title": "光的反射", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第六章 质量与密度",
+      "title": "质量",
+      "content": "了解质量的概念，知道质量的单位。会使用天平测量物体的质量。理解质量是物体的一种属性，不随形状、状态、位置改变。",
+      "difficulty": 2,
+      "tags": ["质量", "测量", "属性"],
+      "children": [
+        {"title": "质量单位", "content": "kg、g、mg、t"},
+        {"title": "天平使用", "content": "调节、称量、读数"},
+        {"title": "质量属性", "content": "不随形状、状态、位置改变"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第六章 质量与密度",
+      "title": "密度",
+      "content": "理解密度的概念，知道密度的公式和单位。能进行密度的简单计算。了解密度是物质的一种特性。",
+      "difficulty": 3,
+      "tags": ["密度", "计算", "特性"],
+      "children": [
+        {"title": "密度公式", "content": "ρ = m/V，单位kg/m³或g/cm³"},
+        {"title": "密度特性", "content": "同种物质密度相同"},
+        {"title": "密度应用", "content": "鉴别物质、计算质量或体积"}
+      ],
+      "relations": [
+        {"to_title": "质量", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第七章 力",
+      "title": "力的概念",
+      "content": "了解力的概念，知道力的单位。知道力的三要素。理解力的作用是相互的。",
+      "difficulty": 2,
+      "tags": ["力", "概念", "相互作用"],
+      "children": [
+        {"title": "力的单位", "content": "牛顿(N)"},
+        {"title": "力的三要素", "content": "大小、方向、作用点"},
+        {"title": "相互作用力", "content": "大小相等、方向相反、作用在不同物体上"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第七章 力",
+      "title": "重力",
+      "content": "了解重力的概念，知道重力产生的原因。理解重力与质量的关系，知道重力的方向。",
+      "difficulty": 2,
+      "tags": ["重力", "地球", "引力"],
+      "children": [
+        {"title": "重力公式", "content": "G = mg，g = 9.8 N/kg"},
+        {"title": "重力方向", "content": "竖直向下"},
+        {"title": "重心", "content": "重力的作用点"}
+      ],
+      "relations": [
+        {"to_title": "力的概念", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第七章 力",
+      "title": "弹力",
+      "content": "了解弹力的概念，知道弹力产生的原因。会使用弹簧测力计测量力的大小。了解弹簧的弹性限度。",
+      "difficulty": 2,
+      "tags": ["弹力", "弹簧", "测量"],
+      "children": [
+        {"title": "弹力产生", "content": "物体发生弹性形变时产生"},
+        {"title": "弹簧测力计", "content": "原理：弹簧伸长与拉力成正比"},
+        {"title": "弹性限度", "content": "超过后弹簧不能恢复原状"}
+      ],
+      "relations": [
+        {"to_title": "力的概念", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第八章 运动和力",
+      "title": "牛顿第一定律",
+      "content": "理解牛顿第一定律的内容。知道惯性是物体的固有属性，理解惯性与质量的关系。能用惯性解释生活中的现象。",
+      "difficulty": 3,
+      "tags": ["牛顿定律", "惯性", "运动"],
+      "children": [
+        {"title": "牛顿第一定律", "content": "一切物体在没有受到力的作用时，总保持静止或匀速直线运动状态"},
+        {"title": "惯性", "content": "物体保持原来运动状态的性质"},
+        {"title": "惯性大小", "content": "只与质量有关"}
+      ],
+      "relations": [
+        {"to_title": "运动的描述", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第八章 运动和力",
+      "title": "二力平衡",
+      "content": "理解平衡状态的概念。知道二力平衡的条件。能区分平衡力和相互作用力。",
+      "difficulty": 3,
+      "tags": ["平衡", "二力", "条件"],
+      "children": [
+        {"title": "平衡状态", "content": "静止或匀速直线运动"},
+        {"title": "二力平衡条件", "content": "同体、等大、反向、共线"},
+        {"title": "平衡力vs相互作用力", "content": "是否作用在同一物体上"}
+      ],
+      "relations": [
+        {"to_title": "牛顿第一定律", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 8,
+      "chapter": "第八章 运动和力",
+      "title": "摩擦力",
+      "content": "了解摩擦力的概念，知道摩擦力的分类。知道增大和减小摩擦的方法。能进行简单的摩擦力计算。",
+      "difficulty": 3,
+      "tags": ["摩擦力", "滑动", "滚动"],
+      "children": [
+        {"title": "滑动摩擦力", "content": "物体滑动时产生的摩擦力"},
+        {"title": "滚动摩擦力", "content": "物体滚动时产生的摩擦力"},
+        {"title": "增大摩擦", "content": "增大压力、增大接触面粗糙程度"}
+      ],
+      "relations": [
+        {"to_title": "二力平衡", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十一章 功和机械能",
+      "title": "功",
+      "content": "理解功的概念，知道做功的两个必要因素。能进行功的简单计算。了解功的原理。",
+      "difficulty": 2,
+      "tags": ["功", "计算", "能量"],
+      "children": [
+        {"title": "功的公式", "content": "W = Fs，单位：焦耳(J)"},
+        {"title": "做功条件", "content": "力和在力的方向上移动的距离"},
+        {"title": "功的原理", "content": "使用任何机械都不省功"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十一章 功和机械能",
+      "title": "功率",
+      "content": "理解功率的概念，知道功率的物理意义。能进行功率的简单计算。了解功率在实际中的应用。",
+      "difficulty": 2,
+      "tags": ["功率", "计算", "效率"],
+      "children": [
+        {"title": "功率公式", "content": "P = W/t = Fv，单位：瓦特(W)"},
+        {"title": "功率意义", "content": "做功的快慢"},
+        {"title": "额定功率", "content": "机器正常工作时的功率"}
+      ],
+      "relations": [
+        {"to_title": "功", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十二章 简单机械",
+      "title": "杠杆",
+      "content": "了解杠杆的概念，知道杠杆的五要素。理解杠杆的平衡条件。能区分省力杠杆、费力杠杆和等臂杠杆。",
+      "difficulty": 3,
+      "tags": ["杠杆", "平衡", "机械"],
+      "children": [
+        {"title": "杠杆五要素", "content": "支点、动力、阻力、动力臂、阻力臂"},
+        {"title": "杠杆平衡条件", "content": "F₁L₁ = F₂L₂"},
+        {"title": "杠杆分类", "content": "省力、费力、等臂"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十三章 内能",
+      "title": "分子热运动",
+      "content": "知道物质是由分子组成的。了解扩散现象，知道分子在永不停息地做无规则运动。了解分子间存在引力和斥力。",
+      "difficulty": 2,
+      "tags": ["分子", "热运动", "扩散"],
+      "children": [
+        {"title": "扩散", "content": "不同物质相互接触时彼此进入对方"},
+        {"title": "分子运动", "content": "温度越高，运动越剧烈"},
+        {"title": "分子力", "content": "引力和斥力同时存在"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十三章 内能",
+      "title": "内能",
+      "content": "了解内能的概念，知道内能与温度的关系。知道改变内能的两种方式：做功和热传递。理解热量的概念。",
+      "difficulty": 3,
+      "tags": ["内能", "热量", "温度"],
+      "children": [
+        {"title": "内能", "content": "物体内所有分子动能和势能的总和"},
+        {"title": "改变内能", "content": "做功和热传递"},
+        {"title": "热量", "content": "热传递过程中转移的能量"}
+      ],
+      "relations": [
+        {"to_title": "分子热运动", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十四章 内能的利用",
+      "title": "热机",
+      "content": "了解热机的工作原理，知道四冲程汽油机的工作过程。了解热机的效率，知道提高热机效率的方法。",
+      "difficulty": 3,
+      "tags": ["热机", "效率", "能量"],
+      "children": [
+        {"title": "四冲程", "content": "吸气、压缩、做功、排气"},
+        {"title": "热机效率", "content": "有用功与总能量的比值"},
+        {"title": "提高效率", "content": "减少热量损失、充分燃烧"}
+      ],
+      "relations": [
+        {"to_title": "内能", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十五章 电流和电路",
+      "title": "电荷",
+      "content": "了解摩擦起电现象，知道电荷的种类。了解电荷间的相互作用规律。知道验电器的工作原理。",
+      "difficulty": 2,
+      "tags": ["电荷", "摩擦起电", "相互作用"],
+      "children": [
+        {"title": "两种电荷", "content": "正电荷和负电荷"},
+        {"title": "电荷作用", "content": "同种相斥，异种相吸"},
+        {"title": "验电器", "content": "检验物体是否带电"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十五章 电流和电路",
+      "title": "电流和电路",
+      "content": "了解电流的形成，知道电流的方向规定。了解电路的组成，会画简单的电路图。知道通路、断路、短路的概念。",
+      "difficulty": 2,
+      "tags": ["电流", "电路", "电路图"],
+      "children": [
+        {"title": "电流", "content": "电荷的定向移动"},
+        {"title": "电路组成", "content": "电源、用电器、开关、导线"},
+        {"title": "电路状态", "content": "通路、断路、短路"}
+      ],
+      "relations": [
+        {"to_title": "电荷", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十六章 电压和电阻",
+      "title": "电压",
+      "content": "了解电压的概念，知道电压的单位。会使用电压表测量电压。知道串联电路和并联电路的电压规律。",
+      "difficulty": 2,
+      "tags": ["电压", "测量", "电路"],
+      "children": [
+        {"title": "电压单位", "content": "伏特(V)"},
+        {"title": "电压表", "content": "并联使用"},
+        {"title": "电压规律", "content": "串联：U=U₁+U₂；并联：U=U₁=U₂"}
+      ],
+      "relations": [
+        {"to_title": "电流和电路", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十七章 欧姆定律",
+      "title": "电阻",
+      "content": "了解电阻的概念，知道电阻的单位。知道影响电阻大小的因素。了解滑动变阻器的工作原理和使用方法。",
+      "difficulty": 2,
+      "tags": ["电阻", "导体", "变阻器"],
+      "children": [
+        {"title": "电阻单位", "content": "欧姆(Ω)"},
+        {"title": "影响因素", "content": "材料、长度、横截面积、温度"},
+        {"title": "滑动变阻器", "content": "改变接入电路的电阻丝长度"}
+      ],
+      "relations": [
+        {"to_title": "电压", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十七章 欧姆定律",
+      "title": "欧姆定律",
+      "content": "理解欧姆定律的内容，能进行简单的计算。会用伏安法测电阻。了解串联和并联电路的电阻规律。",
+      "difficulty": 3,
+      "tags": ["欧姆定律", "电阻", "计算"],
+      "children": [
+        {"title": "欧姆定律公式", "content": "I = U/R"},
+        {"title": "伏安法测电阻", "content": "R = U/I"},
+        {"title": "电阻规律", "content": "串联：R=R₁+R₂；并联：1/R=1/R₁+1/R₂"}
+      ],
+      "relations": [
+        {"to_title": "电阻", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第十八章 电功率",
+      "title": "电功率",
+      "content": "理解电功率的概念，知道电功率的单位。能进行电功率的简单计算。了解额定功率和实际功率的区别。",
+      "difficulty": 3,
+      "tags": ["电功率", "电能", "计算"],
+      "children": [
+        {"title": "电功率公式", "content": "P = UI = I²R = U²/R"},
+        {"title": "额定功率", "content": "额定电压下的功率"},
+        {"title": "电能", "content": "W = Pt，单位：千瓦时(kW·h)"}
+      ],
+      "relations": [
+        {"to_title": "欧姆定律", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第二十章 电与磁",
+      "title": "磁现象",
+      "content": "了解磁体的性质，知道磁极的概念。了解磁极间的相互作用规律。知道磁化的概念。了解磁场和磁感线。",
+      "difficulty": 2,
+      "tags": ["磁", "磁场", "磁极"],
+      "children": [
+        {"title": "磁极", "content": "N极和S极"},
+        {"title": "磁极作用", "content": "同名相斥，异名相吸"},
+        {"title": "磁场", "content": "磁体周围存在的特殊物质"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第二十章 电与磁",
+      "title": "电流的磁场",
+      "content": "了解电流的磁效应，知道奥斯特实验。会用安培定则判断通电螺线管的磁极。了解电磁铁的特点和应用。",
+      "difficulty": 3,
+      "tags": ["电流", "磁场", "电磁铁"],
+      "children": [
+        {"title": "奥斯特实验", "content": "电流周围存在磁场"},
+        {"title": "安培定则", "content": "判断螺线管磁极"},
+        {"title": "电磁铁", "content": "带铁芯的通电螺线管"}
+      ],
+      "relations": [
+        {"to_title": "磁现象", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第二十章 电与磁",
+      "title": "电动机",
+      "content": "了解磁场对电流的作用。知道电动机的工作原理。了解直流电动机的换向器作用。了解电动机的能量转化。",
+      "difficulty": 3,
+      "tags": ["电动机", "磁场", "能量"],
+      "children": [
+        {"title": "受力方向", "content": "与电流方向和磁场方向有关"},
+        {"title": "电动机原理", "content": "通电线圈在磁场中受力转动"},
+        {"title": "换向器", "content": "改变线圈中的电流方向"}
+      ],
+      "relations": [
+        {"to_title": "电流的磁场", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 9,
+      "chapter": "第二十章 电与磁",
+      "title": "发电机",
+      "content": "了解电磁感应现象。知道产生感应电流的条件。了解发电机的工作原理。知道交流电和直流电的区别。",
+      "difficulty": 3,
+      "tags": ["发电机", "电磁感应", "交流电"],
+      "children": [
+        {"title": "电磁感应", "content": "闭合电路的一部分导体在磁场中做切割磁感线运动"},
+        {"title": "发电机原理", "content": "电磁感应"},
+        {"title": "交流电", "content": "大小和方向周期性变化"}
+      ],
+      "relations": [
+        {"to_title": "电动机", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修一 运动的描述",
+      "title": "质点、参考系和坐标系",
+      "content": "理解质点模型的概念和理想化条件。理解参考系的选择对描述运动的影响。能建立坐标系描述物体的位置。",
+      "difficulty": 2,
+      "tags": ["质点", "参考系", "坐标系"],
+      "children": [
+        {"title": "质点", "content": "忽略形状大小，只考虑质量的理想化模型"},
+        {"title": "参考系", "content": "描述物体运动时所选的标准物"},
+        {"title": "坐标系", "content": "一维、二维、三维坐标系"}
+      ],
+      "relations": [
+        {"to_title": "运动的描述", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修一 运动的描述",
+      "title": "匀变速直线运动",
+      "content": "理解匀变速直线运动的概念。掌握速度公式、位移公式和速度-位移关系式。能分析v-t图像和x-t图像。了解自由落体运动的规律。",
+      "difficulty": 3,
+      "tags": ["匀变速", "直线运动", "公式"],
+      "children": [
+        {"title": "速度公式", "content": "v = v₀ + at"},
+        {"title": "位移公式", "content": "x = v₀t + ½at²"},
+        {"title": "速度-位移关系", "content": "v² - v₀² = 2ax"},
+        {"title": "自由落体", "content": "初速为零，加速度为g的匀加速运动"}
+      ],
+      "relations": [
+        {"to_title": "运动的快慢", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修一 相互作用",
+      "title": "弹力与摩擦力（高中）",
+      "content": "深入理解弹力的产生条件和方向判断。掌握胡克定律。理解滑动摩擦力和静摩擦力的区别，掌握摩擦力的计算方法。",
+      "difficulty": 3,
+      "tags": ["弹力", "摩擦力", "胡克定律"],
+      "children": [
+        {"title": "胡克定律", "content": "F = kx，弹力与形变量成正比"},
+        {"title": "滑动摩擦力", "content": "f = μN，与正压力成正比"},
+        {"title": "静摩擦力", "content": "0 ≤ f静 ≤ fmax，由平衡条件确定"}
+      ],
+      "relations": [
+        {"to_title": "弹力", "type": "prerequisite"},
+        {"to_title": "摩擦力", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修一 牛顿运动定律",
+      "title": "牛顿三大定律",
+      "content": "理解牛顿第一定律（惯性定律）、牛顿第二定律（F=ma）和牛顿第三定律（作用力与反作用力）。能运用牛顿定律解决动力学问题。理解超重和失重现象。",
+      "difficulty": 4,
+      "tags": ["牛顿定律", "动力学", "加速度"],
+      "children": [
+        {"title": "牛顿第一定律", "content": "惯性定律，力不是维持运动的原因"},
+        {"title": "牛顿第二定律", "content": "F=ma，加速度与合外力成正比"},
+        {"title": "牛顿第三定律", "content": "作用力与反作用力大小相等、方向相反"},
+        {"title": "超重失重", "content": "视重大于实重为超重，小于为失重"}
+      ],
+      "relations": [
+        {"to_title": "牛顿第一定律", "type": "prerequisite"},
+        {"to_title": "二力平衡", "type": "prerequisite"},
+        {"to_title": "匀变速直线运动", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修二 曲线运动",
+      "title": "抛体运动",
+      "content": "理解曲线运动的速度方向。掌握平抛运动的规律，能分解为水平匀速和竖直自由落体。了解斜抛运动的特点。",
+      "difficulty": 4,
+      "tags": ["曲线运动", "平抛", "运动的合成"],
+      "children": [
+        {"title": "平抛运动", "content": "水平匀速x=v₀t，竖直自由落体y=½gt²"},
+        {"title": "运动合成", "content": "独立性原理、等时性"}
+      ],
+      "relations": [
+        {"to_title": "匀变速直线运动", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修二 曲线运动",
+      "title": "圆周运动",
+      "content": "理解线速度、角速度、周期、频率的关系。掌握向心加速度公式和向心力公式。了解生活中的圆周运动实例。",
+      "difficulty": 4,
+      "tags": ["圆周运动", "向心力", "角速度"],
+      "children": [
+        {"title": "描述物理量", "content": "v、ω、T、f的关系：v=ωr=2πr/T"},
+        {"title": "向心加速度", "content": "a = v²/r = ω²r"},
+        {"title": "向心力", "content": "F = mv²/r = mω²r"}
+      ],
+      "relations": [
+        {"to_title": "抛体运动", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修二 万有引力",
+      "title": "万有引力定律",
+      "content": "了解开普勒三定律。理解万有引力定律的内容和公式。能计算天体质量和密度。了解人造卫星的环绕速度。",
+      "difficulty": 4,
+      "tags": ["万有引力", "天体", "卫星"],
+      "children": [
+        {"title": "开普勒定律", "content": "轨道定律、面积定律、周期定律"},
+        {"title": "万有引力公式", "content": "F = Gm₁m₂/r²"},
+        {"title": "第一宇宙速度", "content": "7.9 km/s，最小发射速度"}
+      ],
+      "relations": [
+        {"to_title": "圆周运动", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修二 机械能",
+      "title": "功和功率（高中）",
+      "content": "理解功的概念，掌握恒力做功公式。理解功率的概念，掌握平均功率和瞬时功率的计算。了解机车启动问题。",
+      "difficulty": 3,
+      "tags": ["功", "功率", "机械能"],
+      "children": [
+        {"title": "功的公式", "content": "W = Fxcosθ"},
+        {"title": "功率", "content": "P = W/t = Fvcosθ"},
+        {"title": "机车启动", "content": "恒定功率启动和恒定加速度启动"}
+      ],
+      "relations": [
+        {"to_title": "功", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 10,
+      "chapter": "必修二 机械能",
+      "title": "动能定理和机械能守恒",
+      "content": "理解动能定理：合外力做功等于动能变化。理解重力势能和弹性势能。掌握机械能守恒定律的条件和应用。",
+      "difficulty": 4,
+      "tags": ["动能定理", "势能", "守恒"],
+      "children": [
+        {"title": "动能定理", "content": "W合 = ΔEk = ½mv² - ½mv₀²"},
+        {"title": "势能", "content": "重力势能Ep=mgh，弹性势能Ep=½kx²"},
+        {"title": "机械能守恒", "content": "只有重力或弹力做功时，机械能守恒"}
+      ],
+      "relations": [
+        {"to_title": "功和功率（高中）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 11,
+      "chapter": "选修3-1 电场",
+      "title": "电场强度与电势",
+      "content": "理解电场强度的定义和方向。掌握点电荷电场强度公式。理解电势、电势差的概念。掌握电场力做功与电势能变化的关系。",
+      "difficulty": 4,
+      "tags": ["电场", "电势", "电场线"],
+      "children": [
+        {"title": "电场强度", "content": "E = F/q，矢量，单位N/C"},
+        {"title": "点电荷场强", "content": "E = kQ/r²"},
+        {"title": "电势差", "content": "U = W/q，单位伏特(V)"},
+        {"title": "等势面", "content": "电势相等的点构成的面"}
+      ],
+      "relations": [
+        {"to_title": "电荷", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 11,
+      "chapter": "选修3-1 电路",
+      "title": "闭合电路欧姆定律",
+      "content": "理解电动势的概念。掌握闭合电路欧姆定律：I = E/(R+r)。能分析路端电压与负载的关系。了解电源的功率和效率。",
+      "difficulty": 4,
+      "tags": ["电动势", "闭合电路", "欧姆定律"],
+      "children": [
+        {"title": "电动势", "content": "电源将其他能转化为电能的本领"},
+        {"title": "闭合电路欧姆定律", "content": "I = E/(R+r)"},
+        {"title": "路端电压", "content": "U = E - Ir = IR"}
+      ],
+      "relations": [
+        {"to_title": "欧姆定律", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 11,
+      "chapter": "选修3-1 磁场",
+      "title": "磁场对运动电荷的作用",
+      "content": "理解洛伦兹力的概念和方向判断（左手定则）。掌握带电粒子在匀强磁场中的圆周运动。了解质谱仪和回旋加速器的原理。",
+      "difficulty": 5,
+      "tags": ["洛伦兹力", "带电粒子", "磁场"],
+      "children": [
+        {"title": "洛伦兹力", "content": "f = qvBsinθ"},
+        {"title": "圆周运动半径", "content": "r = mv/qB"},
+        {"title": "周期", "content": "T = 2πm/qB"}
+      ],
+      "relations": [
+        {"to_title": "电流的磁场", "type": "prerequisite"},
+        {"to_title": "圆周运动", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 11,
+      "chapter": "选修3-2 电磁感应",
+      "title": "法拉第电磁感应定律",
+      "content": "理解感应电动势的概念。掌握法拉第电磁感应定律：E = nΔΦ/Δt。理解楞次定律判断感应电流方向。了解自感和互感现象。",
+      "difficulty": 4,
+      "tags": ["电磁感应", "感应电动势", "楞次定律"],
+      "children": [
+        {"title": "法拉第定律", "content": "E = nΔΦ/Δt"},
+        {"title": "楞次定律", "content": "感应电流的磁场总是阻碍引起它的磁通量变化"},
+        {"title": "自感", "content": "线圈自身电流变化产生感应电动势"}
+      ],
+      "relations": [
+        {"to_title": "电流的磁场", "type": "prerequisite"},
+        {"to_title": "发电机", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 11,
+      "chapter": "选修3-2 交变电流",
+      "title": "交变电流的产生与描述",
+      "content": "理解正弦式交变电流的产生原理。掌握最大值、有效值、周期、频率的关系。了解电感和电容对交变电流的影响。",
+      "difficulty": 4,
+      "tags": ["交变电流", "有效值", "变压器"],
+      "children": [
+        {"title": "瞬时值", "content": "e = Emsinωt"},
+        {"title": "有效值", "content": "Em = √2 E有"},
+        {"title": "变压器", "content": "U₁/U₂ = n₁/n₂"}
+      ],
+      "relations": [
+        {"to_title": "法拉第电磁感应定律", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 12,
+      "chapter": "选修3-5 动量",
+      "title": "动量守恒定律",
+      "content": "理解动量和冲量的概念。掌握动量定理。理解动量守恒定律的条件和应用。能处理碰撞和反冲问题。",
+      "difficulty": 4,
+      "tags": ["动量", "冲量", "守恒"],
+      "children": [
+        {"title": "动量", "content": "p = mv，矢量"},
+        {"title": "动量定理", "content": "Ft = Δp = mv - mv₀"},
+        {"title": "动量守恒", "content": "系统不受外力或外力之和为零时，总动量守恒"},
+        {"title": "碰撞", "content": "弹性碰撞、非弹性碰撞、完全非弹性碰撞"}
+      ],
+      "relations": [
+        {"to_title": "牛顿三大定律", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "physics",
+      "grade": 12,
+      "chapter": "选修3-5 原子物理",
+      "title": "原子结构与原子核",
+      "content": "了解汤姆孙模型、卢瑟福核式结构模型。理解玻尔原子理论。了解天然放射现象。掌握核反应方程和质能方程。",
+      "difficulty": 4,
+      "tags": ["原子", "原子核", "放射性"],
+      "children": [
+        {"title": "卢瑟福模型", "content": "原子核式结构，电子绕核运动"},
+        {"title": "玻尔理论", "content": "能级跃迁，hν = E₂ - E₁"},
+        {"title": "质能方程", "content": "E = mc²"},
+        {"title": "核反应", "content": "裂变、聚变、衰变"}
+      ],
+      "relations": [
+        {"to_title": "光的直线传播", "type": "extension"}
+      ]
+    }
+  ]
+}

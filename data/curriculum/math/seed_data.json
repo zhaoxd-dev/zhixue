@@ -1,0 +1,2004 @@
+{
+  "metadata": {
+    "subject": "math",
+    "curriculum": "人教版/北师大版",
+    "version": "1.0.0",
+    "description": "K-12数学知识点种子数据，覆盖小学(1-6年级)、初中(7-9年级)、高中(10-12年级)核心知识体系",
+    "created_at": "2025-01-01",
+    "total_grades": 12
+  },
+  "knowledge_points": [
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第一章 数与代数",
+      "title": "20以内数的认识",
+      "content": "认识1-20各数，理解数的含义，能正确读写20以内的数，掌握数的顺序和大小比较，理解基数与序数的概念，会用数表示物体的个数和事物的顺序。",
+      "difficulty": 1,
+      "tags": ["数的认识", "基础", "计数"],
+      "children": [
+        {
+          "title": "1-10的认识",
+          "content": "认识数字1到10，能够正确书写，理解每个数字代表的数量含义。"
+        },
+        {
+          "title": "11-20的认识",
+          "content": "认识11到20各数，理解十位和个位的概念，初步建立位值概念。"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第一章 数与代数",
+      "title": "20以内的加法",
+      "content": "掌握20以内的加法运算，包括不进位加法和进位加法。理解加法的含义（合并、增加），能熟练口算，理解交换律的初步概念，能用加法解决简单的实际问题。",
+      "difficulty": 1,
+      "tags": ["加法", "口算", "进位"],
+      "children": [
+        {
+          "title": "10以内的加法",
+          "content": "掌握10以内数的加法，理解加法含义，熟练口算。"
+        },
+        {
+          "title": "20以内的进位加法",
+          "content": "掌握凑十法，能计算如9+5、8+7等进位加法题目。"
+        }
+      ],
+      "relations": [
+        {"to_title": "20以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第一章 数与代数",
+      "title": "20以内的减法",
+      "content": "掌握20以内的减法运算，包括不退位减法和退位减法。理解减法的含义（去掉、比较），掌握破十法等计算方法，能用减法解决实际问题，理解加减法的逆运算关系。",
+      "difficulty": 1,
+      "tags": ["减法", "口算", "退位"],
+      "children": [
+        {
+          "title": "10以内的减法",
+          "content": "掌握10以内数的减法，理解减法含义，能正确计算。"
+        },
+        {
+          "title": "20以内的退位减法",
+          "content": "掌握破十法，能计算如15-8、12-6等退位减法。"
+        }
+      ],
+      "relations": [
+        {"to_title": "20以内数的认识", "type": "prerequisite"},
+        {"to_title": "20以内的加法", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第二章 图形与几何",
+      "title": "认识图形（一）",
+      "content": "初步认识长方体、正方体、圆柱和球等立体图形，能辨认和区分这些形状，通过观察、触摸等活动感受立体图形的特征，能在生活中找到这些图形的实例。",
+      "difficulty": 1,
+      "tags": ["立体图形", "几何初步", "图形认识"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第二章 图形与几何",
+      "title": "认识图形（二）",
+      "content": "初步认识长方形、正方形、三角形和圆等平面图形，能辨认和区分这些图形，了解面与体的关系，能用这些图形进行简单的拼组活动。",
+      "difficulty": 1,
+      "tags": ["平面图形", "几何初步", "图形认识"],
+      "children": [],
+      "relations": [
+        {"to_title": "认识图形（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第三章 分类与整理",
+      "title": "分类与整理",
+      "content": "能按照给定标准或自定标准对物体进行分类，能用简单的统计表呈现分类结果。初步感受分类的思想方法，体会分类在生活中的作用，培养有条理地整理事物的习惯。",
+      "difficulty": 1,
+      "tags": ["分类", "统计初步", "数学思想"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第四章 数与代数",
+      "title": "100以内数的认识",
+      "content": "认识100以内的数，理解个位和十位的意义，掌握数的组成、读写、大小比较和顺序排列。能用100以内的数表示日常生活中的事物，建立初步的数感。",
+      "difficulty": 1,
+      "tags": ["数的认识", "位值", "数感"],
+      "children": [
+        {
+          "title": "数的组成",
+          "content": "理解几个十和几个一组成一个两位数，如35由3个十和5个一组成。"
+        },
+        {
+          "title": "数的顺序与大小比较",
+          "content": "能比较100以内数的大小，会使用>、<、=符号。"
+        }
+      ],
+      "relations": [
+        {"to_title": "20以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 1,
+      "chapter": "第四章 数与代数",
+      "title": "100以内的加减法（一）",
+      "content": "掌握整十数加减整十数、两位数加减一位数和整十数的口算方法，理解算理，能正确计算，并能解决简单的实际问题。",
+      "difficulty": 1,
+      "tags": ["加减法", "口算", "两位数"],
+      "children": [],
+      "relations": [
+        {"to_title": "100以内数的认识", "type": "prerequisite"},
+        {"to_title": "20以内的加法", "type": "prerequisite"},
+        {"to_title": "20以内的减法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第一章 数与代数",
+      "title": "100以内的加减法（二）",
+      "content": "掌握100以内两位数加减两位数的笔算方法，包括进位加法和退位减法。理解竖式计算的算理，能正确列竖式计算，培养认真检查的习惯。",
+      "difficulty": 1,
+      "tags": ["加减法", "笔算", "竖式", "进位", "退位"],
+      "children": [
+        {
+          "title": "不进位/不退位加减法",
+          "content": "两位数加减两位数不需要进位或退位的情况，如34+25、67-23。"
+        },
+        {
+          "title": "进位加法",
+          "content": "个位相加满十要向十位进一，如38+27。"
+        },
+        {
+          "title": "退位减法",
+          "content": "个位不够减向十位借一，如52-38。"
+        }
+      ],
+      "relations": [
+        {"to_title": "100以内的加减法（一）", "type": "prerequisite"},
+        {"to_title": "100以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第二章 数与代数",
+      "title": "表内乘法",
+      "content": "理解乘法的含义（相同加数连加的简便运算），熟记乘法口诀表（九九乘法表），能熟练进行表内乘法口算。理解乘法交换律，能用乘法解决简单的实际问题。",
+      "difficulty": 2,
+      "tags": ["乘法", "乘法口诀", "口算"],
+      "children": [
+        {
+          "title": "乘法的初步认识",
+          "content": "理解乘法是相同加数求和的简便运算，认识乘号，能正确读写乘法算式。"
+        },
+        {
+          "title": "2-6的乘法口诀",
+          "content": "学习并熟记2到6的乘法口诀，能正确运用进行计算。"
+        },
+        {
+          "title": "7-9的乘法口诀",
+          "content": "学习并熟记7到9的乘法口诀，能熟练运用全部乘法口诀。"
+        }
+      ],
+      "relations": [
+        {"to_title": "100以内的加减法（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第二章 数与代数",
+      "title": "表内除法",
+      "content": "理解除法的含义（平均分），认识除号，能正确读写除法算式。利用乘法口诀求商，能熟练进行表内除法计算，理解乘除法的逆运算关系。",
+      "difficulty": 2,
+      "tags": ["除法", "平均分", "口算"],
+      "children": [
+        {
+          "title": "除法的初步认识",
+          "content": "通过平均分的活动理解除法含义，认识除号及除法算式的各部分名称。"
+        },
+        {
+          "title": "用乘法口诀求商",
+          "content": "利用乘法口诀进行除法计算，如42÷6=7，因为六七四十二。"
+        }
+      ],
+      "relations": [
+        {"to_title": "表内乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第三章 量与计量",
+      "title": "长度单位",
+      "content": "认识厘米和米，理解1米=100厘米。会用刻度尺量物体的长度，能估测物体的长度，建立1厘米和1米的长度观念，能选择合适的长度单位。",
+      "difficulty": 1,
+      "tags": ["长度", "单位", "测量", "厘米", "米"],
+      "children": [],
+      "relations": [
+        {"to_title": "100以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第三章 量与计量",
+      "title": "时间的认识",
+      "content": "认识钟表，会读写几时几分，知道1时=60分。理解时间的先后顺序，能合理安排时间，初步建立时间观念。",
+      "difficulty": 1,
+      "tags": ["时间", "钟表", "单位"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第四章 图形与几何",
+      "title": "角的初步认识",
+      "content": "初步认识角，知道角的各部分名称（顶点、边）。会用三角尺判断直角，能辨认直角、锐角和钝角。知道角的大小与边的长短无关，与两边张开的大小有关。",
+      "difficulty": 2,
+      "tags": ["角", "直角", "几何初步"],
+      "children": [],
+      "relations": [
+        {"to_title": "认识图形（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第四章 图形与几何",
+      "title": "观察物体",
+      "content": "能辨认从不同方向（正面、侧面、上面）观察到的简单物体的形状。初步建立空间观念，发展空间想象力。",
+      "difficulty": 1,
+      "tags": ["空间观念", "观察", "几何"],
+      "children": [],
+      "relations": [
+        {"to_title": "认识图形（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 2,
+      "chapter": "第五章 统计与概率",
+      "title": "数据收集整理",
+      "content": "经历简单的数据收集和整理过程，会用统计表和简单的条形统计图表示数据。能根据统计结果提出和回答简单的问题，初步感受统计的意义。",
+      "difficulty": 1,
+      "tags": ["统计", "数据", "条形图"],
+      "children": [],
+      "relations": [
+        {"to_title": "分类与整理", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第一章 数与代数",
+      "title": "万以内数的认识",
+      "content": "认识千位、万位，理解万以内数的组成、读写方法。掌握数的大小比较方法，能用万以内的数表示日常事物，会近似数的概念。",
+      "difficulty": 2,
+      "tags": ["数的认识", "大数", "位值"],
+      "children": [],
+      "relations": [
+        {"to_title": "100以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第一章 数与代数",
+      "title": "万以内的加法和减法",
+      "content": "掌握万以内数的加法和减法笔算方法，包括连续进位加法和连续退位减法。能正确列竖式计算，学会验算方法，能解决实际问题。",
+      "difficulty": 2,
+      "tags": ["加减法", "笔算", "万以内", "验算"],
+      "children": [
+        {
+          "title": "三位数加三位数",
+          "content": "掌握三位数加三位数的笔算，包括一次进位和连续进位。"
+        },
+        {
+          "title": "三位数减三位数",
+          "content": "掌握三位数减三位数的笔算，包括一次退位和连续退位。"
+        }
+      ],
+      "relations": [
+        {"to_title": "100以内的加减法（二）", "type": "prerequisite"},
+        {"to_title": "万以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第二章 数与代数",
+      "title": "有余数的除法",
+      "content": "理解余数的含义及产生原因，掌握有余数除法的计算方法。理解余数一定比除数小的道理，能用有余数的除法解决实际问题。",
+      "difficulty": 2,
+      "tags": ["除法", "余数", "笔算"],
+      "children": [],
+      "relations": [
+        {"to_title": "表内除法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第二章 数与代数",
+      "title": "多位数乘一位数",
+      "content": "掌握多位数（两位数、三位数）乘一位数的笔算方法，理解算理（先分别乘再相加）。能正确列竖式计算，掌握因数中间或末尾有0的乘法。",
+      "difficulty": 2,
+      "tags": ["乘法", "笔算", "多位数"],
+      "children": [
+        {
+          "title": "两位数乘一位数",
+          "content": "掌握两位数乘一位数的笔算方法，如23×4。"
+        },
+        {
+          "title": "三位数乘一位数",
+          "content": "掌握三位数乘一位数的笔算方法，如312×5。"
+        }
+      ],
+      "relations": [
+        {"to_title": "表内乘法", "type": "prerequisite"},
+        {"to_title": "万以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第三章 数与代数",
+      "title": "分数的初步认识",
+      "content": "初步认识几分之一和几分之几，理解分数的含义（把一个整体平均分成若干份，取其中的几份）。会读写简单的分数，能比较简单分数的大小，能进行同分母分数的简单加减法。",
+      "difficulty": 2,
+      "tags": ["分数", "初步认识", "平均分"],
+      "children": [
+        {
+          "title": "几分之一",
+          "content": "理解把一个物体或图形平均分成几份，其中的一份就是几分之一。"
+        },
+        {
+          "title": "几分之几",
+          "content": "理解把一个整体平均分成若干份，取其中几份就是几分之几。"
+        }
+      ],
+      "relations": [
+        {"to_title": "表内除法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第三章 数与代数",
+      "title": "小数的初步认识",
+      "content": "初步认识小数，理解以元为单位、以米为单位的小数的实际含义。能正确读写一位小数，能比较一位小数的大小。",
+      "difficulty": 2,
+      "tags": ["小数", "初步认识"],
+      "children": [],
+      "relations": [
+        {"to_title": "分数的初步认识", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第四章 图形与几何",
+      "title": "周长",
+      "content": "理解周长的概念（封闭图形一周的长度），会测量和计算长方形、正方形的周长。掌握长方形周长=(长+宽)×2、正方形周长=边长×4。能解决与周长有关的实际问题。",
+      "difficulty": 2,
+      "tags": ["周长", "长方形", "正方形", "几何"],
+      "children": [],
+      "relations": [
+        {"to_title": "认识图形（二）", "type": "prerequisite"},
+        {"to_title": "长度单位", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第四章 图形与几何",
+      "title": "时分秒",
+      "content": "认识秒，知道1分=60秒。能进行简单的时间单位换算，能计算经过时间，建立时间观念。",
+      "difficulty": 1,
+      "tags": ["时间", "单位", "秒"],
+      "children": [],
+      "relations": [
+        {"to_title": "时间的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 3,
+      "chapter": "第五章 量与计量",
+      "title": "质量单位",
+      "content": "认识克和千克，知道1千克=1000克。会用秤称物体的质量，能根据实际情况选择合适的质量单位，建立1克和1千克的质量观念。",
+      "difficulty": 1,
+      "tags": ["质量", "单位", "克", "千克"],
+      "children": [],
+      "relations": [
+        {"to_title": "万以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第一章 数与代数",
+      "title": "大数的认识",
+      "content": "认识万、十万、百万、千万、亿等计数单位，掌握亿以内数的读写方法。理解十进制计数法，会将大数改写成用万或亿作单位的数，会用四舍五入法求近似数。",
+      "difficulty": 2,
+      "tags": ["大数", "计数单位", "读写", "近似数"],
+      "children": [
+        {
+          "title": "亿以内数的认识",
+          "content": "认识万级的计数单位，掌握亿以内数的读法和写法。"
+        },
+        {
+          "title": "数的改写与近似数",
+          "content": "会将整万、整亿的数改写成用万或亿作单位的数，会用四舍五入法求近似数。"
+        }
+      ],
+      "relations": [
+        {"to_title": "万以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第一章 数与代数",
+      "title": "三位数乘两位数",
+      "content": "掌握三位数乘两位数的笔算方法，理解算理。能正确列竖式计算，掌握因数末尾有0的简便乘法，能解决乘法相关的实际问题。",
+      "difficulty": 2,
+      "tags": ["乘法", "笔算", "三位数"],
+      "children": [],
+      "relations": [
+        {"to_title": "多位数乘一位数", "type": "prerequisite"},
+        {"to_title": "表内乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第一章 数与代数",
+      "title": "除数是两位数的除法",
+      "content": "掌握除数是两位数的除法笔算方法，会试商和调商。理解算理，能正确计算，能用除法解决实际问题。",
+      "difficulty": 3,
+      "tags": ["除法", "笔算", "两位数除法", "试商"],
+      "children": [],
+      "relations": [
+        {"to_title": "有余数的除法", "type": "prerequisite"},
+        {"to_title": "三位数乘两位数", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第二章 数与代数",
+      "title": "运算定律",
+      "content": "理解和掌握加法交换律、加法结合律、乘法交换律、乘法结合律和乘法分配律。能运用运算定律进行简便计算，体会运算定律的作用。",
+      "difficulty": 3,
+      "tags": ["运算定律", "简便计算", "交换律", "结合律", "分配律"],
+      "children": [
+        {
+          "title": "加法运算定律",
+          "content": "加法交换律：a+b=b+a；加法结合律：(a+b)+c=a+(b+c)。"
+        },
+        {
+          "title": "乘法运算定律",
+          "content": "乘法交换律：a×b=b×a；乘法结合律：(a×b)×c=a×(b×c)；乘法分配律：a×(b+c)=a×b+a×c。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三位数乘两位数", "type": "prerequisite"},
+        {"to_title": "万以内的加法和减法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第三章 数与代数",
+      "title": "小数的意义和性质",
+      "content": "理解小数的意义，知道小数与分数的关系。掌握小数的性质（小数末尾添0或去0，大小不变），会比较小数的大小，能进行小数与分数的互化。",
+      "difficulty": 2,
+      "tags": ["小数", "性质", "意义"],
+      "children": [
+        {
+          "title": "小数的意义",
+          "content": "理解一位小数表示十分之几，两位小数表示百分之几，三位小数表示千分之几。"
+        },
+        {
+          "title": "小数的性质与大小比较",
+          "content": "掌握小数的性质，会比较小数的大小。"
+        }
+      ],
+      "relations": [
+        {"to_title": "小数的初步认识", "type": "prerequisite"},
+        {"to_title": "分数的初步认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第三章 数与代数",
+      "title": "小数的加法和减法",
+      "content": "掌握小数加法和减法的计算方法（小数点对齐），理解算理。能正确计算小数加减法，能解决实际问题。",
+      "difficulty": 2,
+      "tags": ["小数", "加减法", "笔算"],
+      "children": [],
+      "relations": [
+        {"to_title": "小数的意义和性质", "type": "prerequisite"},
+        {"to_title": "万以内的加法和减法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第四章 图形与几何",
+      "title": "平行与垂直",
+      "content": "理解同一平面内两条直线的位置关系：平行和相交。认识垂线和平行线，会用三角尺画垂线和平行线，知道点到直线的距离，了解平行线之间的距离处处相等。",
+      "difficulty": 2,
+      "tags": ["平行", "垂直", "直线", "几何"],
+      "children": [],
+      "relations": [
+        {"to_title": "角的初步认识", "type": "prerequisite"},
+        {"to_title": "认识图形（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第四章 图形与几何",
+      "title": "三角形",
+      "content": "理解三角形的特征和特性（稳定性），知道三角形的分类（按角分和按边分），掌握三角形内角和等于180°，理解三角形三边关系（任意两边之和大于第三边）。",
+      "difficulty": 2,
+      "tags": ["三角形", "几何", "内角和", "分类"],
+      "children": [],
+      "relations": [
+        {"to_title": "角的初步认识", "type": "prerequisite"},
+        {"to_title": "认识图形（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 4,
+      "chapter": "第四章 图形与几何",
+      "title": "面积",
+      "content": "理解面积的概念，认识面积单位（平方厘米、平方分米、平方米），掌握长方形面积=长×宽、正方形面积=边长×边长。能进行面积单位之间的换算，能解决面积相关的实际问题。",
+      "difficulty": 2,
+      "tags": ["面积", "单位", "长方形", "正方形"],
+      "children": [],
+      "relations": [
+        {"to_title": "周长", "type": "prerequisite"},
+        {"to_title": "三位数乘两位数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第一章 数与代数",
+      "title": "小数乘法",
+      "content": "掌握小数乘整数和小数乘小数的计算方法。理解算理（先按整数乘法算，再确定小数点位置），掌握积的小数点位置确定方法，能用估算检验结果的合理性。",
+      "difficulty": 3,
+      "tags": ["小数", "乘法", "笔算"],
+      "children": [
+        {
+          "title": "小数乘整数",
+          "content": "掌握小数乘整数的计算方法，如2.5×3。"
+        },
+        {
+          "title": "小数乘小数",
+          "content": "掌握小数乘小数的计算方法，理解积的小数位数等于两个因数小数位数之和。"
+        }
+      ],
+      "relations": [
+        {"to_title": "小数的意义和性质", "type": "prerequisite"},
+        {"to_title": "三位数乘两位数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第一章 数与代数",
+      "title": "小数除法",
+      "content": "掌握除数是整数的小数除法和除数是小数的小数除法。理解商的小数点位置的确定方法，会处理商中间或末尾有0的情况，理解循环小数的概念。",
+      "difficulty": 3,
+      "tags": ["小数", "除法", "笔算", "循环小数"],
+      "children": [
+        {
+          "title": "除数是整数的小数除法",
+          "content": "掌握小数除以整数的方法，商的小数点与被除数的小数点对齐。"
+        },
+        {
+          "title": "除数是小数的小数除法",
+          "content": "通过移动小数点将除数转化为整数再计算。"
+        }
+      ],
+      "relations": [
+        {"to_title": "小数乘法", "type": "parallel"},
+        {"to_title": "除数是两位数的除法", "type": "prerequisite"},
+        {"to_title": "小数的意义和性质", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第二章 数与代数",
+      "title": "简易方程",
+      "content": "认识用字母表示数，理解方程的概念（含有未知数的等式），掌握等式的性质。会解简单的一步方程（如x+3=10、2x=8），能列方程解决实际问题。",
+      "difficulty": 3,
+      "tags": ["方程", "字母表示数", "等式", "代数初步"],
+      "children": [
+        {
+          "title": "用字母表示数",
+          "content": "能用字母表示数和数量关系，如用S=ab表示长方形面积。"
+        },
+        {
+          "title": "解方程",
+          "content": "利用等式的性质（等式两边同时加、减、乘、除同一个数，等式仍然成立）解方程。"
+        }
+      ],
+      "relations": [
+        {"to_title": "运算定律", "type": "prerequisite"},
+        {"to_title": "小数的加法和减法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第三章 数与代数",
+      "title": "因数与倍数",
+      "content": "理解因数和倍数的概念，掌握2、3、5的倍数的特征。理解质数和合数的概念，会分解质因数，求两个数的最大公因数和最小公倍数。",
+      "difficulty": 3,
+      "tags": ["因数", "倍数", "质数", "合数"],
+      "children": [
+        {
+          "title": "因数和倍数",
+          "content": "理解因数和倍数的含义，能找出一个数的因数和倍数。"
+        },
+        {
+          "title": "质数与合数",
+          "content": "理解质数和合数的概念，能判断一个数是质数还是合数。"
+        },
+        {
+          "title": "最大公因数与最小公倍数",
+          "content": "掌握求两个数的最大公因数和最小公倍数的方法。"
+        }
+      ],
+      "relations": [
+        {"to_title": "表内乘法", "type": "prerequisite"},
+        {"to_title": "表内除法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第四章 数与代数",
+      "title": "分数的加法和减法",
+      "content": "掌握同分母分数和异分母分数的加减法计算方法。理解通分的必要性和方法，能正确计算分数加减法，能进行分数和小数的互化。",
+      "difficulty": 3,
+      "tags": ["分数", "加减法", "通分"],
+      "children": [
+        {
+          "title": "同分母分数加减法",
+          "content": "分母不变，分子相加减。"
+        },
+        {
+          "title": "异分母分数加减法",
+          "content": "先通分（找最小公分母），化为同分母分数后再加减。"
+        }
+      ],
+      "relations": [
+        {"to_title": "分数的初步认识", "type": "prerequisite"},
+        {"to_title": "因数与倍数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第五章 图形与几何",
+      "title": "多边形的面积",
+      "content": "掌握平行四边形、三角形和梯形的面积计算公式，理解公式的推导过程（转化思想）。平行四边形面积=底×高，三角形面积=底×高÷2，梯形面积=(上底+下底)×高÷2。",
+      "difficulty": 3,
+      "tags": ["面积", "平行四边形", "三角形", "梯形"],
+      "children": [
+        {
+          "title": "平行四边形的面积",
+          "content": "通过剪拼法将平行四边形转化为长方形，推导面积公式S=ah。"
+        },
+        {
+          "title": "三角形的面积",
+          "content": "两个完全一样的三角形可以拼成平行四边形，推导面积公式S=ah÷2。"
+        },
+        {
+          "title": "梯形的面积",
+          "content": "两个完全一样的梯形可以拼成平行四边形，推导面积公式S=(a+b)h÷2。"
+        }
+      ],
+      "relations": [
+        {"to_title": "面积", "type": "prerequisite"},
+        {"to_title": "平行与垂直", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 5,
+      "chapter": "第五章 图形与几何",
+      "title": "长方体和正方体",
+      "content": "认识长方体和正方体的特征（面、棱、顶点），理解表面积和体积的概念。掌握长方体和正方体的表面积与体积的计算公式，认识体积单位及其换算关系。",
+      "difficulty": 3,
+      "tags": ["长方体", "正方体", "体积", "表面积"],
+      "children": [
+        {
+          "title": "表面积",
+          "content": "长方体表面积=2(ab+ah+bh)，正方体表面积=6a²。"
+        },
+        {
+          "title": "体积",
+          "content": "长方体体积=长×宽×高(V=abh)，正方体体积=棱长³(V=a³)。认识体积单位：立方厘米、立方分米、立方米。"
+        }
+      ],
+      "relations": [
+        {"to_title": "面积", "type": "prerequisite"},
+        {"to_title": "认识图形（一）", "type": "prerequisite"},
+        {"to_title": "小数乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第一章 数与代数",
+      "title": "分数乘法",
+      "content": "掌握分数乘整数和分数乘分数的计算方法。分数乘整数：分子乘整数的积作分子，分母不变；分数乘分数：分子乘分子，分母乘分母。理解分数乘法的意义，能解决求一个数的几分之几是多少的问题。",
+      "difficulty": 3,
+      "tags": ["分数", "乘法", "计算"],
+      "children": [
+        {
+          "title": "分数乘整数",
+          "content": "理解分数乘整数的意义（求几个相同分数的和），掌握计算方法。"
+        },
+        {
+          "title": "分数乘分数",
+          "content": "理解分数乘分数的意义（求一个数的几分之几），掌握计算方法，能先约分再计算。"
+        }
+      ],
+      "relations": [
+        {"to_title": "分数的初步认识", "type": "prerequisite"},
+        {"to_title": "分数的加法和减法", "type": "prerequisite"},
+        {"to_title": "表内乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第一章 数与代数",
+      "title": "分数除法",
+      "content": "理解分数除法的意义和计算方法（除以一个数等于乘这个数的倒数）。掌握倒数的概念，能正确计算分数除法，能解决已知一个数的几分之几是多少求这个数的问题。",
+      "difficulty": 3,
+      "tags": ["分数", "除法", "倒数"],
+      "children": [
+        {
+          "title": "倒数的认识",
+          "content": "理解倒数的概念：乘积为1的两个数互为倒数。"
+        },
+        {
+          "title": "分数除法计算",
+          "content": "除以一个不为零的数等于乘这个数的倒数：a÷b=a×(1/b)。"
+        }
+      ],
+      "relations": [
+        {"to_title": "分数乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第二章 数与代数",
+      "title": "比",
+      "content": "理解比的意义（两个数量之间的关系），掌握比的各部分名称（前项、后项、比值）。理解比与分数、除法的关系，会求比值，掌握比的基本性质，会化简比。",
+      "difficulty": 3,
+      "tags": ["比", "比值", "化简"],
+      "children": [],
+      "relations": [
+        {"to_title": "分数除法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第二章 数与代数",
+      "title": "百分数",
+      "content": "理解百分数的意义（表示一个数是另一个数的百分之几），掌握百分数与分数、小数的互化方法。能用百分数解决实际问题，如折扣、利率、成数等。",
+      "difficulty": 3,
+      "tags": ["百分数", "折扣", "利率", "应用"],
+      "children": [
+        {
+          "title": "百分数的意义和写法",
+          "content": "理解百分数的含义，会正确读写百分数。"
+        },
+        {
+          "title": "百分数与分数小数的互化",
+          "content": "掌握百分数、分数和小数之间的互相转化方法。"
+        },
+        {
+          "title": "百分数的应用",
+          "content": "解决打折、税率、利息等实际问题。"
+        }
+      ],
+      "relations": [
+        {"to_title": "比", "type": "prerequisite"},
+        {"to_title": "小数的意义和性质", "type": "prerequisite"},
+        {"to_title": "分数的初步认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第三章 数与代数",
+      "title": "负数",
+      "content": "初步认识负数，理解负数在实际生活中的意义（温度、海拔、盈亏等）。能在数轴上表示正数和负数，理解0既不是正数也不是负数，会比较负数的大小。",
+      "difficulty": 2,
+      "tags": ["负数", "数轴", "正数"],
+      "children": [],
+      "relations": [
+        {"to_title": "100以内数的认识", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第三章 数与代数",
+      "title": "比例",
+      "content": "理解比例的意义（表示两个比相等的式子），掌握比例的基本性质（交叉相乘）。会解比例，理解正比例和反比例的意义，能判断两个量是否成正比例或反比例关系。",
+      "difficulty": 3,
+      "tags": ["比例", "正比例", "反比例"],
+      "children": [
+        {
+          "title": "比例的意义和基本性质",
+          "content": "理解比例的含义，掌握比例的基本性质：两个外项之积等于两个内项之积。"
+        },
+        {
+          "title": "正比例与反比例",
+          "content": "理解正比例关系（y/x=k）和反比例关系（xy=k），能判断和应用。"
+        }
+      ],
+      "relations": [
+        {"to_title": "比", "type": "prerequisite"},
+        {"to_title": "简易方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第四章 图形与几何",
+      "title": "圆",
+      "content": "认识圆的各部分名称（圆心、半径、直径），理解圆的特征。掌握圆的周长公式C=2πr（或πd）和面积公式S=πr²，理解π的含义，能解决与圆有关的实际问题。",
+      "difficulty": 3,
+      "tags": ["圆", "周长", "面积", "圆周率"],
+      "children": [
+        {
+          "title": "圆的认识",
+          "content": "认识圆心、半径、直径，掌握同圆中d=2r，会用圆规画圆。"
+        },
+        {
+          "title": "圆的周长",
+          "content": "理解圆周率的含义，掌握周长公式C=πd=2πr。"
+        },
+        {
+          "title": "圆的面积",
+          "content": "理解圆面积公式的推导（化曲为直），掌握S=πr²。"
+        }
+      ],
+      "relations": [
+        {"to_title": "周长", "type": "prerequisite"},
+        {"to_title": "多边形的面积", "type": "prerequisite"},
+        {"to_title": "小数乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第四章 图形与几何",
+      "title": "圆柱与圆锥",
+      "content": "认识圆柱和圆锥的特征，掌握圆柱的表面积和体积的计算方法，掌握圆锥的体积计算方法。圆柱体积V=πr²h，圆锥体积V=1/3πr²h。",
+      "difficulty": 3,
+      "tags": ["圆柱", "圆锥", "体积", "表面积"],
+      "children": [],
+      "relations": [
+        {"to_title": "圆", "type": "prerequisite"},
+        {"to_title": "长方体和正方体", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 6,
+      "chapter": "第五章 统计与概率",
+      "title": "扇形统计图",
+      "content": "认识扇形统计图，理解扇形统计图的特点（能反映部分与整体的关系）。能从扇形统计图中获取信息，会选择合适的统计图表示数据。",
+      "difficulty": 2,
+      "tags": ["统计图", "扇形图", "数据分析"],
+      "children": [],
+      "relations": [
+        {"to_title": "百分数", "type": "prerequisite"},
+        {"to_title": "圆", "type": "prerequisite"},
+        {"to_title": "数据收集整理", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第一章 数与代数",
+      "title": "有理数",
+      "content": "理解有理数的概念，掌握有理数的分类（正整数、0、负整数、正分数、负分数）。掌握绝对值、相反数的概念，能在数轴上表示有理数，熟练进行有理数的加减乘除和乘方运算。",
+      "difficulty": 3,
+      "tags": ["有理数", "绝对值", "数轴", "运算"],
+      "children": [
+        {
+          "title": "正数和负数",
+          "content": "理解正数和负数的意义，能用正负数表示具有相反意义的量。"
+        },
+        {
+          "title": "数轴与绝对值",
+          "content": "理解数轴的三要素（原点、正方向、单位长度），掌握绝对值的几何意义和代数意义。"
+        },
+        {
+          "title": "有理数的运算",
+          "content": "熟练进行有理数的加、减、乘、除、乘方运算，掌握运算法则和运算律。"
+        }
+      ],
+      "relations": [
+        {"to_title": "负数", "type": "prerequisite"},
+        {"to_title": "分数乘法", "type": "prerequisite"},
+        {"to_title": "分数除法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第二章 数与代数",
+      "title": "整式的加减",
+      "content": "理解单项式和多项式的概念，掌握整式的加减运算。会合并同类项，会去括号和添括号，能正确进行整式的加减运算，理解系数和次数的概念。",
+      "difficulty": 3,
+      "tags": ["整式", "单项式", "多项式", "合并同类项"],
+      "children": [
+        {
+          "title": "单项式与多项式",
+          "content": "理解单项式、多项式的概念，掌握系数、次数等术语。"
+        },
+        {
+          "title": "合并同类项",
+          "content": "识别同类项，掌握合并同类项的法则：系数相加，字母及指数不变。"
+        },
+        {
+          "title": "去括号与添括号",
+          "content": "掌握去括号法则，括号前是正号各项不变号，括号前是负号各项变号。"
+        }
+      ],
+      "relations": [
+        {"to_title": "有理数", "type": "prerequisite"},
+        {"to_title": "简易方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第三章 数与代数",
+      "title": "一元一次方程",
+      "content": "理解方程、一元一次方程的概念，掌握解一元一次方程的一般步骤（去分母、去括号、移项、合并同类项、系数化为1）。能列一元一次方程解决实际问题。",
+      "difficulty": 3,
+      "tags": ["方程", "一元一次", "解方程", "应用题"],
+      "children": [
+        {
+          "title": "等式的性质与方程",
+          "content": "理解等式的基本性质，理解方程和方程的解的概念。"
+        },
+        {
+          "title": "解一元一次方程",
+          "content": "掌握解方程的五个步骤：去分母→去括号→移项→合并同类项→系数化为1。"
+        },
+        {
+          "title": "一元一次方程的应用",
+          "content": "能将实际问题转化为一元一次方程求解，包括行程问题、工程问题等。"
+        }
+      ],
+      "relations": [
+        {"to_title": "整式的加减", "type": "prerequisite"},
+        {"to_title": "简易方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第四章 图形与几何",
+      "title": "几何图形初步",
+      "content": "认识几何图形的基本元素：点、线、面、体。理解直线、射线、线段的概念和性质，掌握两点之间线段最短，掌握角的度量和计算，理解互补、互余的概念。",
+      "difficulty": 3,
+      "tags": ["几何", "点线面", "角", "线段"],
+      "children": [
+        {
+          "title": "直线、射线与线段",
+          "content": "理解三者的概念和区别，掌握两点确定一条直线和两点之间线段最短。"
+        },
+        {
+          "title": "角",
+          "content": "掌握角的度量，理解互补（和为180°）和互余（和为90°）的概念。"
+        }
+      ],
+      "relations": [
+        {"to_title": "角的初步认识", "type": "prerequisite"},
+        {"to_title": "三角形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第四章 图形与几何",
+      "title": "相交线与平行线",
+      "content": "理解对顶角相等，掌握垂线的性质和画法。掌握平行线的判定方法和性质（同位角相等、内错角相等、同旁内角互补），能用平行线的性质和判定解决问题。",
+      "difficulty": 3,
+      "tags": ["相交线", "平行线", "同位角", "内错角"],
+      "children": [
+        {
+          "title": "相交线",
+          "content": "理解邻补角和对顶角的概念及性质，掌握垂线及其性质。"
+        },
+        {
+          "title": "平行线的判定与性质",
+          "content": "掌握平行线的五种判定方法和三条性质，能灵活运用解题。"
+        }
+      ],
+      "relations": [
+        {"to_title": "几何图形初步", "type": "prerequisite"},
+        {"to_title": "平行与垂直", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第五章 数与代数",
+      "title": "二元一次方程组",
+      "content": "理解二元一次方程组的概念，掌握代入消元法和加减消元法。能解二元一次方程组，能列二元一次方程组解决实际问题。",
+      "difficulty": 3,
+      "tags": ["方程组", "二元一次", "消元法"],
+      "children": [
+        {
+          "title": "代入消元法",
+          "content": "将一个方程中的未知数用另一个未知数表示，代入另一个方程消元。"
+        },
+        {
+          "title": "加减消元法",
+          "content": "通过方程的加减消去一个未知数，化为一元一次方程求解。"
+        }
+      ],
+      "relations": [
+        {"to_title": "一元一次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第六章 数与代数",
+      "title": "一元一次不等式",
+      "content": "理解不等式的概念和基本性质，掌握一元一次不等式和一元一次不等式组的解法。能在数轴上表示不等式的解集，能用不等式解决实际问题。",
+      "difficulty": 3,
+      "tags": ["不等式", "一元一次", "解集", "数轴"],
+      "children": [],
+      "relations": [
+        {"to_title": "一元一次方程", "type": "prerequisite"},
+        {"to_title": "有理数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 7,
+      "chapter": "第七章 统计与概率",
+      "title": "数据的收集与整理",
+      "content": "了解全面调查和抽样调查的概念，理解总体、样本、个体的概念。会用统计表和统计图整理数据，能计算平均数、中位数、众数，理解频率和频数的概念。",
+      "difficulty": 2,
+      "tags": ["统计", "调查", "平均数", "中位数"],
+      "children": [],
+      "relations": [
+        {"to_title": "扇形统计图", "type": "prerequisite"},
+        {"to_title": "有理数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第一章 数与代数",
+      "title": "整式的乘除与因式分解",
+      "content": "掌握幂的运算性质，掌握整式的乘法（单项式乘单项式、单项式乘多项式、多项式乘多项式）和除法。掌握乘法公式（平方差公式和完全平方公式），能进行因式分解。",
+      "difficulty": 4,
+      "tags": ["整式", "乘法公式", "因式分解", "幂运算"],
+      "children": [
+        {
+          "title": "幂的运算",
+          "content": "掌握同底数幂的乘法(a^m·a^n=a^(m+n))、幂的乘方((a^m)^n=a^mn)、积的乘方等运算法则。"
+        },
+        {
+          "title": "整式的乘法",
+          "content": "掌握单项式乘多项式、多项式乘多项式的运算方法。"
+        },
+        {
+          "title": "乘法公式",
+          "content": "平方差公式：(a+b)(a-b)=a²-b²；完全平方公式：(a±b)²=a²±2ab+b²。"
+        },
+        {
+          "title": "因式分解",
+          "content": "掌握提公因式法和公式法（平方差、完全平方）进行因式分解。"
+        }
+      ],
+      "relations": [
+        {"to_title": "整式的加减", "type": "prerequisite"},
+        {"to_title": "有理数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第一章 数与代数",
+      "title": "分式",
+      "content": "理解分式的概念，掌握分式的基本性质。能进行分式的加减乘除运算，能解分式方程，会检验增根。理解分式方程产生增根的原因。",
+      "difficulty": 4,
+      "tags": ["分式", "分式方程", "增根", "运算"],
+      "children": [],
+      "relations": [
+        {"to_title": "整式的乘除与因式分解", "type": "prerequisite"},
+        {"to_title": "一元一次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第二章 数与代数",
+      "title": "二次根式",
+      "content": "理解二次根式的概念和性质，掌握最简二次根式的化简。能进行二次根式的加减乘除运算，理解被开方数的非负性条件。",
+      "difficulty": 4,
+      "tags": ["二次根式", "化简", "运算", "根号"],
+      "children": [
+        {
+          "title": "二次根式的概念",
+          "content": "理解√a(a≥0)的含义，知道被开方数必须为非负数。"
+        },
+        {
+          "title": "二次根式的运算",
+          "content": "掌握二次根式的乘除法则和加减法则（合并同类二次根式）。"
+        }
+      ],
+      "relations": [
+        {"to_title": "有理数", "type": "prerequisite"},
+        {"to_title": "整式的乘除与因式分解", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第三章 数与代数",
+      "title": "一次函数",
+      "content": "理解函数的概念（变量之间的依赖关系），掌握一次函数y=kx+b(k≠0)和正比例函数y=kx的图象和性质。能确定一次函数的表达式，能用一次函数解决实际问题。",
+      "difficulty": 4,
+      "tags": ["函数", "一次函数", "图象", "正比例"],
+      "children": [
+        {
+          "title": "函数的概念",
+          "content": "理解变量、自变量、因变量、函数的概念，会用表格、图象、表达式表示函数关系。"
+        },
+        {
+          "title": "正比例函数",
+          "content": "掌握正比例函数y=kx的图象（过原点的直线）和性质。"
+        },
+        {
+          "title": "一次函数的图象与性质",
+          "content": "掌握一次函数y=kx+b的图象特征，k决定倾斜方向，b决定与y轴的交点。"
+        }
+      ],
+      "relations": [
+        {"to_title": "比例", "type": "prerequisite"},
+        {"to_title": "一元一次方程", "type": "prerequisite"},
+        {"to_title": "二元一次方程组", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第四章 图形与几何",
+      "title": "全等三角形",
+      "content": "理解全等三角形的概念和性质，掌握三角形全等的判定方法（SSS、SAS、ASA、AAS、HL）。能运用全等三角形的判定和性质解决问题，理解尺规作图的原理。",
+      "difficulty": 4,
+      "tags": ["全等", "三角形", "判定", "证明"],
+      "children": [
+        {
+          "title": "全等三角形的性质",
+          "content": "全等三角形对应边相等，对应角相等。"
+        },
+        {
+          "title": "三角形全等的判定",
+          "content": "掌握SSS、SAS、ASA、AAS、HL五种判定方法。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三角形", "type": "prerequisite"},
+        {"to_title": "相交线与平行线", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第四章 图形与几何",
+      "title": "轴对称",
+      "content": "理解轴对称和轴对称图形的概念，掌握线段垂直平分线的性质和判定。掌握等腰三角形的性质和判定，理解等边三角形的特殊性质，能利用轴对称进行图形设计。",
+      "difficulty": 3,
+      "tags": ["轴对称", "等腰三角形", "垂直平分线"],
+      "children": [],
+      "relations": [
+        {"to_title": "全等三角形", "type": "prerequisite"},
+        {"to_title": "平行与垂直", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第四章 图形与几何",
+      "title": "勾股定理",
+      "content": "理解和掌握勾股定理（直角三角形中a²+b²=c²）及其逆定理。能用勾股定理进行计算，能用逆定理判断三角形是否为直角三角形，了解勾股定理的证明方法。",
+      "difficulty": 4,
+      "tags": ["勾股定理", "直角三角形", "证明"],
+      "children": [
+        {
+          "title": "勾股定理",
+          "content": "直角三角形两条直角边的平方和等于斜边的平方：a²+b²=c²。"
+        },
+        {
+          "title": "勾股定理的逆定理",
+          "content": "如果三角形三边满足a²+b²=c²，则这个三角形是直角三角形。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三角形", "type": "prerequisite"},
+        {"to_title": "二次根式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第五章 图形与几何",
+      "title": "平行四边形",
+      "content": "掌握平行四边形的性质和判定，掌握矩形、菱形、正方形的性质和判定。理解这些特殊四边形之间的关系，能运用性质和判定进行证明和计算。",
+      "difficulty": 4,
+      "tags": ["平行四边形", "矩形", "菱形", "正方形", "四边形"],
+      "children": [
+        {
+          "title": "平行四边形的性质与判定",
+          "content": "性质：对边平行且相等，对角相等，对角线互相平分。判定：两组对边分别平行/相等等。"
+        },
+        {
+          "title": "特殊平行四边形",
+          "content": "矩形（四个角都是直角）、菱形（四条边都相等）、正方形（既是矩形又是菱形）的性质和判定。"
+        }
+      ],
+      "relations": [
+        {"to_title": "全等三角形", "type": "prerequisite"},
+        {"to_title": "相交线与平行线", "type": "prerequisite"},
+        {"to_title": "三角形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 8,
+      "chapter": "第六章 统计与概率",
+      "title": "数据的分析",
+      "content": "理解加权平均数、中位数、众数的概念和应用。理解方差和标准差的概念，能计算方差，用方差衡量数据的波动程度。能根据数据特征选择合适的统计量。",
+      "difficulty": 3,
+      "tags": ["统计", "平均数", "方差", "中位数", "众数"],
+      "children": [],
+      "relations": [
+        {"to_title": "数据的收集与整理", "type": "prerequisite"},
+        {"to_title": "二次根式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第一章 数与代数",
+      "title": "一元二次方程",
+      "content": "理解一元二次方程的概念（ax²+bx+c=0, a≠0），掌握求解方法（直接开平方法、配方法、公式法、因式分解法）。理解判别式Δ=b²-4ac与根的关系，掌握韦达定理（根与系数的关系）。",
+      "difficulty": 4,
+      "tags": ["方程", "一元二次", "判别式", "韦达定理"],
+      "children": [
+        {
+          "title": "一元二次方程的解法",
+          "content": "掌握四种解法：直接开平方法、配方法、公式法x=(-b±√(b²-4ac))/(2a)、因式分解法。"
+        },
+        {
+          "title": "判别式与根的情况",
+          "content": "Δ>0有两个不等实根，Δ=0有两个相等实根，Δ<0无实根。"
+        },
+        {
+          "title": "韦达定理",
+          "content": "若x₁、x₂是方程的两根，则x₁+x₂=-b/a，x₁·x₂=c/a。"
+        }
+      ],
+      "relations": [
+        {"to_title": "一元一次方程", "type": "prerequisite"},
+        {"to_title": "整式的乘除与因式分解", "type": "prerequisite"},
+        {"to_title": "二次根式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第二章 数与代数",
+      "title": "二次函数",
+      "content": "掌握二次函数y=ax²+bx+c(a≠0)的图象（抛物线）和性质。理解顶点、对称轴、开口方向的含义，能由图象确定函数表达式，能用二次函数解决最值问题和实际问题。",
+      "difficulty": 5,
+      "tags": ["函数", "二次函数", "抛物线", "最值"],
+      "children": [
+        {
+          "title": "二次函数的图象",
+          "content": "掌握y=ax²、y=a(x-h)²+k、y=ax²+bx+c的图象特征，理解平移变换。"
+        },
+        {
+          "title": "二次函数的性质",
+          "content": "顶点坐标(-b/2a, (4ac-b²)/4a)，对称轴x=-b/2a，开口方向由a的正负决定。"
+        },
+        {
+          "title": "二次函数的应用",
+          "content": "利用二次函数解决最大值最小值问题、利润最优化等实际问题。"
+        }
+      ],
+      "relations": [
+        {"to_title": "一次函数", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第三章 数与代数",
+      "title": "反比例函数",
+      "content": "掌握反比例函数y=k/x(k≠0)的图象（双曲线）和性质。理解k的几何意义，掌握图象的位置与k的正负关系，能用反比例函数解决实际问题。",
+      "difficulty": 4,
+      "tags": ["函数", "反比例函数", "双曲线"],
+      "children": [],
+      "relations": [
+        {"to_title": "一次函数", "type": "prerequisite"},
+        {"to_title": "比例", "type": "prerequisite"},
+        {"to_title": "分式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第四章 图形与几何",
+      "title": "旋转",
+      "content": "理解旋转变换的概念和性质（旋转中心、旋转角、对应点与旋转中心距离相等）。能进行简单的旋转作图，理解中心对称和中心对称图形的概念，掌握关于原点对称的点的坐标特征。",
+      "difficulty": 3,
+      "tags": ["旋转", "变换", "中心对称", "坐标"],
+      "children": [],
+      "relations": [
+        {"to_title": "轴对称", "type": "prerequisite"},
+        {"to_title": "全等三角形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第四章 图形与几何",
+      "title": "相似三角形",
+      "content": "理解相似三角形的概念（形状相同、大小不一定相等），掌握相似三角形的判定方法和性质。理解相似比，掌握面积比等于相似比的平方，能运用相似三角形解决实际问题。",
+      "difficulty": 4,
+      "tags": ["相似", "三角形", "比例", "判定"],
+      "children": [
+        {
+          "title": "相似三角形的判定",
+          "content": "掌握AA、SAS、SSS等判定方法，以及平行线截三角形的比例性质。"
+        },
+        {
+          "title": "相似三角形的性质",
+          "content": "对应边成比例，对应角相等。面积比等于相似比的平方，周长比等于相似比。"
+        }
+      ],
+      "relations": [
+        {"to_title": "全等三角形", "type": "prerequisite"},
+        {"to_title": "比例", "type": "prerequisite"},
+        {"to_title": "平行四边形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第四章 图形与几何",
+      "title": "锐角三角函数",
+      "content": "理解正弦、余弦、正切的概念（直角三角形中边的比值）。能查三角函数表，会用三角函数解直角三角形，能用三角函数解决实际问题（测量、坡度等）。",
+      "difficulty": 4,
+      "tags": ["三角函数", "正弦", "余弦", "正切", "解直角三角形"],
+      "children": [
+        {
+          "title": "三角函数的概念",
+          "content": "sinA=对边/斜边，cosA=邻边/斜边，tanA=对边/邻边。"
+        },
+        {
+          "title": "解直角三角形",
+          "content": "利用三角函数和勾股定理求直角三角形的边和角。"
+        }
+      ],
+      "relations": [
+        {"to_title": "勾股定理", "type": "prerequisite"},
+        {"to_title": "相似三角形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第五章 图形与几何",
+      "title": "圆（初中）",
+      "content": "理解圆的相关概念（弦、弧、圆心角、圆周角），掌握垂径定理、圆周角定理。掌握直线与圆的位置关系（相离、相切、相交），掌握圆的切线的判定和性质，掌握弧长和扇形面积公式。",
+      "difficulty": 5,
+      "tags": ["圆", "圆周角", "切线", "弧长", "扇形"],
+      "children": [
+        {
+          "title": "圆的基本性质",
+          "content": "垂径定理：垂直于弦的直径平分弦及弦所对的弧。圆周角定理：同弧上的圆周角等于圆心角的一半。"
+        },
+        {
+          "title": "直线与圆的位置关系",
+          "content": "d>r相离，d=r相切，d<r相交。切线判定和性质。"
+        },
+        {
+          "title": "弧长与扇形面积",
+          "content": "弧长l=nπr/180，扇形面积S=nπr²/360=lr/2。"
+        }
+      ],
+      "relations": [
+        {"to_title": "圆", "type": "prerequisite"},
+        {"to_title": "勾股定理", "type": "prerequisite"},
+        {"to_title": "相似三角形", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 9,
+      "chapter": "第六章 统计与概率",
+      "title": "概率",
+      "content": "理解概率的含义，掌握用列举法（列表法、树状图法）求概率。理解频率与概率的关系，能用概率解决实际问题。了解几何概型的概念。",
+      "difficulty": 3,
+      "tags": ["概率", "列举法", "树状图", "频率"],
+      "children": [
+        {
+          "title": "概率的基本概念",
+          "content": "理解随机事件、必然事件、不可能事件的概念，理解概率的含义（0≤P≤1）。"
+        },
+        {
+          "title": "概率的计算",
+          "content": "用列表法和树状图法列举等可能事件，求概率P(A)=事件A的结果数/总结果数。"
+        }
+      ],
+      "relations": [
+        {"to_title": "数据的分析", "type": "prerequisite"},
+        {"to_title": "分数乘法", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第一章 集合与常用逻辑用语",
+      "title": "集合",
+      "content": "理解集合的概念和表示方法（列举法、描述法），掌握集合间的关系（子集、真子集、相等）。掌握集合的运算（交集、并集、补集），能用Venn图表示集合运算，理解空集的概念。",
+      "difficulty": 3,
+      "tags": ["集合", "交集", "并集", "补集", "Venn图"],
+      "children": [
+        {
+          "title": "集合的概念与表示",
+          "content": "理解集合的含义（确定性、互异性、无序性），掌握列举法和描述法表示集合。"
+        },
+        {
+          "title": "集合间的关系",
+          "content": "理解子集、真子集、集合相等的概念。"
+        },
+        {
+          "title": "集合的运算",
+          "content": "掌握交集A∩B、并集A∪B、补集∁ᵤA的定义和运算。"
+        }
+      ],
+      "relations": [
+        {"to_title": "有理数", "type": "prerequisite"},
+        {"to_title": "一元一次不等式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第一章 集合与常用逻辑用语",
+      "title": "常用逻辑用语",
+      "content": "理解充分条件、必要条件、充要条件的概念。掌握全称量词和存在量词，能对命题进行否定，理解命题的四种形式（原命题、逆命题、否命题、逆否命题）及其关系。",
+      "difficulty": 4,
+      "tags": ["逻辑", "充要条件", "命题", "量词"],
+      "children": [],
+      "relations": [
+        {"to_title": "集合", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第二章 函数",
+      "title": "函数的概念与性质",
+      "content": "理解函数的定义（从定义域到值域的对应关系），掌握函数的三要素（定义域、值域、对应法则）。掌握函数的单调性、奇偶性的定义和判断方法，会求函数的定义域和值域。",
+      "difficulty": 4,
+      "tags": ["函数", "定义域", "值域", "单调性", "奇偶性"],
+      "children": [
+        {
+          "title": "函数的概念",
+          "content": "理解函数是从非空数集到实数集的对应，掌握函数三要素，会判断两个函数是否相同。"
+        },
+        {
+          "title": "函数的单调性",
+          "content": "掌握增函数和减函数的定义，能用定义证明函数的单调性。"
+        },
+        {
+          "title": "函数的奇偶性",
+          "content": "掌握奇函数f(-x)=-f(x)和偶函数f(-x)=f(x)的定义，会判断函数的奇偶性。"
+        }
+      ],
+      "relations": [
+        {"to_title": "二次函数", "type": "prerequisite"},
+        {"to_title": "一次函数", "type": "prerequisite"},
+        {"to_title": "集合", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第二章 函数",
+      "title": "指数函数与对数函数",
+      "content": "理解有理数指数幂和实数指数幂的概念，掌握指数运算性质。掌握指数函数y=aˣ(a>0且a≠1)的图象和性质。理解对数的概念和运算性质，掌握对数函数y=logₐx的图象和性质。",
+      "difficulty": 4,
+      "tags": ["指数", "对数", "指数函数", "对数函数"],
+      "children": [
+        {
+          "title": "指数与指数函数",
+          "content": "掌握指数运算法则，掌握指数函数的图象和性质（过点(0,1)，a>1时递增，0<a<1时递减）。"
+        },
+        {
+          "title": "对数与对数函数",
+          "content": "理解logₐN=x即aˣ=N，掌握对数运算性质，掌握对数函数的图象和性质。"
+        },
+        {
+          "title": "幂函数",
+          "content": "掌握常见幂函数y=x、y=x²、y=x³、y=x^(1/2)、y=x^(-1)的图象和性质。"
+        }
+      ],
+      "relations": [
+        {"to_title": "函数的概念与性质", "type": "prerequisite"},
+        {"to_title": "有理数", "type": "prerequisite"},
+        {"to_title": "二次根式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第三章 三角函数",
+      "title": "三角函数",
+      "content": "理解弧度制，掌握任意角的三角函数（正弦、余弦、正切）的定义。掌握三角函数的图象和性质（周期性、单调性、奇偶性），掌握y=Asin(ωx+φ)的图象变换。",
+      "difficulty": 5,
+      "tags": ["三角函数", "弧度制", "正弦", "余弦", "图象变换"],
+      "children": [
+        {
+          "title": "任意角与弧度制",
+          "content": "理解任意角的概念，掌握弧度制，角度与弧度的互化：π rad = 180°。"
+        },
+        {
+          "title": "三角函数的定义",
+          "content": "利用单位圆定义任意角的正弦、余弦、正切函数，掌握各象限符号规律。"
+        },
+        {
+          "title": "三角函数的图象与性质",
+          "content": "掌握sin x、cos x、tan x的图象和性质（周期、单调区间、值域等）。"
+        },
+        {
+          "title": "三角函数的图象变换",
+          "content": "掌握y=Asin(ωx+φ)中A（振幅）、ω（角频率）、φ（初相）对图象的影响。"
+        }
+      ],
+      "relations": [
+        {"to_title": "函数的概念与性质", "type": "prerequisite"},
+        {"to_title": "锐角三角函数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 10,
+      "chapter": "第三章 三角函数",
+      "title": "三角恒等变换",
+      "content": "掌握两角和与差的正弦、余弦、正切公式。掌握二倍角公式，能用三角恒等变换化简三角表达式，求三角函数值。",
+      "difficulty": 5,
+      "tags": ["三角恒等变换", "和差公式", "二倍角", "辅助角"],
+      "children": [
+        {
+          "title": "两角和与差公式",
+          "content": "sin(α±β)=sinαcosβ±cosαsinβ，cos(α±β)=cosαcosβ∓sinαsinβ，tan(α±β)的公式。"
+        },
+        {
+          "title": "二倍角公式",
+          "content": "sin2α=2sinαcosα，cos2α=cos²α-sin²α=2cos²α-1=1-2sin²α。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三角函数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第一章 平面向量",
+      "title": "平面向量",
+      "content": "理解向量的概念（有大小和方向的量），掌握向量的加法、减法、数乘运算。理解向量共线定理，掌握平面向量的坐标表示和运算，掌握向量的数量积及其应用。",
+      "difficulty": 4,
+      "tags": ["向量", "坐标", "数量积", "共线"],
+      "children": [
+        {
+          "title": "向量的概念与运算",
+          "content": "理解向量、零向量、单位向量、相等向量的概念，掌握向量的加法、减法和数乘运算（三角形法则、平行四边形法则）。"
+        },
+        {
+          "title": "向量的坐标表示",
+          "content": "掌握用坐标表示向量，掌握向量坐标运算：加法、减法、数乘的坐标形式。"
+        },
+        {
+          "title": "向量的数量积",
+          "content": "掌握数量积a·b=|a||b|cosθ的定义、坐标公式a·b=x₁x₂+y₁y₂，以及应用（求夹角、判断垂直）。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三角函数", "type": "prerequisite"},
+        {"to_title": "三角恒等变换", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第二章 数列",
+      "title": "数列",
+      "content": "理解数列的概念，掌握等差数列和等比数列的通项公式和求和公式。能判断数列类型，能求数列的通项公式，掌握常见的数列求和方法。",
+      "difficulty": 5,
+      "tags": ["数列", "等差", "等比", "通项公式", "求和"],
+      "children": [
+        {
+          "title": "等差数列",
+          "content": "通项公式aₙ=a₁+(n-1)d，前n项和Sₙ=na₁+n(n-1)d/2=n(a₁+aₙ)/2。掌握等差中项的概念。"
+        },
+        {
+          "title": "等比数列",
+          "content": "通项公式aₙ=a₁qⁿ⁻¹，前n项和Sₙ=a₁(1-qⁿ)/(1-q)(q≠1)。掌握等比中项的概念。"
+        },
+        {
+          "title": "数列求和方法",
+          "content": "掌握公式法、裂项相消法、错位相减法、倒序相加法等常用求和方法。"
+        }
+      ],
+      "relations": [
+        {"to_title": "函数的概念与性质", "type": "prerequisite"},
+        {"to_title": "指数函数与对数函数", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第三章 不等式",
+      "title": "不等式",
+      "content": "掌握不等式的基本性质，掌握一元二次不等式的解法。理解基本不等式a+b≥2√(ab)(a,b>0)及其应用，能用不等式解决最值问题和线性规划问题。",
+      "difficulty": 4,
+      "tags": ["不等式", "一元二次", "基本不等式", "线性规划"],
+      "children": [
+        {
+          "title": "一元二次不等式",
+          "content": "利用二次函数图象求解一元二次不等式，掌握ax²+bx+c>0（或<0）的解集与判别式的关系。"
+        },
+        {
+          "title": "基本不等式",
+          "content": "a+b≥2√(ab)（当且仅当a=b时取等号），掌握利用基本不等式求最值的条件：一正二定三相等。"
+        },
+        {
+          "title": "线性规划",
+          "content": "在约束条件下，用图解法求线性目标函数的最大值或最小值。"
+        }
+      ],
+      "relations": [
+        {"to_title": "一元一次不等式", "type": "prerequisite"},
+        {"to_title": "二次函数", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第四章 立体几何",
+      "title": "立体几何初步",
+      "content": "认识空间几何体（棱柱、棱锥、棱台、圆柱、圆锥、球），掌握空间点、线、面的位置关系。掌握平行和垂直的判定与性质定理，能用定理进行空间几何的证明和计算。",
+      "difficulty": 5,
+      "tags": ["立体几何", "空间关系", "平行", "垂直", "几何体"],
+      "children": [
+        {
+          "title": "空间几何体",
+          "content": "认识常见空间几何体的结构特征，能画直观图，掌握表面积和体积公式。"
+        },
+        {
+          "title": "空间中的平行关系",
+          "content": "掌握线线平行、线面平行、面面平行的判定和性质定理。"
+        },
+        {
+          "title": "空间中的垂直关系",
+          "content": "掌握线线垂直、线面垂直、面面垂直的判定和性质定理，理解三垂线定理。"
+        }
+      ],
+      "relations": [
+        {"to_title": "平行四边形", "type": "prerequisite"},
+        {"to_title": "勾股定理", "type": "prerequisite"},
+        {"to_title": "长方体和正方体", "type": "prerequisite"},
+        {"to_title": "圆柱与圆锥", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第五章 解析几何",
+      "title": "直线与方程",
+      "content": "掌握直线的倾斜角和斜率的概念，掌握直线方程的几种形式（点斜式、斜截式、两点式、截距式、一般式）。掌握两直线的位置关系（平行、垂直、相交），能求点到直线的距离。",
+      "difficulty": 4,
+      "tags": ["直线", "方程", "斜率", "解析几何"],
+      "children": [
+        {
+          "title": "直线的斜率",
+          "content": "理解倾斜角和斜率的概念，k=tanα=(y₂-y₁)/(x₂-x₁)。"
+        },
+        {
+          "title": "直线方程的各种形式",
+          "content": "点斜式y-y₀=k(x-x₀)，斜截式y=kx+b，一般式Ax+By+C=0。"
+        },
+        {
+          "title": "两直线的位置关系",
+          "content": "平行：k₁=k₂(且不重合)，垂直：k₁·k₂=-1。点到直线距离公式。"
+        }
+      ],
+      "relations": [
+        {"to_title": "一次函数", "type": "prerequisite"},
+        {"to_title": "平面向量", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第五章 解析几何",
+      "title": "圆与方程",
+      "content": "掌握圆的标准方程(x-a)²+(y-b)²=r²和一般方程x²+y²+Dx+Ey+F=0。能求直线与圆的交点、弦长，掌握圆与圆的位置关系，能解决直线与圆的综合问题。",
+      "difficulty": 4,
+      "tags": ["圆", "方程", "解析几何", "弦长"],
+      "children": [
+        {
+          "title": "圆的方程",
+          "content": "掌握圆的标准方程和一般方程，能根据条件求圆的方程。"
+        },
+        {
+          "title": "直线与圆的位置关系",
+          "content": "通过联立方程组和判别式判断直线与圆的位置关系，求交点和弦长。"
+        }
+      ],
+      "relations": [
+        {"to_title": "直线与方程", "type": "prerequisite"},
+        {"to_title": "圆（初中）", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 11,
+      "chapter": "第六章 三角函数应用",
+      "title": "解三角形",
+      "content": "掌握正弦定理a/sinA=b/sinB=c/sinC=2R和余弦定理a²=b²+c²-2bccosA。能利用正弦定理和余弦定理解三角形（已知条件求未知边角），能解决测量和实际问题。",
+      "difficulty": 4,
+      "tags": ["正弦定理", "余弦定理", "解三角形"],
+      "children": [
+        {
+          "title": "正弦定理",
+          "content": "a/sinA=b/sinB=c/sinC=2R（R为外接圆半径），适用于已知两角一边或两边一角。"
+        },
+        {
+          "title": "余弦定理",
+          "content": "a²=b²+c²-2bccosA，适用于已知两边夹角或三边求角。是勾股定理的推广。"
+        }
+      ],
+      "relations": [
+        {"to_title": "三角函数", "type": "prerequisite"},
+        {"to_title": "三角恒等变换", "type": "prerequisite"},
+        {"to_title": "勾股定理", "type": "prerequisite"},
+        {"to_title": "锐角三角函数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第一章 导数",
+      "title": "导数及其应用",
+      "content": "理解导数的概念（瞬时变化率），掌握基本导数公式和求导法则（和差积商、链式法则）。能用导数研究函数的单调性、极值和最值，能用导数解决实际问题中的最优化问题。",
+      "difficulty": 5,
+      "tags": ["导数", "求导", "单调性", "极值", "最值"],
+      "children": [
+        {
+          "title": "导数的概念",
+          "content": "理解平均变化率和瞬时变化率，理解导数的几何意义（切线斜率），掌握导数的定义f'(x₀)=lim[f(x₀+Δx)-f(x₀)]/Δx。"
+        },
+        {
+          "title": "求导法则",
+          "content": "掌握常数、幂函数、三角函数、指数函数、对数函数的导数公式，掌握和差积商求导法则和复合函数求导。"
+        },
+        {
+          "title": "导数的应用",
+          "content": "用导数判断函数单调性（f'(x)>0递增，f'(x)<0递减），求极值和最值，解决优化问题。"
+        }
+      ],
+      "relations": [
+        {"to_title": "函数的概念与性质", "type": "prerequisite"},
+        {"to_title": "指数函数与对数函数", "type": "prerequisite"},
+        {"to_title": "三角函数", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第二章 排列组合与二项式定理",
+      "title": "计数原理",
+      "content": "理解分类加法计数原理和分步乘法计数原理。掌握排列数公式A(n,m)=n!/(n-m)!和组合数公式C(n,m)=n!/[m!(n-m)!]。掌握二项式定理(a+b)ⁿ的展开式，能求特定项。",
+      "difficulty": 5,
+      "tags": ["排列", "组合", "计数原理", "二项式定理"],
+      "children": [
+        {
+          "title": "排列",
+          "content": "理解排列的概念（有序选取），掌握排列数公式，能解决排列问题。"
+        },
+        {
+          "title": "组合",
+          "content": "理解组合的概念（无序选取），掌握组合数公式及其性质，能解决组合问题。"
+        },
+        {
+          "title": "二项式定理",
+          "content": "掌握(a+b)ⁿ=Σ C(n,k)aⁿ⁻ᵏbᵏ，能求展开式的特定项和系数。"
+        }
+      ],
+      "relations": [
+        {"to_title": "数列", "type": "prerequisite"},
+        {"to_title": "整式的乘除与因式分解", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第三章 概率与统计",
+      "title": "概率与统计",
+      "content": "掌握古典概型和几何概型的概率计算。理解条件概率和事件独立性的概念，掌握相互独立事件的概率乘法公式。掌握离散型随机变量的分布表、数学期望和方差，理解正态分布。",
+      "difficulty": 5,
+      "tags": ["概率", "统计", "期望", "方差", "正态分布"],
+      "children": [
+        {
+          "title": "古典概型与几何概型",
+          "content": "古典概型：P(A)=A包含的基本事件数/总基本事件数。几何概型：P(A)=构成A的区域面积/总区域面积。"
+        },
+        {
+          "title": "条件概率与独立事件",
+          "content": "条件概率P(B|A)=P(AB)/P(A)，独立事件P(AB)=P(A)P(B)。"
+        },
+        {
+          "title": "离散型随机变量",
+          "content": "掌握离散型随机变量的分布表，计算数学期望E(X)=Σxᵢpᵢ和方差D(X)=Σ(xᵢ-E(X))²pᵢ。"
+        },
+        {
+          "title": "二项分布与正态分布",
+          "content": "理解n次独立重复试验中的二项分布X~B(n,p)，了解正态分布N(μ,σ²)的特征。"
+        }
+      ],
+      "relations": [
+        {"to_title": "概率", "type": "prerequisite"},
+        {"to_title": "计数原理", "type": "prerequisite"},
+        {"to_title": "数据的分析", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第四章 复数",
+      "title": "复数",
+      "content": "理解虚数单位i的定义（i²=-1），掌握复数的代数形式a+bi及其运算（加减乘除）。理解复数的几何意义（复平面），掌握复数的模|z|=√(a²+b²)，理解共轭复数的概念。",
+      "difficulty": 4,
+      "tags": ["复数", "虚数", "复平面", "运算"],
+      "children": [
+        {
+          "title": "复数的概念",
+          "content": "理解虚数单位i(i²=-1)，掌握复数的代数形式z=a+bi(a,b∈R)，区分实部和虚部。"
+        },
+        {
+          "title": "复数的运算",
+          "content": "掌握复数的加减乘除运算，除法需要分母实数化（乘以共轭复数）。"
+        },
+        {
+          "title": "复数的几何意义",
+          "content": "复数z=a+bi对应复平面上的点(a,b)和向量，|z|=√(a²+b²)。"
+        }
+      ],
+      "relations": [
+        {"to_title": "有理数", "type": "prerequisite"},
+        {"to_title": "二次根式", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"},
+        {"to_title": "平面向量", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第五章 圆锥曲线",
+      "title": "圆锥曲线",
+      "content": "掌握椭圆、双曲线、抛物线的定义、标准方程和几何性质。能根据条件求圆锥曲线的方程，能解决直线与圆锥曲线的综合问题（弦长、面积、中点等）。",
+      "difficulty": 5,
+      "tags": ["圆锥曲线", "椭圆", "双曲线", "抛物线", "解析几何"],
+      "children": [
+        {
+          "title": "椭圆",
+          "content": "定义：到两焦点距离之和为常数2a。标准方程x²/a²+y²/b²=1(a>b>0)，c²=a²-b²。掌握离心率e=c/a、焦点、长轴短轴等概念。"
+        },
+        {
+          "title": "双曲线",
+          "content": "定义：到两焦点距离之差的绝对值为常数2a。标准方程x²/a²-y²/b²=1，c²=a²+b²。掌握渐近线y=±(b/a)x、离心率e=c/a>1。"
+        },
+        {
+          "title": "抛物线",
+          "content": "定义：到焦点和准线距离相等的点的轨迹。标准方程y²=2px(p>0)，焦点(p/2,0)，准线x=-p/2。"
+        },
+        {
+          "title": "直线与圆锥曲线综合",
+          "content": "联立直线与圆锥曲线方程，利用韦达定理处理弦长、中点、面积等问题。"
+        }
+      ],
+      "relations": [
+        {"to_title": "圆与方程", "type": "prerequisite"},
+        {"to_title": "直线与方程", "type": "prerequisite"},
+        {"to_title": "一元二次方程", "type": "prerequisite"},
+        {"to_title": "不等式", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "math",
+      "grade": 12,
+      "chapter": "第六章 空间向量与立体几何",
+      "title": "空间向量与立体几何",
+      "content": "掌握空间向量的概念和运算（加减、数乘、数量积），掌握空间向量的坐标表示。能用空间向量求空间角（异面直线所成的角、线面角、二面角）和距离，能用向量法证明空间中的平行和垂直关系。",
+      "difficulty": 5,
+      "tags": ["空间向量", "立体几何", "向量法", "二面角"],
+      "children": [
+        {
+          "title": "空间向量及其运算",
+          "content": "掌握空间向量的线性运算和数量积，理解空间向量共线、共面的条件。"
+        },
+        {
+          "title": "空间向量的坐标运算",
+          "content": "建立空间直角坐标系，用坐标进行空间向量运算。"
+        },
+        {
+          "title": "向量法解立体几何",
+          "content": "用法向量求二面角，用向量求异面直线所成角、线面角、点面距离。"
+        }
+      ],
+      "relations": [
+        {"to_title": "平面向量", "type": "prerequisite"},
+        {"to_title": "立体几何初步", "type": "prerequisite"}
+      ]
+    }
+  ]
+}

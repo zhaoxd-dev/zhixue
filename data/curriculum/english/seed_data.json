@@ -1,0 +1,433 @@
+{
+  "metadata": {
+    "subject": "english",
+    "curriculum": "人教版/外研版",
+    "version": "1.0.0",
+    "description": "K-12英语知识点种子数据，覆盖小学(1-6年级)、初中(7-9年级)、高中(10-12年级)核心知识体系",
+    "created_at": "2025-01-01",
+    "total_grades": 12
+  },
+  "knowledge_points": [
+    {
+      "subject": "english",
+      "grade": 1,
+      "chapter": "Unit 1 Letters",
+      "title": "26 Letters",
+      "content": "Recognize and write 26 English letters. Master uppercase and lowercase forms, letter names and sounds. Be able to write letters correctly in four-line three-grid format.",
+      "difficulty": 1,
+      "tags": ["letters", "alphabet", "writing"],
+      "children": [
+        {"title": "Uppercase Letters", "content": "A-Z capital letters recognition and writing"},
+        {"title": "Lowercase Letters", "content": "a-z small letters recognition and writing"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 1,
+      "chapter": "Unit 2 Greetings",
+      "title": "Basic Greetings",
+      "content": "Learn basic greetings: Hello, Hi, Good morning, Good afternoon, Goodbye, Bye. Understand when to use different greetings.",
+      "difficulty": 1,
+      "tags": ["greetings", "daily", "speaking"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 2,
+      "chapter": "Unit 1 Numbers",
+      "title": "Numbers 1-100",
+      "content": "Count and recognize numbers 1-100. Understand cardinal numbers, be able to count objects, tell age and quantity.",
+      "difficulty": 1,
+      "tags": ["numbers", "counting", "cardinal"],
+      "children": [
+        {"title": "1-20", "content": "Basic numbers 1 to 20"},
+        {"title": "Tens", "content": "20, 30, 40, 50, 60, 70, 80, 90, 100"},
+        {"title": "21-99", "content": "Compound numbers formation"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 2,
+      "chapter": "Unit 2 Colors",
+      "title": "Basic Colors",
+      "content": "Learn common colors: red, blue, yellow, green, orange, purple, pink, black, white, brown, gray. Be able to describe objects by color.",
+      "difficulty": 1,
+      "tags": ["colors", "vocabulary", "description"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 3,
+      "chapter": "Unit 1 Family",
+      "title": "Family Members",
+      "content": "Learn family vocabulary: father, mother, parents, brother, sister, grandfather, grandmother, grandparents. Be able to introduce family members.",
+      "difficulty": 1,
+      "tags": ["family", "vocabulary", "introduction"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 3,
+      "chapter": "Unit 2 Daily Routine",
+      "title": "Daily Activities",
+      "content": "Learn daily routine verbs: get up, go to school, have lunch, go home, do homework, go to bed. Use simple present tense to describe daily routines.",
+      "difficulty": 2,
+      "tags": ["daily", "routines", "verbs"],
+      "children": [
+        {"title": "Time Expressions", "content": "at 7 o'clock, in the morning, in the afternoon"}
+      ],
+      "relations": [
+        {"to_title": "Numbers 1-100", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 4,
+      "chapter": "Unit 1 School Subjects",
+      "title": "School Subjects Vocabulary",
+      "content": "Learn school subjects: Chinese, English, math, science, music, art, PE, computer. Be able to talk about favorite subjects and schedules.",
+      "difficulty": 2,
+      "tags": ["subjects", "school", "preferences"],
+      "children": [],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 4,
+      "chapter": "Unit 2 Weather",
+      "title": "Weather and Seasons",
+      "content": "Learn weather vocabulary: sunny, cloudy, rainy, windy, snowy, hot, warm, cool, cold. Learn four seasons: spring, summer, autumn/fall, winter. Be able to describe weather and seasons.",
+      "difficulty": 2,
+      "tags": ["weather", "seasons", "description"],
+      "children": [
+        {"title": "Weather Words", "content": "Adjectives for describing weather"},
+        {"title": "Seasons", "content": "Spring, summer, autumn, winter characteristics"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 5,
+      "chapter": "Unit 1 Grammar",
+      "title": "Simple Present Tense",
+      "content": "Master simple present tense for habits and facts. Subject-verb agreement (third person singular -s/-es). Time markers: always, usually, often, sometimes, never, every day.",
+      "difficulty": 2,
+      "tags": ["grammar", "tense", "present"],
+      "children": [
+        {"title": "Verb Forms", "content": "Base form, third person singular"},
+        {"title": "Time Markers", "content": "Frequency adverbs"}
+      ],
+      "relations": [
+        {"to_title": "Daily Activities", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 5,
+      "chapter": "Unit 2 Grammar",
+      "title": "Present Continuous Tense",
+      "content": "Master present continuous tense for actions happening now. Structure: am/is/are + verb-ing. Time markers: now, at the moment, Look!, Listen!",
+      "difficulty": 2,
+      "tags": ["grammar", "tense", "continuous"],
+      "children": [
+        {"title": "Verb-ing Forms", "content": "Spelling rules for adding -ing"},
+        {"title": "Present vs Continuous", "content": "Differences between simple present and present continuous"}
+      ],
+      "relations": [
+        {"to_title": "Simple Present Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 6,
+      "chapter": "Unit 1 Grammar",
+      "title": "Simple Past Tense",
+      "content": "Master simple past tense for completed actions. Regular verbs (-ed) and common irregular verbs. Time markers: yesterday, last week, ago, in 2020.",
+      "difficulty": 3,
+      "tags": ["grammar", "tense", "past"],
+      "children": [
+        {"title": "Regular Verbs", "content": "Spelling rules for past tense -ed"},
+        {"title": "Irregular Verbs", "content": "Common irregular verb forms"}
+      ],
+      "relations": [
+        {"to_title": "Simple Present Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 6,
+      "chapter": "Unit 2 Grammar",
+      "title": "Comparatives and Superlatives",
+      "content": "Learn comparative and superlative forms of adjectives. Regular forms (-er/-est) and irregular forms (good-better-best). Use than for comparisons.",
+      "difficulty": 3,
+      "tags": ["grammar", "adjectives", "comparison"],
+      "children": [
+        {"title": "Comparative", "content": "-er form, more... than"},
+        {"title": "Superlative", "content": "-est form, the most..."}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 7,
+      "chapter": "Unit 1 Grammar",
+      "title": "Personal Pronouns and Possessives",
+      "content": "Master personal pronouns (I, you, he, she, it, we, they), possessive adjectives (my, your, his, her, its, our, their), and possessive pronouns (mine, yours, his, hers, ours, theirs).",
+      "difficulty": 2,
+      "tags": ["grammar", "pronouns", "possessives"],
+      "children": [
+        {"title": "Personal Pronouns", "content": "Subject pronouns usage"},
+        {"title": "Possessive Adjectives", "content": "Before nouns: my book, your pen"},
+        {"title": "Possessive Pronouns", "content": "Standing alone: mine, yours"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 7,
+      "chapter": "Unit 2 Grammar",
+      "title": "Articles",
+      "content": "Master indefinite articles (a, an) and definite article (the). Know when to use each: a/an for first mention/non-specific, the for specific/unique things.",
+      "difficulty": 2,
+      "tags": ["grammar", "articles", "determiners"],
+      "children": [
+        {"title": "Indefinite Articles", "content": "a vs an usage"},
+        {"title": "Definite Article", "content": "the usage rules"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 7,
+      "chapter": "Unit 3 Grammar",
+      "title": "There be Structure",
+      "content": "Master there is/there are for existence. Singular and plural forms, questions and negatives. Some vs any in there be sentences.",
+      "difficulty": 2,
+      "tags": ["grammar", "there be", "existence"],
+      "children": [
+        {"title": "There is/are", "content": "Singular and plural forms"},
+        {"title": "Questions", "content": "Is there...? Are there...?"}
+      ],
+      "relations": [
+        {"to_title": "Articles", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 8,
+      "chapter": "Unit 1 Grammar",
+      "title": "Future Tense",
+      "content": "Learn will and be going to for future. Will for predictions and spontaneous decisions, be going to for plans and intentions. Time markers: tomorrow, next week, in the future.",
+      "difficulty": 3,
+      "tags": ["grammar", "tense", "future"],
+      "children": [
+        {"title": "Will", "content": "Predictions, promises, spontaneous decisions"},
+        {"title": "Be going to", "content": "Plans, intentions, evidence-based predictions"}
+      ],
+      "relations": [
+        {"to_title": "Simple Present Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 8,
+      "chapter": "Unit 2 Grammar",
+      "title": "Modal Verbs",
+      "content": "Master common modal verbs: can (ability), could (past ability/polite request), may/might (possibility), must (obligation/certainty), should (advice), have to (necessity).",
+      "difficulty": 3,
+      "tags": ["grammar", "modals", "verbs"],
+      "children": [
+        {"title": "Can/Could", "content": "Ability and permission"},
+        {"title": "May/Might", "content": "Possibility and permission"},
+        {"title": "Must/Have to", "content": "Obligation and necessity"},
+        {"title": "Should", "content": "Advice and suggestion"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 8,
+      "chapter": "Unit 3 Grammar",
+      "title": "Conditional Sentences Type 1",
+      "content": "Learn first conditional for real possibilities. Structure: If + simple present, will + base verb. Used for likely situations in the future.",
+      "difficulty": 3,
+      "tags": ["grammar", "conditionals", "if"],
+      "children": [
+        {"title": "If Clause", "content": "Simple present in if clause"},
+        {"title": "Main Clause", "content": "Will + base verb in main clause"}
+      ],
+      "relations": [
+        {"to_title": "Simple Present Tense", "type": "prerequisite"},
+        {"to_title": "Future Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 9,
+      "chapter": "Unit 1 Grammar",
+      "title": "Passive Voice",
+      "content": "Master passive voice in different tenses. Structure: be + past participle. Present passive, past passive, future passive. By-agent usage.",
+      "difficulty": 4,
+      "tags": ["grammar", "passive", "voice"],
+      "children": [
+        {"title": "Present Passive", "content": "am/is/are + past participle"},
+        {"title": "Past Passive", "content": "was/were + past participle"},
+        {"title": "Future Passive", "content": "will be + past participle"}
+      ],
+      "relations": [
+        {"to_title": "Simple Past Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 9,
+      "chapter": "Unit 2 Grammar",
+      "title": "Direct and Indirect Speech",
+      "content": "Learn to report what someone said. Statement, question, command reporting. Tense backshift, pronoun changes, time and place word changes.",
+      "difficulty": 4,
+      "tags": ["grammar", "reported", "speech"],
+      "children": [
+        {"title": "Statements", "content": "say/tell + that clause"},
+        {"title": "Questions", "content": "ask + if/whether or wh-word"},
+        {"title": "Commands", "content": "tell/ask/order + to + verb"}
+      ],
+      "relations": [
+        {"to_title": "Simple Past Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 9,
+      "chapter": "Unit 3 Grammar",
+      "title": "Relative Clauses",
+      "content": "Learn relative clauses with who, which, that, whose, where, when. Defining relative clauses for identifying nouns. Non-defining relative clauses for extra information.",
+      "difficulty": 4,
+      "tags": ["grammar", "relative", "clauses"],
+      "children": [
+        {"title": "Who/Which/That", "content": "Relative pronouns for people and things"},
+        {"title": "Whose", "content": "Possessive relative pronoun"},
+        {"title": "Where/When", "content": "Relative adverbs for place and time"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 10,
+      "chapter": "Unit 1 Grammar",
+      "title": "Present Perfect Tense",
+      "content": "Master present perfect for past actions with present results. Structure: have/has + past participle. Ever/never, just, already, yet, for, since usage.",
+      "difficulty": 4,
+      "tags": ["grammar", "tense", "perfect"],
+      "children": [
+        {"title": "Form", "content": "have/has + past participle"},
+        {"title": "Experience", "content": "Have you ever...? I have never..."},
+        {"title": "Duration", "content": "for + period, since + point in time"}
+      ],
+      "relations": [
+        {"to_title": "Simple Past Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 10,
+      "chapter": "Unit 2 Grammar",
+      "title": "Past Continuous vs Simple Past",
+      "content": "Distinguish past continuous (was/were doing) and simple past (did). Interrupted actions, background actions, simultaneous actions in the past.",
+      "difficulty": 4,
+      "tags": ["grammar", "tense", "past"],
+      "children": [
+        {"title": "Interrupted Actions", "content": "when/while clauses"},
+        {"title": "Background Actions", "content": "Setting the scene in narratives"}
+      ],
+      "relations": [
+        {"to_title": "Simple Past Tense", "type": "prerequisite"},
+        {"to_title": "Present Continuous Tense", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 10,
+      "chapter": "Unit 3 Reading",
+      "title": "Reading Comprehension Strategies",
+      "content": "Master reading strategies: skimming for main idea, scanning for specific information, inferring meaning from context, understanding text organization, identifying author's purpose and tone.",
+      "difficulty": 4,
+      "tags": ["reading", "comprehension", "strategies"],
+      "children": [
+        {"title": "Skimming", "content": "Quick reading for main idea"},
+        {"title": "Scanning", "content": "Finding specific information"},
+        {"title": "Inference", "content": "Reading between the lines"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 11,
+      "chapter": "Unit 1 Grammar",
+      "title": "Subjunctive Mood",
+      "content": "Learn subjunctive mood for unreal situations. Second conditional (If + past simple, would + verb) for imaginary present/future. Third conditional (If + past perfect, would have + past participle) for unreal past.",
+      "difficulty": 5,
+      "tags": ["grammar", "subjunctive", "conditional"],
+      "children": [
+        {"title": "Second Conditional", "content": "Unreal present/future situations"},
+        {"title": "Third Conditional", "content": "Regrets about the past"},
+        {"title": "Wish/If only", "content": "Expressing wishes and regrets"}
+      ],
+      "relations": [
+        {"to_title": "Conditional Sentences Type 1", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "english",
+      "grade": 11,
+      "chapter": "Unit 2 Writing",
+      "title": "Essay Writing",
+      "content": "Learn to write different types of essays: argumentative, descriptive, narrative. Structure: introduction with thesis, body paragraphs with topic sentences and supporting details, conclusion.",
+      "difficulty": 4,
+      "tags": ["writing", "essay", "composition"],
+      "children": [
+        {"title": "Argumentative", "content": "Presenting arguments and counterarguments"},
+        {"title": "Descriptive", "content": "Vivid description using sensory details"},
+        {"title": "Narrative", "content": "Telling a story with plot and characters"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 12,
+      "chapter": "Unit 1 Vocabulary",
+      "title": "Academic Vocabulary",
+      "content": "Master academic words for college preparation. Common prefixes and suffixes, word families, collocations, formal vs informal language.",
+      "difficulty": 4,
+      "tags": ["vocabulary", "academic", "word formation"],
+      "children": [
+        {"title": "Word Formation", "content": "Prefixes, suffixes, roots"},
+        {"title": "Collocations", "content": "Words that go together"},
+        {"title": "Register", "content": "Formal vs informal language"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "english",
+      "grade": 12,
+      "chapter": "Unit 2 Exam Prep",
+      "title": "Gaokao English Test Strategies",
+      "content": "Comprehensive preparation for college entrance exam. Listening strategies, reading comprehension techniques, cloze test approaches, error correction methods, writing templates.",
+      "difficulty": 5,
+      "tags": ["exam", "gaokao", "test strategies"],
+      "children": [
+        {"title": "Listening", "content": "Prediction, note-taking, inference"},
+        {"title": "Reading", "content": "Time management, question types"},
+        {"title": "Writing", "content": "Template usage, advanced expressions"}
+      ],
+      "relations": [
+        {"to_title": "Reading Comprehension Strategies", "type": "prerequisite"},
+        {"to_title": "Essay Writing", "type": "prerequisite"}
+      ]
+    }
+  ]
+}

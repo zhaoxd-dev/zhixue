@@ -2,7 +2,7 @@ from typing import List, Optional
 import logging
 import re
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status, UploadFile, File, Form
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select, or_
@@ -669,11 +669,17 @@ async def update_relation(
 async def get_knowledge_graph(
     child_id: int,
     subject: Optional[str] = Query(None, description="学科筛选"),
-    grade: Optional[int] = Query(None, description="年级筛选"),
+    grade: Optional[int] = Query(None, description="精确年级筛选"),
+    max_grade: Optional[int] = Query(None, description="最大年级筛选（显示该年级及以下）"),
     user_id: int = Depends(get_current_user_id),
     db: AsyncSession = Depends(get_db),
 ):
     """获取子女的知识图谱 (节点含掌握度 + 边)"""
+    # 调试日志
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info(f"[get_knowledge_graph] child_id={child_id}, subject={subject}, grade={grade}, max_grade={max_grade}")
+
     # 验证子女归属
     result = await db.execute(
         select(ChildProfile).where(ChildProfile.id == child_id)
@@ -696,9 +702,35 @@ async def get_knowledge_graph(
         points_stmt = points_stmt.where(KnowledgePoint.subject == subject)
     if grade is not None:
         points_stmt = points_stmt.where(KnowledgePoint.grade == grade)
+    elif max_grade is not None:
+        # 显示该年级及以下的知识点（学习是递进过程）
+        points_stmt = points_stmt.where(KnowledgePoint.grade <= max_grade)
 
     points_result = await db.execute(points_stmt)
-    points = points_result.scalars().all()
+    base_points = points_result.scalars().all()
+    logger.info(f"[get_knowledge_graph] base_points count={len(base_points)}, grades={[p.grade for p in base_points[:5]]}")
+
+    base_point_ids = {p.id for p in base_points}
+
+    # 额外查询：获取所有基础节点的子节点（无论子节点的年级）
+    # 这样才能在图谱中显示完整的父子关系
+    child_points = []
+    if base_point_ids:
+        child_stmt = select(KnowledgePoint).where(
+            KnowledgePoint.parent_id.in_(base_point_ids)
+        )
+        if subject:
+            child_stmt = child_stmt.where(KnowledgePoint.subject == subject)
+        # 不限制子节点的年级，这样可以显示跨年级/跨学科的子节点
+        child_result = await db.execute(child_stmt)
+        child_points = child_result.scalars().all()
+
+    # 合并基础节点和子节点
+    all_points_map = {p.id: p for p in base_points}
+    for cp in child_points:
+        if cp.id not in all_points_map:
+            all_points_map[cp.id] = cp
+    points = list(all_points_map.values())
     point_ids = [p.id for p in points]
 
     if not point_ids:
@@ -780,6 +812,11 @@ async def get_knowledge_graph(
         external_points_stmt = select(KnowledgePoint).where(
             KnowledgePoint.id.in_(external_point_ids)
         )
+        # 外部节点也应该遵守年级筛选规则
+        if grade is not None:
+            external_points_stmt = external_points_stmt.where(KnowledgePoint.grade == grade)
+        elif max_grade is not None:
+            external_points_stmt = external_points_stmt.where(KnowledgePoint.grade <= max_grade)
         external_points_result = await db.execute(external_points_stmt)
         external_points = external_points_result.scalars().all()
 
@@ -1508,3 +1545,255 @@ async def export_xmind(
         media_type="application/octet-stream",
         headers={"Content-Disposition": f"attachment; filename={filename}"},
     )
+
+
+# ====================== Recognize and Create Children ======================
+
+
+class RecognizeChildrenResponse(BaseModel):
+    """识别子节点响应"""
+    recognized: List[RecognizedPoint]
+    parent_point: Optional[KnowledgePointResponse] = None
+
+
+class BatchCreateChildrenRequest(BaseModel):
+    """批量创建子节点请求"""
+    children: List[RecognizedPoint]
+
+
+@router.post("/points/{parent_id}/recognize-children", response_model=RecognizeChildrenResponse)
+async def recognize_children_from_image(
+    parent_id: int,
+    image: UploadFile = File(..., description="图片文件"),
+    model_id: Optional[str] = Form(None, description="模型ID，如不提供则使用系统默认"),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
+    _user=Depends(require_writable),
+):
+    """识别图片中的知识点，作为指定知识点的子节点候选
+
+    流程：
+    1. 验证父知识点存在
+    2. 调用AI识别图片中的知识点
+    3. 返回识别结果，供用户确认
+    """
+    import base64
+    from PIL import Image as PILImage
+    import io
+
+    # 验证父知识点存在
+    result = await db.execute(
+        select(KnowledgePoint).where(KnowledgePoint.id == parent_id)
+    )
+    parent_point = result.scalar_one_or_none()
+    if not parent_point:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="父知识点不存在",
+        )
+
+    # 处理图片
+    contents = await image.read()
+
+    # 压缩图片
+    max_size = 1920
+    try:
+        img = PILImage.open(io.BytesIO(contents))
+
+        # 转换为RGB（处理PNG透明通道等）
+        if img.mode in ('RGBA', 'LA', 'P'):
+            img = img.convert('RGB')
+
+        # 等比例缩放
+        if max(img.size) > max_size:
+            ratio = max_size / max(img.size)
+            new_size = (int(img.size[0] * ratio), int(img.size[1] * ratio))
+            img = img.resize(new_size, PILImage.Resampling.LANCZOS)
+
+        # 压缩为JPEG
+        buffer = io.BytesIO()
+        img.save(buffer, format='JPEG', quality=85, optimize=True)
+        compressed = buffer.getvalue()
+    except Exception as e:
+        logger.warning(f"[recognize-children] Image compression failed: {e}, using original")
+        compressed = contents
+
+    # 转换为base64
+    mime_type = image.content_type or "image/jpeg"
+    image_data_uri = f"data:{mime_type};base64," + base64.b64encode(compressed).decode()
+
+    # 调用AI识别
+    from app.services.llm_provider import call_llm_multimodal
+
+    # 构建提示词 - 支持层级结构识别
+    prompt = f"""分析图片中的学习内容，提取其中的知识点层级结构。
+
+重要提示：
+1. 图片可能包含多个父知识点，每个父知识点下可能有多个子知识点
+2. 识别出完整的层级结构，不要扁平化
+3. 所有识别出的知识点都将作为"{parent_point.title}"的子节点或其孙节点
+
+要求：
+1. 识别图片中的关键概念、公式、定理、方法等
+2. 保持层级关系：父知识点包含 children 字段，里面是它的子知识点
+3. 每个知识点包含：title（标题）、formulas（数学公式数组，可选）、children（子知识点数组，可选）
+4. 使用Unicode数学符号（如 ∑, ∫, π, ², ³, α, β, θ 等）
+
+返回格式示例：
+[
+  {{
+    "title": "二次函数",
+    "formulas": ["y = ax² + bx + c"],
+    "children": [
+      {{
+        "title": "开口方向",
+        "formulas": ["a > 0 时向上", "a < 0 时向下"]
+      }},
+      {{
+        "title": "顶点坐标",
+        "formulas": ["(-b/2a, (4ac-b²)/4a)"]
+      }}
+    ]
+  }},
+  {{
+    "title": "一元二次方程",
+    "formulas": ["ax² + bx + c = 0"],
+    "children": [
+      {{
+        "title": "求根公式",
+        "formulas": ["x = (-b ± √(b²-4ac)) / 2a"]
+      }}
+    ]
+  }}
+]
+
+只返回JSON数组，不要有其他文字说明。"""
+
+    try:
+        ai_response = await call_llm_multimodal(
+            system_prompt="你是一个教育内容分析专家，擅长从图片中提取和结构化知识点。",
+            text_content=prompt,
+            image_urls=[image_data_uri],
+            model_full_id=model_id,
+            auto_switch_multimodal=True,
+        )
+    except Exception as e:
+        logger.error(f"[recognize-children] AI call failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="AI服务暂不可用",
+        )
+
+    # 解析AI响应 - 支持层级结构
+    import json as json_mod
+
+    text = ai_response
+
+    # 提取JSON
+    json_match = re.search(r'\[[\s\S]*\]', text)
+    if json_match:
+        text = json_match.group(0)
+
+    # 递归处理识别出的知识点，构建层级结构
+    def process_recognized_hierarchy(items: list[dict], depth: int = 0) -> list[RecognizedPoint]:
+        """递归处理层级结构的知识点"""
+        results = []
+        for item in items:
+            if not isinstance(item, dict) or "title" not in item:
+                continue
+
+            # 处理当前节点
+            point = RecognizedPoint(
+                title=item["title"],
+                formulas=item.get("formulas", []),
+                is_new=True,
+                confidence=0.9 - depth * 0.05,  # 深度越深，置信度略降
+            )
+
+            # 递归处理子节点
+            children = item.get("children", [])
+            if children and isinstance(children, list):
+                point.children = process_recognized_hierarchy(children, depth + 1)
+
+            results.append(point)
+        return results
+
+    recognized_items = []
+    try:
+        items = json_mod.loads(text)
+        if isinstance(items, list):
+            recognized_items = process_recognized_hierarchy(items)
+    except json_mod.JSONDecodeError:
+        logger.warning(f"[recognize-children] Failed to parse JSON: {text[:200]}")
+
+    return RecognizeChildrenResponse(
+        recognized=recognized_items,
+        parent_point=KnowledgePointResponse.model_validate(parent_point) if parent_point else None,
+    )
+
+
+@router.post("/points/{parent_id}/batch-create-children", response_model=List[KnowledgePointResponse])
+async def batch_create_children(
+    parent_id: int,
+    data: BatchCreateChildrenRequest,
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
+    _user=Depends(require_writable),
+):
+    """批量创建子知识点（支持层级结构）
+
+    将识别出的知识点批量创建为指定父知识点的子节点，递归创建所有层级。
+    """
+    # 验证父知识点存在
+    result = await db.execute(
+        select(KnowledgePoint).where(KnowledgePoint.id == parent_id)
+    )
+    parent_point = result.scalar_one_or_none()
+    if not parent_point:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="父知识点不存在",
+        )
+
+    created_points = []
+
+    # 递归创建知识点及其子节点
+    async def create_point_recursive(
+        point_data: RecognizedPoint,
+        parent_id: int,
+        subject: str,
+        grade: int,
+    ) -> KnowledgePoint:
+        """递归创建知识点及其子节点"""
+        # 创建当前知识点
+        point = KnowledgePoint(
+            title=point_data.title,
+            subject=subject,
+            grade=grade,
+            parent_id=parent_id,
+            source="extracted",  # AI提取
+            formulas=point_data.formulas or [],
+            difficulty=1,  # 默认难度
+        )
+        db.add(point)
+        await db.flush()  # 获取ID
+        created_points.append(point)
+
+        # 递归创建子节点
+        if point_data.children:
+            for child_data in point_data.children:
+                await create_point_recursive(child_data, point.id, subject, grade)
+
+        return point
+
+    # 创建所有顶层子节点
+    for child_data in data.children:
+        await create_point_recursive(child_data, parent_id, parent_point.subject, parent_point.grade)
+
+    await db.commit()
+
+    # 刷新所有创建的点
+    for point in created_points:
+        await db.refresh(point)
+
+    return [KnowledgePointResponse.model_validate(p) for p in created_points]

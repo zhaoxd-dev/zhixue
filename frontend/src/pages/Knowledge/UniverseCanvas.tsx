@@ -105,6 +105,9 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+// Layout version - bump this when layout algorithm changes to invalidate cached positions
+const LAYOUT_VERSION = 3;
+
 // —— Layout
 
 /** Build layout: use force-directed algorithm for better clustering */
@@ -112,6 +115,7 @@ function buildLayout(
   nodes: GraphNode[],
   edges: GraphEdge[],
   customPositions?: Map<string, { x: number; y: number }>,
+  layoutVersion?: number,
 ): {
   galaxies: CanvasNode[];
   childrenMap: Map<string, CanvasNode[]>;
@@ -137,7 +141,8 @@ function buildLayout(
   // Use force-directed layout for galaxies
   const canvasGalaxies = forceDirectedLayout(galaxyNodes, edges, childMap);
 
-  if (customPositions) {
+  // Apply custom positions only if layout version matches
+  if (customPositions && layoutVersion === LAYOUT_VERSION) {
     for (const galaxy of canvasGalaxies) {
       const customPos = customPositions.get(galaxy.id);
       if (customPos) {
@@ -216,13 +221,16 @@ function forceDirectedLayout(
   }
 
   // Force-directed simulation parameters
-  const iterations = 200;
+  const iterations = 400; // 进一步增加迭代次数
   const k = 180;
-  const minDistance = 120;
-  const c_rep = 3000;
-  const c_spring = 0.2;
-  const c_chapter = 0.08;
-  const damping = 0.88;
+  const c_rep = 8000; // 大幅增加斥力系数
+  const c_spring = 0.12; // 降低弹簧系数
+  const c_chapter = 0.05; // 降低章节内聚力
+  const c_hierarchy = 1.0; // 增强层级引力
+  const damping = 0.85; // 增加阻尼以稳定收敛
+
+  // 跨年级节点额外斥力系数
+  const crossGradeRepulsion = 1.5;
 
   // Velocities
   const velocities = new Map<string, { vx: number; vy: number }>();
@@ -244,7 +252,7 @@ function forceDirectedLayout(
     const forces = new Map<string, { fx: number; fy: number }>();
     galaxyNodes.forEach(n => forces.set(n.id, { fx: 0, fy: 0 }));
 
-    // 1. Repulsive forces
+    // 1. Repulsive forces - 基于节点半径的动态防重叠
     for (let i = 0; i < galaxyNodes.length; i++) {
       for (let j = i + 1; j < galaxyNodes.length; j++) {
         const n1 = galaxyNodes[i];
@@ -256,15 +264,22 @@ function forceDirectedLayout(
         const dy = pos1.y - pos2.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
 
-        // 强化最小距离约束
-        const effectiveDist = Math.max(dist, minDistance);
+        // 动态最小距离：基于两个节点的半径之和 + 边距
+        const r1 = 25 + n1.difficulty * 4 + (childMap.get(n1.id)?.length || 0) * 3;
+        const r2 = 25 + n2.difficulty * 4 + (childMap.get(n2.id)?.length || 0) * 3;
+        const minDist = (r1 + r2) * 1.5 + 40; // 增加边距到1.5倍半径+40px
 
-        // 同章节和不同站街使用不同的斥力
-        const sameChapter = (n1.chapter || '其他') === (n2.chapter || '其他');
-        const repulsionMultiplier = sameChapter ? 1.0 : 0.3;
+        // 如果距离太近，增加额外斥力
+        const overlap = Math.max(0, minDist - dist);
+        const repulsionMultiplier = overlap > 0 ? 3.0 : 1.0;
 
-        // Repulsion force
-        const force = (c_rep * repulsionMultiplier) / (effectiveDist * effectiveDist);
+        // 跨年级节点增加额外斥力
+        const isCrossGrade = n1.grade !== n2.grade;
+        const gradeMultiplier = isCrossGrade ? crossGradeRepulsion : 1.0;
+
+        // 斥力与距离平方成反比，但保证最小距离
+        const effectiveDist = Math.max(dist, minDist * 0.5);
+        const force = (c_rep * repulsionMultiplier * gradeMultiplier) / (effectiveDist * effectiveDist);
         const fx = (dx / dist) * force;
         const fy = (dy / dist) * force;
 
@@ -277,7 +292,7 @@ function forceDirectedLayout(
       }
     }
 
-    // 2. Attractive forces
+    // 2. Attractive forces - 根据关系类型设置不同理想距离
     for (const edge of edges) {
       const pos1 = positions.get(edge.source)!;
       const pos2 = positions.get(edge.target)!;
@@ -287,8 +302,21 @@ function forceDirectedLayout(
       const dy = pos2.y - pos1.y;
       const dist = Math.sqrt(dx * dx + dy * dy) || 1;
 
-      // Spring force
-      const force = c_spring * (dist - k);
+      // 根据关系类型设置理想距离
+      let idealDistance = 200; // 默认距离
+      if (edge.relation_type === 'parent_child') {
+        idealDistance = 90; // 父子关系：紧密
+      } else if (edge.relation_type === 'prerequisite') {
+        idealDistance = 160; // 前置关系：较近
+      } else if (edge.relation_type === 'extension') {
+        idealDistance = 240; // 扩展关系：稍远
+      } else if (edge.relation_type === 'parallel') {
+        idealDistance = 280; // 平行关系：更远
+      }
+
+      // 弹簧力：距离越远离理想距离，力越大
+      const displacement = dist - idealDistance;
+      const force = c_spring * displacement;
       const fx = (dx / dist) * force;
       const fy = (dy / dist) * force;
 
@@ -325,6 +353,44 @@ function forceDirectedLayout(
       f.fy += fy;
     }
 
+    // 4. Hierarchy cohesion - 父子层级引力，确保子节点围绕父节点较近
+    for (const [parentId, children] of childMap.entries()) {
+      const parentNode = galaxyNodes.find(n => n.id === parentId);
+      if (!parentNode) continue;
+
+      const parentPos = positions.get(parentId);
+      if (!parentPos) continue;
+
+      const parentRadius = 25 + parentNode.difficulty * 4 + children.length * 3;
+
+      for (const child of children) {
+        const childPos = positions.get(child.id);
+        if (!childPos) continue;
+
+        const dx = parentPos.x - childPos.x;
+        const dy = parentPos.y - childPos.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
+        // 理想距离：父节点半径 + 间距 + 子节点数量调整
+        const idealDist = parentRadius + 60 + Math.sqrt(children.length) * 10;
+
+        // 层级引力：距离越远离理想距离，引力越强
+        const displacement = dist - idealDist;
+        const force = c_hierarchy * displacement;
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+
+        const childForce = forces.get(child.id)!;
+        childForce.fx += fx;
+        childForce.fy += fy;
+
+        // 父节点也受到反向力（保持相对位置）
+        const parentForce = forces.get(parentId)!;
+        parentForce.fx -= fx * 0.4;
+        parentForce.fy -= fy * 0.4;
+      }
+    }
+
     // 4. Update velocities and positions
     const cooling = 1 - iter / iterations;
     for (const n of galaxyNodes) {
@@ -353,20 +419,37 @@ function forceDirectedLayout(
   });
 }
 
-// Position children in an orbital ring around a galaxy center 
+// Position children in an orbital ring around a galaxy center with optimized spacing
 function positionChildren(
   children: CanvasNode[],
   parentX: number,
   parentY: number,
   parentRadius: number,
 ): CanvasNode[] {
-  const orbitRadius = parentRadius + 50 + children.length * 4;
-  return children.map((cn, i) => {
-    const angle = (2 * Math.PI * i) / Math.max(children.length, 1) - Math.PI / 2;
+  if (children.length === 0) return [];
+
+  // 根据子节点数量和大小动态计算轨道半径
+  const totalChildRadius = children.reduce((sum, c) => sum + c.radius, 0);
+  const avgChildRadius = totalChildRadius / children.length;
+  // 轨道半径 = 父节点半径 + 基础间距 + 根据子节点数量调整
+  const orbitRadius = parentRadius + 50 + Math.sqrt(children.length) * 15 + avgChildRadius * 0.5;
+
+  // 根据子节点的重要性（掌握度）排序，重要的放前面（顶部开始）
+  const sortedChildren = [...children].sort((a, b) =>
+    (b.mastery_level || 0) - (a.mastery_level || 0)
+  );
+
+  return sortedChildren.map((cn, i) => {
+    // 均匀分布，从顶部开始 (-PI/2)
+    const angle = (2 * Math.PI * i) / children.length - Math.PI / 2;
+
+    // 根据子节点大小微调半径，大节点稍远以避免重叠
+    const radiusVariation = 1 + (cn.radius / parentRadius) * 0.1;
+
     return {
       ...cn,
-      x: parentX + Math.cos(angle) * orbitRadius,
-      y: parentY + Math.sin(angle) * orbitRadius,
+      x: parentX + Math.cos(angle) * orbitRadius * radiusVariation,
+      y: parentY + Math.sin(angle) * orbitRadius * radiusVariation,
     };
   });
 }
@@ -519,7 +602,7 @@ export default function UniverseCanvas({
       const data = {
         positions: Object.fromEntries(customPositionsRef.current),
         timestamp: Date.now(),
-        version: 1,
+        layoutVersion: LAYOUT_VERSION, // Save layout version
       };
       localStorage.setItem(key, JSON.stringify(data));
     } catch (e) {
@@ -533,7 +616,15 @@ export default function UniverseCanvas({
       const stored = localStorage.getItem(key);
       if (stored) {
         const data = JSON.parse(stored);
-        customPositionsRef.current = new Map(Object.entries(data.positions));
+        // Only load if layout version matches
+        if (data.layoutVersion === LAYOUT_VERSION) {
+          customPositionsRef.current = new Map(Object.entries(data.positions));
+        } else {
+          // Layout algorithm changed, clear old positions
+          customPositionsRef.current.clear();
+          localStorage.removeItem(key);
+          console.log('Layout algorithm updated, cleared old positions');
+        }
       } else {
         customPositionsRef.current.clear();
       }
@@ -565,7 +656,7 @@ export default function UniverseCanvas({
   // --- Build layout when data changes ---
 
   useEffect(() => {
-    const layout = buildLayout(graphNodes, graphEdges, customPositionsRef.current);
+    const layout = buildLayout(graphNodes, graphEdges, customPositionsRef.current, LAYOUT_VERSION);
     layoutRef.current = layout;
 
     // Auto-fit camera to show all galaxies
@@ -1582,8 +1673,8 @@ export default function UniverseCanvas({
         </div>
       )}
 
-      {/* Reset Layout Button */}
-      {onResetLayout && customPositionsRef.current.size > 0 && (
+      {/* Reset Layout Button - Always show when onResetLayout is provided */}
+      {onResetLayout && (
         <div style={{
           position: 'absolute',
           top: 12,
@@ -1613,7 +1704,7 @@ export default function UniverseCanvas({
             e.currentTarget.style.transform = 'scale(1)';
           }}
           onClick={resetLayout}
-          title="重置布局（清除自定义位置）"
+          title="重置布局（清除自定义位置并重新计算）"
         >
           <span style={{ fontSize: 14 }}>⟲</span>
           <span>重置布局</span>

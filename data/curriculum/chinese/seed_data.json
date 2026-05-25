@@ -1,0 +1,557 @@
+{
+  "metadata": {
+    "subject": "chinese",
+    "curriculum": "人教版/部编版",
+    "version": "1.0.0",
+    "description": "K-12语文知识点种子数据，覆盖小学(1-6年级)、初中(7-9年级)、高中(10-12年级)核心知识体系",
+    "created_at": "2025-01-01",
+    "total_grades": 12
+  },
+  "knowledge_points": [
+    {
+      "subject": "chinese",
+      "grade": 1,
+      "chapter": "第一章 拼音与识字",
+      "title": "汉语拼音基础",
+      "content": "掌握23个声母、24个韵母和16个整体认读音节。能正确认读和书写声母、韵母，掌握四声（阴平、阳平、上声、去声）的读法，能进行简单的两拼音节和三拼音节拼读。",
+      "difficulty": 1,
+      "tags": ["拼音", "基础", "语音"],
+      "children": [
+        {"title": "声母表", "content": "b p m f d t n l g k h j q x zh ch sh r z c s y w"},
+        {"title": "韵母表", "content": "a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong"},
+        {"title": "整体认读音节", "content": "zhi chi shi ri zi ci si yi wu yu ye yue yuan yin yun ying"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "chinese",
+      "grade": 1,
+      "chapter": "第一章 拼音与识字",
+      "title": "常用汉字认读（一）",
+      "content": "认识300个左右常用汉字，能正确书写100个左右基本汉字。掌握汉字基本笔画（横、竖、撇、捺、点、提）和常用偏旁部首，了解汉字书写顺序规则（从上到下、从左到右、先外后里）。",
+      "difficulty": 1,
+      "tags": ["识字", "写字", "基础"],
+      "children": [
+        {"title": "基本笔画", "content": "横、竖、撇、捺、点、提、横折、竖钩"},
+        {"title": "常用偏旁", "content": "人、口、手、心、水、火、木、土、日、月"}
+      ],
+      "relations": [
+        {"to_title": "汉语拼音基础", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 1,
+      "chapter": "第二章 阅读与表达",
+      "title": "简单句子的理解与朗读",
+      "content": "能正确、流利、有感情地朗读课文中的简单句子。理解句子的基本意思，能根据标点符号（句号、问号、感叹号）正确停顿，初步感受语言的节奏和韵律。",
+      "difficulty": 1,
+      "tags": ["朗读", "句子", "阅读"],
+      "children": [],
+      "relations": [
+        {"to_title": "常用汉字认读（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 2,
+      "chapter": "第一章 识字与写字",
+      "title": "常用汉字认读（二）",
+      "content": "累计认识常用汉字1600个左右，其中800个左右会写。掌握更多偏旁部首，学习查字典的方法（音序查字法、部首查字法），能正确书写汉字，注意间架结构。",
+      "difficulty": 1,
+      "tags": ["识字", "写字", "查字典"],
+      "children": [
+        {"title": "音序查字法", "content": "按照汉语拼音字母顺序查字"},
+        {"title": "部首查字法", "content": "按照汉字偏旁部首查字"}
+      ],
+      "relations": [
+        {"to_title": "常用汉字认读（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 2,
+      "chapter": "第二章 阅读",
+      "title": "段落阅读与理解",
+      "content": "能正确、流利、有感情地朗读课文。理解段落主要内容，能找出段落中的中心句，初步学习概括段落大意，能联系上下文理解词句意思。",
+      "difficulty": 2,
+      "tags": ["阅读", "段落", "理解"],
+      "children": [
+        {"title": "中心句", "content": "概括段落主要内容的句子"},
+        {"title": "概括段意", "content": "用简洁语言概括段落主要内容"}
+      ],
+      "relations": [
+        {"to_title": "简单句子的理解与朗读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 2,
+      "chapter": "第三章 写话",
+      "title": "看图写话",
+      "content": "能根据图画内容写几句通顺连贯的话。学习使用常见的标点符号（逗号、句号、问号、感叹号），能写出图画中人物的动作、神态，初步表达自己的想法。",
+      "difficulty": 2,
+      "tags": ["写话", "看图", "表达"],
+      "children": [],
+      "relations": [
+        {"to_title": "常用汉字认读（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 3,
+      "chapter": "第一章 识字与写字",
+      "title": "钢笔字书写规范",
+      "content": "能用钢笔熟练书写正楷字，做到规范、端正、整洁。掌握汉字间架结构规律（左右结构、上下结构、包围结构），注意笔画之间的呼应关系，培养良好的书写习惯。",
+      "difficulty": 2,
+      "tags": ["写字", "钢笔", "规范"],
+      "children": [
+        {"title": "左右结构", "content": "左窄右宽、左宽右窄、左右等宽"},
+        {"title": "上下结构", "content": "上窄下宽、上宽下窄、上下等宽"},
+        {"title": "包围结构", "content": "全包围、半包围、左上包右下"}
+      ],
+      "relations": [
+        {"to_title": "常用汉字认读（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 3,
+      "chapter": "第二章 阅读",
+      "title": "记叙文阅读",
+      "content": "能初步把握记叙文的主要内容，了解记叙的要素（时间、地点、人物、事件的起因、经过、结果）。能体会文章表达的思想感情，初步感受作品中生动的形象和优美的语言。",
+      "difficulty": 2,
+      "tags": ["阅读", "记叙文", "要素"],
+      "children": [
+        {"title": "记叙六要素", "content": "时间、地点、人物、起因、经过、结果"},
+        {"title": "人物描写", "content": "外貌、语言、动作、神态、心理"}
+      ],
+      "relations": [
+        {"to_title": "段落阅读与理解", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 3,
+      "chapter": "第三章 习作",
+      "title": "写人记事",
+      "content": "能写简单的记实作文和想象作文，内容具体，感情真实。学习写人记事的基本方法，能按一定顺序写清楚事情的经过，初步运用人物描写方法表现人物特点。",
+      "difficulty": 2,
+      "tags": ["习作", "写人", "记事"],
+      "children": [
+        {"title": "写人", "content": "抓住特点描写人物外貌、性格"},
+        {"title": "记事", "content": "按顺序写清楚事情经过"}
+      ],
+      "relations": [
+        {"to_title": "看图写话", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 4,
+      "chapter": "第一章 阅读",
+      "title": "说明文阅读",
+      "content": "阅读说明性文章，能抓住要点，了解文章的基本说明方法（举例子、列数字、作比较、打比方等）。初步了解说明文的语言特点（准确、简明、条理清晰）。",
+      "difficulty": 2,
+      "tags": ["阅读", "说明文", "说明方法"],
+      "children": [
+        {"title": "举例子", "content": "用具体事例说明事物特征"},
+        {"title": "列数字", "content": "用数据说明事物特征"},
+        {"title": "作比较", "content": "通过比较突出事物特征"},
+        {"title": "打比方", "content": "用比喻说明事物特征"}
+      ],
+      "relations": [
+        {"to_title": "记叙文阅读", "type": "parallel"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 4,
+      "chapter": "第二章 阅读",
+      "title": "古诗文阅读（一）",
+      "content": "诵读优秀诗文，注意在诵读过程中体验情感，展开想象，领悟诗文大意。能借助注释和工具书理解古诗文的基本内容，积累常见的文言词汇（之、其、于、以等）。",
+      "difficulty": 3,
+      "tags": ["古诗", "文言文", "诵读"],
+      "children": [
+        {"title": "古诗词", "content": "唐诗宋词名篇诵读与理解"},
+        {"title": "文言虚词", "content": "之、其、于、以、而、则"}
+      ],
+      "relations": [
+        {"to_title": "记叙文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 5,
+      "chapter": "第一章 阅读",
+      "title": "议论文初步",
+      "content": "阅读简单的议论文，能区分观点与材料（道理、事实、数据、图表等），发现观点与材料之间的联系，初步了解议论文的基本结构（提出问题-分析问题-解决问题）。",
+      "difficulty": 3,
+      "tags": ["阅读", "议论文", "论点论据"],
+      "children": [
+        {"title": "论点", "content": "作者的观点和主张"},
+        {"title": "论据", "content": "事实论据、道理论据"},
+        {"title": "论证", "content": "举例论证、道理论证"}
+      ],
+      "relations": [
+        {"to_title": "说明文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 5,
+      "chapter": "第二章 阅读",
+      "title": "古诗文阅读（二）",
+      "content": "能借助注释和工具书理解古诗文大意，能体会诗人情感，理解诗文意境。积累更多文言词汇，了解常见文言句式（判断句、被动句、倒装句），能翻译简单的文言文。",
+      "difficulty": 3,
+      "tags": ["古诗", "文言文", "翻译"],
+      "children": [
+        {"title": "文言实词", "content": "常见实词的意义和用法"},
+        {"title": "文言句式", "content": "判断句、被动句、倒装句"}
+      ],
+      "relations": [
+        {"to_title": "古诗文阅读（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 6,
+      "chapter": "第一章 阅读",
+      "title": "散文阅读",
+      "content": "阅读散文，能把握文章的主要内容，体会作者的思想感情，初步领悟文章的表达方法（借景抒情、托物言志等）。能感受语言的优美，积累精彩语言。",
+      "difficulty": 3,
+      "tags": ["阅读", "散文", "表达方法"],
+      "children": [
+        {"title": "借景抒情", "content": "借助景物描写抒发情感"},
+        {"title": "托物言志", "content": "借助事物表达志向"},
+        {"title": "象征", "content": "用具体事物表现抽象意义"}
+      ],
+      "relations": [
+        {"to_title": "记叙文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 6,
+      "chapter": "第二章 综合性学习",
+      "title": "信息搜集与处理",
+      "content": "学习利用图书馆、网络等信息渠道获取资料，初步了解查找资料、运用资料的基本方法。能根据需要从多种渠道搜集信息，并对信息进行筛选、整理和简单分析。",
+      "difficulty": 3,
+      "tags": ["综合学习", "信息", "搜集"],
+      "children": [
+        {"title": "网络检索", "content": "使用搜索引擎查找资料"},
+        {"title": "资料整理", "content": "分类、筛选、归纳资料"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "chinese",
+      "grade": 7,
+      "chapter": "第一章 现代文阅读",
+      "title": "记叙文阅读与分析",
+      "content": "能整体把握文章内容，理清文章思路，概括文章要点。能分析记叙文的写作顺序（顺叙、倒叙、插叙），理解记叙文中描写的作用，分析人物形象，理解作者情感。",
+      "difficulty": 3,
+      "tags": ["阅读", "记叙文", "分析"],
+      "children": [
+        {"title": "记叙顺序", "content": "顺叙、倒叙、插叙及其作用"},
+        {"title": "环境描写", "content": "自然环境、社会环境描写的作用"},
+        {"title": "细节描写", "content": "细节描写对表现人物的作用"}
+      ],
+      "relations": [
+        {"to_title": "记叙文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 7,
+      "chapter": "第二章 古代诗文",
+      "title": "文言文阅读（一）",
+      "content": "能借助注释和工具书阅读浅易文言文，理解基本内容。掌握常见文言实词（120个）和虚词（之、其、而、以、于、则、乃、若、所、为、焉、因、与、也、乎、者、且）的意义和用法，了解常见文言句式。",
+      "difficulty": 3,
+      "tags": ["文言文", "实词", "虚词"],
+      "children": [
+        {"title": "文言实词", "content": "走、去、兵、师、绝等120个常用实词"},
+        {"title": "文言虚词", "content": "而、何、乎、乃、其、且、若、所、为、焉、也、以、因、于、与、则、者、之"},
+        {"title": "文言句式", "content": "判断句、被动句、省略句、倒装句"}
+      ],
+      "relations": [
+        {"to_title": "古诗文阅读（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 7,
+      "chapter": "第三章 写作",
+      "title": "记叙文写作",
+      "content": "能写记叙文，做到内容具体、中心明确、条理清楚、语句通顺。能根据表达需要选择恰当的记叙顺序，运用多种描写方法，表达自己的真情实感。",
+      "difficulty": 3,
+      "tags": ["写作", "记叙文", "表达"],
+      "children": [
+        {"title": "审题立意", "content": "理解题意，确定中心"},
+        {"title": "选材组材", "content": "选择材料，组织材料"},
+        {"title": "开头结尾", "content": "开头点题，结尾升华"}
+      ],
+      "relations": [
+        {"to_title": "写人记事", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 8,
+      "chapter": "第一章 现代文阅读",
+      "title": "说明文阅读与分析",
+      "content": "阅读说明文，能把握说明对象的特征，理清说明顺序（时间顺序、空间顺序、逻辑顺序），分析说明方法及其作用，理解说明文语言的准确性。能筛选、提取文中的信息。",
+      "difficulty": 3,
+      "tags": ["阅读", "说明文", "分析"],
+      "children": [
+        {"title": "说明顺序", "content": "时间顺序、空间顺序、逻辑顺序"},
+        {"title": "说明方法", "content": "举例子、列数字、作比较、分类别、下定义、作诠释、打比方、摹状貌、引用"},
+        {"title": "说明语言", "content": "准确性、科学性、简明性"}
+      ],
+      "relations": [
+        {"to_title": "说明文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 8,
+      "chapter": "第二章 古代诗文",
+      "title": "文言文阅读（二）",
+      "content": "能阅读浅易文言文，理解文章内容，分析人物形象，概括中心意思。能翻译文中的句子，理解词类活用（名词作动词、形容词作动词、使动用法、意动用法等）和古今异义词。",
+      "difficulty": 4,
+      "tags": ["文言文", "翻译", "词类活用"],
+      "children": [
+        {"title": "词类活用", "content": "名词作动词、形容词作动词、使动用法、意动用法"},
+        {"title": "古今异义", "content": "走、去、汤、烈士等古今意义不同的词"},
+        {"title": "一词多义", "content": "常见文言词语的多种意义"}
+      ],
+      "relations": [
+        {"to_title": "文言文阅读（一）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 8,
+      "chapter": "第三章 写作",
+      "title": "说明文写作",
+      "content": "能写简单的说明文，做到抓住特征、条理清晰、方法恰当、语言准确。能根据说明对象的特点选择合适的说明顺序和说明方法，清楚地说明事物的特征。",
+      "difficulty": 3,
+      "tags": ["写作", "说明文", "说明方法"],
+      "children": [
+        {"title": "事物说明", "content": "说明事物的形态、构造、性质、特征"},
+        {"title": "事理说明", "content": "说明事物的原理、规律、因果关系"}
+      ],
+      "relations": [
+        {"to_title": "说明文阅读与分析", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 9,
+      "chapter": "第一章 现代文阅读",
+      "title": "议论文阅读与分析",
+      "content": "阅读议论文，能找出论点，区分论据类型（事实论据、道理论据），分析论证方法（举例论证、道理论证、对比论证、比喻论证）及其作用。能理解文章结构，把握论证思路。",
+      "difficulty": 4,
+      "tags": ["阅读", "议论文", "论证"],
+      "children": [
+        {"title": "论点", "content": "中心论点、分论点"},
+        {"title": "论据", "content": "事实论据、道理论据"},
+        {"title": "论证方法", "content": "举例论证、道理论证、对比论证、比喻论证"},
+        {"title": "论证结构", "content": "总分式、并列式、递进式、对照式"}
+      ],
+      "relations": [
+        {"to_title": "议论文初步", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 9,
+      "chapter": "第二章 古代诗文",
+      "title": "文言文综合阅读",
+      "content": "能阅读较复杂的文言文，理解文章内容，分析人物形象，概括文章主旨。能翻译文中的句子，理解常见文言现象（通假字、一词多义、古今异义、词类活用、特殊句式），评价文章的思想内容和作者观点。",
+      "difficulty": 4,
+      "tags": ["文言文", "综合", "评价"],
+      "children": [
+        {"title": "通假字", "content": "常见的通假字及其本字"},
+        {"title": "文言翻译", "content": "直译与意译，信达雅"},
+        {"title": "内容评价", "content": "评价思想内容、观点态度"}
+      ],
+      "relations": [
+        {"to_title": "文言文阅读（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 9,
+      "chapter": "第三章 写作",
+      "title": "议论文写作",
+      "content": "能写简单的议论文，做到观点明确、论据恰当、论证合理。能根据论题选择恰当的论据，运用多种论证方法进行论证，做到论点与论据统一，论证合乎逻辑。",
+      "difficulty": 4,
+      "tags": ["写作", "议论文", "论证"],
+      "children": [
+        {"title": "立论", "content": "提出明确的中心论点"},
+        {"title": "驳论", "content": "反驳错误观点，树立正确观点"},
+        {"title": "论证展开", "content": "运用多种方法展开论证"}
+      ],
+      "relations": [
+        {"to_title": "议论文阅读与分析", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 10,
+      "chapter": "必修一 现代文阅读",
+      "title": "文学类文本阅读（一）",
+      "content": "阅读文学作品（小说、散文、诗歌、戏剧），能分析作品结构，概括作品主题，分析人物形象，品味语言表达，领悟作品内涵。能评价作品的价值判断和审美取向。",
+      "difficulty": 4,
+      "tags": ["阅读", "文学", "鉴赏"],
+      "children": [
+        {"title": "小说", "content": "人物、情节、环境、主题"},
+        {"title": "散文", "content": "形散神聚、语言优美"},
+        {"title": "诗歌", "content": "意象、意境、情感、语言"},
+        {"title": "戏剧", "content": "冲突、人物、台词、舞台说明"}
+      ],
+      "relations": [
+        {"to_title": "散文阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 10,
+      "chapter": "必修一 古代诗文",
+      "title": "古诗词鉴赏",
+      "content": "阅读古代诗歌，能理解作品内容，分析表达技巧（抒情方式、描写手法、修辞手法、表现手法），评价思想内容和作者观点态度。能感受诗歌的意境美、语言美、情感美。",
+      "difficulty": 4,
+      "tags": ["古诗", "鉴赏", "表达技巧"],
+      "children": [
+        {"title": "抒情方式", "content": "直抒胸臆、借景抒情、托物言志、借古讽今"},
+        {"title": "描写手法", "content": "白描、细描、动静结合、虚实结合"},
+        {"title": "修辞手法", "content": "比喻、拟人、夸张、对偶、借代、设问、反问"},
+        {"title": "表现手法", "content": "对比、衬托、象征、用典、比兴"}
+      ],
+      "relations": [
+        {"to_title": "古诗文阅读（二）", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 10,
+      "chapter": "必修一 古代诗文",
+      "title": "文言文阅读（高中）",
+      "content": "能阅读浅易文言文，理解常见文言实词、虚词在文中的含义和用法，理解与现代汉语不同的句式和用法（判断句、被动句、宾语前置、成分省略、词类活用），理解并翻译文中的句子，分析概括作者在文中的观点态度。",
+      "difficulty": 4,
+      "tags": ["文言文", "高中", "翻译"],
+      "children": [
+        {"title": "实词推断", "content": "语境推断、语法推断、联想推断"},
+        {"title": "虚词辨析", "content": "18个常见虚词的用法"},
+        {"title": "断句", "content": "根据语法、虚词、句式断句"}
+      ],
+      "relations": [
+        {"to_title": "文言文综合阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 11,
+      "chapter": "必修二 现代文阅读",
+      "title": "论述类文本阅读",
+      "content": "阅读论述类文本（社会科学论文、自然科学论文、评论等），能理解文章的观点，分析文章的结构，把握文章的思路，分析论点、论据和论证方法。能筛选并整合文中的信息，分析概括作者在文中的观点态度。",
+      "difficulty": 4,
+      "tags": ["阅读", "论述", "逻辑"],
+      "children": [
+        {"title": "论点分析", "content": "中心论点、分论点及其关系"},
+        {"title": "论证思路", "content": "提出问题-分析问题-解决问题"},
+        {"title": "信息筛选", "content": "准确筛选、整合文中信息"}
+      ],
+      "relations": [
+        {"to_title": "议论文阅读与分析", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 11,
+      "chapter": "必修二 写作",
+      "title": "记叙文写作（高中）",
+      "content": "能写复杂的记叙文，做到立意深刻、选材精当、构思巧妙、表达生动。能运用多种表达方式，综合运用各种表现手法，写出有真情实感、有文采的文章。",
+      "difficulty": 4,
+      "tags": ["写作", "记叙文", "文采"],
+      "children": [
+        {"title": "立意", "content": "准确、深刻、新颖"},
+        {"title": "文采", "content": "词语生动、句式灵活、修辞巧妙"},
+        {"title": "创新", "content": "构思新、角度新、表达新"}
+      ],
+      "relations": [
+        {"to_title": "记叙文写作", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 11,
+      "chapter": "必修二 写作",
+      "title": "议论文写作（高中）",
+      "content": "能写复杂的议论文，做到观点鲜明、论据充分、论证严密、语言准确。能运用辩证思维分析问题，做到论点与论据统一，论证合乎逻辑，有思辨色彩。",
+      "difficulty": 4,
+      "tags": ["写作", "议论文", "思辨"],
+      "children": [
+        {"title": "思辨性", "content": "全面、深刻、辩证地分析问题"},
+        {"title": "论据运用", "content": "事例论据、名言论据的运用"},
+        {"title": "论证深化", "content": "层层深入、正反对比、因果分析"}
+      ],
+      "relations": [
+        {"to_title": "议论文写作", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 12,
+      "chapter": "高考复习 语言基础",
+      "title": "语言文字运用",
+      "content": "正确使用词语（包括熟语），辨析并修改病句（语序不当、搭配不当、成分残缺或赘余、结构混乱、表意不明、不合逻辑），正确运用常见的修辞方法（比喻、比拟、借代、夸张、对偶、排比、反复、设问、反问），语言表达简明、连贯、得体、准确、鲜明、生动。",
+      "difficulty": 4,
+      "tags": ["语言", "基础", "运用"],
+      "children": [
+        {"title": "成语运用", "content": "正确理解、使用成语"},
+        {"title": "病句辨析", "content": "六大病句类型辨析修改"},
+        {"title": "修辞运用", "content": "九种常见修辞方法"},
+        {"title": "语言表达", "content": "简明、连贯、得体、准确、鲜明、生动"}
+      ],
+      "relations": []
+    },
+    {
+      "subject": "chinese",
+      "grade": 12,
+      "chapter": "高考复习 现代文阅读",
+      "title": "实用类文本阅读",
+      "content": "阅读实用类文本（传记、新闻、报告、科普文章等），能准确解读文本，筛选、整合信息，分析思想内容、构成要素和语言特色，评价文本产生的社会功用，探讨文本反映的人生价值和时代精神。",
+      "difficulty": 4,
+      "tags": ["阅读", "实用", "评价"],
+      "children": [
+        {"title": "传记", "content": "人物生平、成就、精神品质"},
+        {"title": "新闻", "content": "消息、通讯、特写"},
+        {"title": "调查报告", "content": "数据、结论、建议"}
+      ],
+      "relations": [
+        {"to_title": "论述类文本阅读", "type": "prerequisite"}
+      ]
+    },
+    {
+      "subject": "chinese",
+      "grade": 12,
+      "chapter": "高考复习 写作",
+      "title": "高考作文",
+      "content": "能写论述类、实用类和文学类文章。做到符合题意、中心突出、内容充实、感情真挚、结构严谨、语言流畅、字迹工整。能根据材料提炼观点，展开论述，做到有理有据、论证充分。",
+      "difficulty": 5,
+      "tags": ["写作", "高考", "综合"],
+      "children": [
+        {"title": "审题", "content": "材料作文、命题作文、话题作文审题"},
+        {"title": "立意", "content": "准确、深刻、新颖"},
+        {"title": "结构", "content": "总分总、并列式、递进式"},
+        {"title": "素材", "content": "事例、名言、时事的运用"}
+      ],
+      "relations": [
+        {"to_title": "记叙文写作（高中）", "type": "prerequisite"},
+        {"to_title": "议论文写作（高中）", "type": "prerequisite"}
+      ]
+    }
+  ]
+}

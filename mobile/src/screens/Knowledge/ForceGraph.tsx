@@ -43,6 +43,8 @@ interface ForceGraphProps {
   nodes: GraphNode[]
   edges: GraphEdge[]
   focusedNodeId?: string | null
+  focusNodeId?: string | null
+  visibleDepth?: number
   onNodePress?: (nodeId: string) => void
   onNodeLongPress?: (nodeId: string) => void
   onCanvasPress?: () => void
@@ -84,7 +86,7 @@ const STARS = Array.from({ length: 150 }, (_, i) => ({
 
 const AnimatedG = Animated.createAnimatedComponent(G)
 
-export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, onNodeLongPress, onCanvasPress }: ForceGraphProps) {
+export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, visibleDepth = 2, onNodePress, onNodeLongPress, onCanvasPress }: ForceGraphProps) {
   const [dimensions, setDimensions] = useState({ width: Dimensions.get('window').width, height: 400 })
   const [simNodes, setSimNodes] = useState<SimNode[]>([])
   const [simLinks, setSimLinks] = useState<SimLink[]>([])
@@ -241,17 +243,48 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
     const nodeMap = new Map(nodes.map((n) => [n.id, n]))
 
     const sNodes: SimNode[] = nodes.map((n) => {
-      // Parent nodes have children, child nodes have parent_id
-      // Root nodes (no parent, may have children) get full size
-      // Child nodes (has parent) get smaller size
+      // Determine node type for sizing
+      const isFocusNode = focusNodeId === n.id
       const isChild = n.parent_id !== null && n.parent_id !== undefined
       const isParent = n.children_count > 0
 
-      // Calculate radius:
-      // - Child nodes: smaller (0.7x)
-      // - Parent/Root nodes: normal size based on difficulty
+      // Calculate depth from focus node
+      let depth = 0
+      if (focusNodeId && !isFocusNode) {
+        // Build a map to look up parent relationships
+        const parentMap = new Map(nodes.map(node => [node.id, node]))
+        let current: GraphNode | undefined = n
+        const visited = new Set<string>()
+        while (current && current.parent_id !== null && current.parent_id !== undefined) {
+          if (visited.has(current.id)) break
+          visited.add(current.id)
+          if (String(current.parent_id) === focusNodeId) {
+            depth = visited.size
+            break
+          }
+          current = parentMap.get(String(current.parent_id))
+        }
+      }
+
+      // Calculate radius based on node type and depth:
+      // - Focus node: largest (MAX_RADIUS)
+      // - Direct children: medium-large
+      // - Deeper descendants: smaller
+      // - Related nodes: smallest
       let radius = MIN_RADIUS + (n.difficulty / 5) * (MAX_RADIUS - MIN_RADIUS)
-      if (isChild && !isParent) {
+      if (isFocusNode) {
+        radius = MAX_RADIUS
+      } else if (focusNodeId) {
+        // In focus mode, size based on depth
+        if (depth === 1) {
+          radius = MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * 0.75
+        } else if (depth === 2) {
+          radius = MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * 0.55
+        } else {
+          radius = MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * 0.4
+        }
+      } else if (isChild && !isParent) {
+        // In root mode, child nodes are smaller
         radius = MIN_RADIUS + (n.difficulty / 5) * (MAX_RADIUS - MIN_RADIUS) * 0.7
       }
 
@@ -312,7 +345,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
           .distance((d) => {
             // Parent-child links are shorter to keep families together
             const link = d as SimLink
-            return link.relation_type === 'parent_child' ? 40 : 120
+            return link.relation_type === 'parent_child' ? 50 : 120
           })
           .strength((d) => {
             // Parent-child links are stronger
@@ -321,8 +354,12 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
           })
       )
       .force('charge', forceManyBody().strength((d) => {
-        // Nodes with parents repel less (stay closer to family)
+        // Focus node attracts more, others repel
         const node = d as SimNode
+        if (focusNodeId) {
+          if (node.id === focusNodeId) return -500
+          return -150
+        }
         if (node.parent_id) return -100
         if (node.children_count > 0) return -300
         return -200
@@ -330,11 +367,31 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
       .force('center', forceCenter(dimensions.width / 2, dimensions.height / 2))
       .force('collide', forceCollide<SimNode>().radius((d) => d.radius + 12).strength(1))
       .force('radial', forceRadial((d) => {
-        // Child nodes are placed at a specific radius from their parent
+        // In focus mode, place nodes based on depth from focus
         const node = d as SimNode
+        if (focusNodeId) {
+          if (node.id === focusNodeId) return 0
+          // Calculate depth from focus
+          let depth = 0
+          let current: SimNode | undefined = node
+          const visited = new Set<string>()
+          while (current && current.parent_id) {
+            if (visited.has(current.id)) break
+            visited.add(current.id)
+            if (current.parent_id === focusNodeId) {
+              depth = visited.size
+              break
+            }
+            current = sNodes.find(sn => sn.id === current!.parent_id)
+          }
+          if (depth === 1) return 100
+          if (depth === 2) return 180
+          return 250
+        }
+        // Child nodes are placed at a specific radius from their parent
         if (node.parent_id) return 80
         return 0
-      }, dimensions.width / 2, dimensions.height / 2).strength(0.3))
+      }, dimensions.width / 2, dimensions.height / 2).strength(focusNodeId ? 0.5 : 0.3))
       .stop()
 
     // More ticks for better convergence
@@ -350,7 +407,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
     basePanX.value = 0
     basePanY.value = 0
     baseZoom.value = 1
-  }, [nodes, edges, dimensions.width, dimensions.height])
+  }, [nodes, edges, dimensions.width, dimensions.height, focusNodeId, visibleDepth])
 
   const connectedNodeIds = useMemo(() => {
     if (!focusedNodeId) return new Set<string>()
@@ -438,32 +495,75 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
               {simNodes.map((node) => {
                 const isFocused = focusedNodeId === node.id
                 const isConnected = connectedNodeIds.has(node.id)
+                const isFocusCenter = focusNodeId === node.id
+
+                // Calculate depth from focus node for styling
+                let depthFromFocus = 0
+                if (focusNodeId && !isFocusCenter) {
+                  let current: SimNode | undefined = node
+                  const visited = new Set<string>()
+                  while (current && current.parent_id) {
+                    if (visited.has(current.id)) break
+                    visited.add(current.id)
+                    if (current.parent_id === focusNodeId) {
+                      depthFromFocus = visited.size
+                      break
+                    }
+                    current = simNodes.find(sn => sn.id === current!.parent_id)
+                  }
+                }
+
                 const fillColor = SUBJECT_COLORS[node.subject] || colors.primary
                 let opacity = 1
                 if (focusedNodeId && !isFocused) {
                   opacity = isConnected ? 0.85 : 0.15
                 }
-                const strokeColor = isFocused ? '#fff' : isConnected && focusedNodeId ? '#fff' : 'transparent'
-                const strokeWidth = isFocused ? 3.5 : isConnected && focusedNodeId ? 2 : 0
+
+                // Focus center gets special highlight
+                const strokeColor = isFocusCenter ? '#fbbf24' : isFocused ? '#fff' : isConnected && focusedNodeId ? '#fff' : 'transparent'
+                const strokeWidth = isFocusCenter ? 4 : isFocused ? 3.5 : isConnected && focusedNodeId ? 2 : 0
 
                 const masteryFrac = node.mastery_level / 5
                 const ringColor = masteryFrac >= 0.8 ? '#52c41a' : masteryFrac >= 0.4 ? '#faad14' : '#d1d5db'
 
-                // Visual distinction for child nodes
+                // Visual distinction for node types
                 const isChild = node.parent_id !== null
                 const isParent = node.children_count > 0
 
+                // Determine dash pattern based on depth from focus
+                let strokeDasharray: string | undefined
+                if (focusNodeId) {
+                  if (depthFromFocus >= 2) {
+                    strokeDasharray = '3,2'
+                  }
+                } else if (isChild && !isParent) {
+                  strokeDasharray = '4,2'
+                }
+
+                // Glow effect for focus center
+                const showGlow = isFocusCenter
+
                 return (
                   <React.Fragment key={node.id}>
-                    {isFocused && (
+                    {showGlow && (
+                      <Circle
+                        cx={node.x}
+                        cy={node.y}
+                        r={node.radius + 15}
+                        fill="url(#glow)"
+                        opacity={0.6}
+                      />
+                    )}
+                    {isFocused && !isFocusCenter && (
                       <Circle
                         cx={node.x}
                         cy={node.y}
                         r={node.radius + 12}
                         fill="url(#glow)"
-                        opacity={0.5}
+                        opacity={0.3}
                       />
                     )}
+                    {/* Mastery ring */}
                     <Circle
                       cx={node.x}
                       cy={node.y}
@@ -474,7 +574,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                       strokeOpacity={0.7}
                       opacity={opacity}
                     />
-                    {/* Main node circle - child nodes get dashed border */}
+                    {/* Main node circle */}
                     <Circle
                       cx={node.x}
                       cy={node.y}
@@ -483,7 +583,7 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                       stroke={strokeColor}
                       strokeWidth={strokeWidth}
                       opacity={opacity}
-                      strokeDasharray={isChild ? "4,2" : undefined}
+                      strokeDasharray={strokeDasharray}
                     />
                     {/* Parent indicator - small dot at bottom */}
                     {isParent && (
@@ -495,10 +595,35 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, onNodePress, o
                         opacity={opacity * 0.8}
                       />
                     )}
+                    {/* Child count badge for parent nodes */}
+                    {isParent && (
+                      <>
+                        <Circle
+                          cx={node.x! + node.radius - 2}
+                          cy={node.y! - node.radius + 2}
+                          r={9}
+                          fill="#f59e0b"
+                          opacity={opacity}
+                        />
+                        <SvgText
+                          x={node.x! + node.radius - 2}
+                          y={node.y! - node.radius + 4}
+                          fontSize={8}
+                          fill="#fff"
+                          textAnchor="middle"
+                          alignmentBaseline="central"
+                          fontWeight="700"
+                          opacity={opacity}
+                        >
+                          {node.children_count > 9 ? '9+' : node.children_count}
+                        </SvgText>
+                      </>
+                    )}
+                    {/* Node label */}
                     <SvgText
                       x={node.x}
                       y={node.y! + 1}
-                      fontSize={node.radius > 24 ? 11 : 9}
+                      fontSize={node.radius > 24 ? 11 : node.radius > 20 ? 10 : 9}
                       fill="#fff"
                       textAnchor="middle"
                       alignmentBaseline="central"

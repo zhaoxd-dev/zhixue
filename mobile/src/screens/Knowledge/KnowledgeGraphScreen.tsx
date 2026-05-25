@@ -52,6 +52,12 @@ export default function KnowledgeGraphScreen() {
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null)
   const [fabOpen, setFabOpen] = useState(false)
 
+  // Focus mode state for hierarchical browsing
+  const [focusMode, setFocusMode] = useState<'root' | 'node'>('root')
+  const [focusNodeId, setFocusNodeId] = useState<string | null>(null)
+  const [visibleDepth, setVisibleDepth] = useState(2)
+  const [focusHistory, setFocusHistory] = useState<string[]>([])
+
   // Error list for selected node
   const [nodeErrors, setNodeErrors] = useState<ErrorBookBrief[]>([])
   const [nodeErrorsVisible, setNodeErrorsVisible] = useState(false)
@@ -78,8 +84,22 @@ export default function KnowledgeGraphScreen() {
   const [recognizeExpanded, setRecognizeExpanded] = useState<Set<string>>(new Set())  // expanded nodes
   const [recognizeBusy, setRecognizeBusy] = useState(false)
 
+  // Recognize children from image state
+  const [recognizeChildrenModalVisible, setRecognizeChildrenModalVisible] = useState(false)
+  const [recognizedChildren, setRecognizedChildren] = useState<RecognizedPoint[]>([])
+  const [recognizedChildrenSelected, setRecognizedChildrenSelected] = useState<Set<number>>(new Set())
+  const [recognizedChildrenEdited, setRecognizedChildrenEdited] = useState<Record<number, string>>({})
+  const [recognizeChildrenBusy, setRecognizeChildrenBusy] = useState(false)
+  const [recognizeChildrenParent, setRecognizeChildrenParent] = useState<GraphNode | null>(null)
+
   // Create/Edit form state with formulas
   const [formFormulas, setFormFormulas] = useState<string[]>([])
+
+  // Parent selection state for creating knowledge points
+  const [formParentId, setFormParentId] = useState<number | null>(null)
+  const [formParentSearch, setFormParentSearch] = useState('')
+  const [parentSearchResults, setParentSearchResults] = useState<GraphNode[]>([])
+  const [showParentPicker, setShowParentPicker] = useState(false)
 
   // Error book picker state
   const [errorEntries, setErrorEntries] = useState<ErrorBookItem[]>([])
@@ -89,12 +109,80 @@ export default function KnowledgeGraphScreen() {
   const [exportBusy, setExportBusy] = useState(false)
 
   const loadGraph = useCallback(async () => {
-    if (!activeChild) return
+    if (!activeChild) return null
     const data = await knowledgeService.getGraph(activeChild.id, {
       subject: filterSubject,
+      // 显示当前年级的知识点（grade为0也是有效值，需要特殊处理）
+      ...(activeChild.grade !== null && activeChild.grade !== undefined ? { grade: activeChild.grade } : {}),
     })
     setGraph(data)
-  }, [activeChild?.id, filterSubject])
+
+    // 如果当前有选中的节点，更新 selectedNode 为新的节点对象
+    // 这样 info panel 和徽章都会自动刷新
+    if (selectedNode) {
+      const updatedNode = data.nodes.find(n => n.id === selectedNode.id)
+      if (updatedNode) {
+        setSelectedNode(updatedNode)
+      }
+    }
+
+    return data
+  }, [activeChild?.id, activeChild?.grade, filterSubject, selectedNode])
+
+  // Compute visible nodes based on focus mode
+  const visibleGraph = useMemo(() => {
+    if (focusMode === 'root') {
+      // Root view: show only top-level nodes (no parent) and their connections
+      const rootNodes = graph.nodes.filter(n => n.parent_id === null || n.parent_id === undefined)
+      const rootNodeIds = new Set(rootNodes.map(n => n.id))
+
+      // Include connections between root nodes
+      const visibleEdges = graph.edges.filter(e =>
+        rootNodeIds.has(e.source) && rootNodeIds.has(e.target)
+      )
+
+      return { nodes: rootNodes, edges: visibleEdges }
+    } else if (focusNodeId) {
+      // Focus view: show focus node + children + related connections
+      const visibleIds = new Set<string>()
+
+      // Add focus node
+      visibleIds.add(focusNodeId)
+
+      // Recursively add children to specified depth
+      const addChildren = (parentId: string, depth: number) => {
+        if (depth >= visibleDepth) return
+
+        const children = graph.nodes.filter(n => n.parent_id === Number(parentId))
+        children.forEach(child => {
+          visibleIds.add(child.id)
+          addChildren(child.id, depth + 1)
+        })
+      }
+      addChildren(focusNodeId, 0)
+
+      // Add nodes connected to visible nodes
+      const connectedIds = new Set<string>()
+      graph.edges.forEach(edge => {
+        if (visibleIds.has(edge.source) || visibleIds.has(edge.target)) {
+          connectedIds.add(edge.source)
+          connectedIds.add(edge.target)
+        }
+      })
+
+      // Merge visible and connected nodes
+      const allVisibleIds = new Set([...visibleIds, ...connectedIds])
+
+      // Filter nodes and edges
+      const nodes = graph.nodes.filter(n => allVisibleIds.has(n.id))
+      const edges = graph.edges.filter(e =>
+        allVisibleIds.has(e.source) && allVisibleIds.has(e.target)
+      )
+
+      return { nodes, edges }
+    }
+    return graph
+  }, [graph.nodes, graph.edges, focusMode, focusNodeId, visibleDepth])
 
   useFocusEffect(useCallback(() => { loadGraph() }, [loadGraph]))
 
@@ -124,14 +212,21 @@ export default function KnowledgeGraphScreen() {
     }
   }, [activeChild?.id])
 
-  // Tap → show info panel only, NO highlighting
+  // Tap → show info panel; if in root mode and node has children, enter focus mode
   const handleNodePress = (nodeId: string) => {
-    setFocusedId(null)
-    if (selectedNode?.id === nodeId) {
-      setSelectedNode(null)
+    const node = graph.nodes.find((n) => n.id === nodeId) || null
+
+    if (focusMode === 'root' && node && node.children_count > 0) {
+      // In root mode, clicking a parent node enters focus mode
+      enterFocusMode(nodeId)
     } else {
-      const node = graph.nodes.find((n) => n.id === nodeId) || null
-      setSelectedNode(node)
+      // Otherwise just show info panel
+      setFocusedId(null)
+      if (selectedNode?.id === nodeId) {
+        setSelectedNode(null)
+      } else {
+        setSelectedNode(node)
+      }
     }
   }
 
@@ -150,6 +245,43 @@ export default function KnowledgeGraphScreen() {
     setSelectedNode(null)
   }
 
+  // Focus mode navigation functions
+  const enterFocusMode = (nodeId: string) => {
+    if (focusNodeId) {
+      setFocusHistory(prev => [...prev, focusNodeId])
+    }
+    setFocusNodeId(nodeId)
+    setFocusMode('node')
+    setFocusedId(nodeId)
+    setSelectedNode(null)
+  }
+
+  const exitToRoot = () => {
+    setFocusMode('root')
+    setFocusNodeId(null)
+    setFocusHistory([])
+    setFocusedId(null)
+    setSelectedNode(null)
+  }
+
+  const goBack = () => {
+    if (focusHistory.length > 0) {
+      const prevNodeId = focusHistory[focusHistory.length - 1]
+      setFocusHistory(prev => prev.slice(0, -1))
+      setFocusNodeId(prevNodeId)
+      setFocusedId(prevNodeId)
+    } else {
+      exitToRoot()
+    }
+    setSelectedNode(null)
+  }
+
+  const getFocusNodeLabel = () => {
+    if (!focusNodeId) return ''
+    const node = graph.nodes.find(n => n.id === focusNodeId)
+    return node?.label || ''
+  }
+
   // ============ Create / Edit ============
 
   const openCreate = () => {
@@ -158,6 +290,43 @@ export default function KnowledgeGraphScreen() {
     setFormSubject('math')
     setFormDifficulty(3)
     setFormFormulas([])
+    // Default parent: if a node is selected, use it as parent; otherwise null (top-level)
+    setFormParentId(selectedNode ? Number(selectedNode.id) : null)
+    setFormParentSearch('')
+    setParentSearchResults([])
+    setShowParentPicker(false)
+  }
+
+  // Search for parent nodes
+  const searchParentNodes = useCallback((query: string) => {
+    if (!query.trim()) {
+      setParentSearchResults([])
+      return
+    }
+    const results = graph.nodes
+      .filter(n => n.label.toLowerCase().includes(query.toLowerCase()))
+      .slice(0, 10)
+    setParentSearchResults(results)
+  }, [graph.nodes])
+
+  // Get node label by ID
+  const getNodeLabel = (id: number | null): string => {
+    if (id === null) return ''
+    const node = graph.nodes.find(n => Number(n.id) === id)
+    return node?.label || '未知节点'
+  }
+
+  // Get node path (hierarchy) for display
+  const getNodePath = (node: GraphNode): string => {
+    const path: string[] = [node.label]
+    let current: GraphNode | undefined = node
+    while (current?.parent_id) {
+      const parent = graph.nodes.find(n => Number(n.id) === current!.parent_id)
+      if (!parent) break
+      path.unshift(parent.label)
+      current = parent
+    }
+    return path.join(' > ')
   }
 
   const openEdit = () => {
@@ -188,14 +357,17 @@ export default function KnowledgeGraphScreen() {
           grade: activeChild.grade || 7,
           title: formTitle.trim(),
           difficulty: formDifficulty,
-          parent_id: selectedNode ? Number(selectedNode.id) : undefined,
+          parent_id: formParentId ?? undefined, // null means top-level
           formulas: formFormulas.filter(f => f.trim()),
         })
       }
       setFormTitle('')
       setFormFormulas([])
+      setFormParentId(null)
       setOperationType(null)
-      loadGraph()
+
+      // loadGraph 会自动刷新 selectedNode，不需要额外处理
+      await loadGraph()
     } catch (err: any) {
       Alert.alert('操作失败', err.response?.data?.detail || err.message || '请稍后重试')
     }
@@ -536,7 +708,7 @@ export default function KnowledgeGraphScreen() {
           grade: activeChild.grade || 7,
           title,
           difficulty: 3,
-          parent_id: parentId,
+          parent_id: parentId ?? undefined,
           formulas,
         })
         createdId = result.id
@@ -577,6 +749,149 @@ export default function KnowledgeGraphScreen() {
       loadGraph()
     } catch (err: any) {
       Alert.alert('添加失败', err.response?.data?.detail || err.message || '请稍后重试')
+    }
+  }
+
+  // ============ Recognize Children from Image ============
+
+  const openRecognizeChildren = (parentNode: GraphNode) => {
+    setRecognizeChildrenParent(parentNode)
+    setRecognizedChildren([])
+    setRecognizedChildrenSelected(new Set())
+    setRecognizedChildrenEdited({})
+    setRecognizeChildrenModalVisible(true)
+  }
+
+  const handleRecognizeChildrenImage = async (source: 'camera' | 'library') => {
+    if (!recognizeChildrenParent) return
+
+    if (Platform.OS === 'android') {
+      try {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.CAMERA,
+          {
+            title: '相机权限',
+            message: '知学需要使用相机拍照来识别知识点',
+            buttonNeutral: '稍后再问',
+            buttonNegative: '拒绝',
+            buttonPositive: '允许',
+          }
+        )
+        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+          Alert.alert('提示', '需要相机权限才能拍照识别')
+          return
+        }
+      } catch {
+        // permission request failed, try anyway
+      }
+    }
+
+    const picker = source === 'camera' ? launchCamera : launchImageLibrary
+    picker({ mediaType: 'photo', quality: 0.8 }, async (res: any) => {
+      if (res.didCancel) return
+      if (res.errorCode) {
+        Alert.alert('提示', '无法打开' + (source === 'camera' ? '相机' : '相册'))
+        return
+      }
+      if (!res.assets?.[0]?.uri) return
+
+      setRecognizeChildrenBusy(true)
+      try {
+        const asset = res.assets[0]
+        const result = await knowledgeService.recognizeChildrenFromImage(
+          Number(recognizeChildrenParent.id),
+          asset.uri
+        )
+        setRecognizedChildren(result.recognized)
+        // 扁平化所有节点并默认全选
+        const flattenAndSelect = (items: RecognizedPoint[], startIndex: number = 0): number[] => {
+          const indices: number[] = []
+          let currentIndex = startIndex
+          for (const item of items) {
+            indices.push(currentIndex)
+            if (item.children && item.children.length > 0) {
+              const childIndices = flattenAndSelect(item.children, currentIndex + 1)
+              indices.push(...childIndices)
+            }
+            currentIndex += 1 + (item.children?.length || 0)
+          }
+          return indices
+        }
+        const allIndices = flattenAndSelect(result.recognized)
+        setRecognizedChildrenSelected(new Set(allIndices))
+        setRecognizedChildrenEdited({})
+      } catch (err: any) {
+        Alert.alert('识别失败', err.response?.data?.detail || err.message || '请稍后重试')
+      } finally {
+        setRecognizeChildrenBusy(false)
+      }
+    })
+  }
+
+  const toggleRecognizedChildSelect = (index: number) => {
+    setRecognizedChildrenSelected((prev) => {
+      const next = new Set(prev)
+      if (next.has(index)) {
+        next.delete(index)
+      } else {
+        next.add(index)
+      }
+      return next
+    })
+  }
+
+  const updateRecognizedChildTitle = (index: number, title: string) => {
+    setRecognizedChildrenEdited((prev) => ({ ...prev, [index]: title }))
+  }
+
+  const handleCreateRecognizedChildren = async () => {
+    if (!recognizeChildrenParent || recognizedChildrenSelected.size === 0) {
+      setRecognizeChildrenModalVisible(false)
+      return
+    }
+
+    try {
+      // 扁平化所有节点，收集选中的项
+      const flattenItems = (items: RecognizedPoint[], startIndex: number = 0): { index: number; item: RecognizedPoint }[] => {
+        const result: { index: number; item: RecognizedPoint }[] = []
+        let currentIndex = startIndex
+        for (const item of items) {
+          result.push({ index: currentIndex, item })
+          if (item.children && item.children.length > 0) {
+            const childResults = flattenItems(item.children, currentIndex + 1)
+            result.push(...childResults)
+          }
+          currentIndex += 1 + (item.children?.length || 0)
+        }
+        return result
+      }
+
+      const allItems = flattenItems(recognizedChildren)
+      const selectedItems = allItems.filter(({ index }) => recognizedChildrenSelected.has(index))
+
+      // 构建扁平化的创建数据
+      const selectedChildren = selectedItems.map(({ index, item }) => ({
+        title: recognizedChildrenEdited[index] || item.title,
+        formulas: item.formulas || [],
+      }))
+
+      await knowledgeService.batchCreateChildren(
+        Number(recognizeChildrenParent.id),
+        selectedChildren
+      )
+
+      setRecognizeChildrenModalVisible(false)
+      setRecognizedChildren([])
+      setRecognizedChildrenSelected(new Set())
+      setRecognizedChildrenEdited({})
+      setRecognizeChildrenParent(null)
+
+      // loadGraph 会自动刷新 selectedNode，不需要额外处理
+      await loadGraph()
+
+      Alert.alert('成功', `已添加 ${selectedChildren.length} 个子知识点`)
+    } catch (err: any) {
+      Alert.alert('创建失败', err.response?.data?.detail || err.message || '请稍后重试')
     }
   }
 
@@ -624,6 +939,61 @@ export default function KnowledgeGraphScreen() {
 
   return (
     <View style={styles.container}>
+      {/* Focus mode navigation bar */}
+      <View style={styles.focusBar}>
+        {focusMode === 'root' ? (
+          <View style={styles.focusBarContent}>
+            <Chip compact style={styles.focusChip} icon="sitemap">
+              根视图
+            </Chip>
+            <Text style={styles.focusText}>全部顶层知识点</Text>
+          </View>
+        ) : (
+          <View style={styles.focusBarContent}>
+            <IconButton
+              icon="arrow-left"
+              size={20}
+              onPress={goBack}
+              iconColor="#fff"
+            />
+            <Chip compact style={styles.focusChip} icon="target">
+              {getFocusNodeLabel()}
+            </Chip>
+            <Button
+              compact
+              mode="text"
+              onPress={exitToRoot}
+              textColor="#fff"
+            >
+              返回根视图
+            </Button>
+          </View>
+        )}
+        {/* Depth selector (only in focus mode) */}
+        {focusMode === 'node' && (
+          <View style={styles.depthSelector}>
+            <Text style={styles.depthLabel}>深度:</Text>
+            {[1, 2, 3].map((d) => (
+              <TouchableOpacity
+                key={d}
+                style={[
+                  styles.depthButton,
+                  visibleDepth === d && styles.depthButtonActive,
+                ]}
+                onPress={() => setVisibleDepth(d)}
+              >
+                <Text style={[
+                  styles.depthButtonText,
+                  visibleDepth === d && styles.depthButtonTextActive,
+                ]}>
+                  {d}层
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </View>
+
       {/* Subject filter chips + export */}
       <View style={styles.filterBar}>
         <View style={styles.filterChips}>
@@ -654,9 +1024,11 @@ export default function KnowledgeGraphScreen() {
 
       {/* Force graph */}
       <ForceGraph
-        nodes={graph.nodes}
-        edges={graph.edges}
+        nodes={visibleGraph.nodes}
+        edges={visibleGraph.edges}
         focusedNodeId={focusedId}
+        focusNodeId={focusNodeId}
+        visibleDepth={visibleDepth}
         onNodePress={handleNodePress}
         onNodeLongPress={handleNodeLongPress}
         onCanvasPress={handleCanvasPress}
@@ -764,6 +1136,7 @@ export default function KnowledgeGraphScreen() {
             <View style={styles.infoActions}>
               <Button compact mode="text" icon="pencil" onPress={openEdit}>编辑</Button>
               <Button compact mode="text" icon="plus" onPress={openCreate}>子节点</Button>
+              <Button compact mode="text" icon="camera" onPress={() => openRecognizeChildren(selectedNode)}>识别</Button>
               <Button compact mode="text" icon="link" onPress={openConnect}>连接</Button>
               <Button compact mode="text" icon="delete" textColor={colors.danger} onPress={handleDelete}>删除</Button>
             </View>
@@ -804,9 +1177,7 @@ export default function KnowledgeGraphScreen() {
                 <Text variant="titleMedium" style={styles.modalTitle}>
                 {operationType === 'edit'
                   ? `编辑: ${selectedNode?.label}`
-                  : selectedNode
-                    ? `创建子知识点 (父: ${selectedNode.label})`
-                    : '创建知识点'}
+                  : '创建知识点'}
               </Text>
               <TextInput
                 label="知识点名称"
@@ -815,6 +1186,53 @@ export default function KnowledgeGraphScreen() {
                 mode="outlined"
                 style={styles.input}
               />
+
+              {/* Parent selection (only for create mode) */}
+              {operationType === 'create' && (
+                <View style={styles.parentSection}>
+                  <Text style={styles.sectionLabel}>父节点</Text>
+
+                  {/* Option 1: Top-level node */}
+                  <TouchableOpacity
+                    style={styles.parentOption}
+                    onPress={() => setFormParentId(null)}
+                  >
+                    <View style={[styles.radioButton, formParentId === null && styles.radioButtonActive]}>
+                      {formParentId === null && <View style={styles.radioButtonInner} />}
+                    </View>
+                    <Text style={styles.parentOptionText}>作为顶层知识点（无父节点）</Text>
+                  </TouchableOpacity>
+
+                  {/* Option 2: Currently selected node */}
+                  {selectedNode && (
+                    <TouchableOpacity
+                      style={styles.parentOption}
+                      onPress={() => setFormParentId(Number(selectedNode.id))}
+                    >
+                      <View style={[styles.radioButton, formParentId === Number(selectedNode.id) && styles.radioButtonActive]}>
+                        {formParentId === Number(selectedNode.id) && <View style={styles.radioButtonInner} />}
+                      </View>
+                      <Text style={styles.parentOptionText}>{selectedNode.label} (当前选中)</Text>
+                    </TouchableOpacity>
+                  )}
+
+                  {/* Option 3: Other node */}
+                  <TouchableOpacity
+                    style={styles.parentOption}
+                    onPress={() => setShowParentPicker(true)}
+                  >
+                    <View style={[styles.radioButton, formParentId !== null && (!selectedNode || formParentId !== Number(selectedNode.id)) && styles.radioButtonActive]}>
+                      {formParentId !== null && (!selectedNode || formParentId !== Number(selectedNode.id)) && <View style={styles.radioButtonInner} />}
+                    </View>
+                    <Text style={styles.parentOptionText}>
+                      {formParentId !== null && (!selectedNode || formParentId !== Number(selectedNode.id))
+                        ? `已选择: ${getNodeLabel(formParentId)}`
+                        : '选择其他节点...'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
               <View style={styles.formRow}>
                 {['math', 'chinese', 'english', 'physics'].map((s) => (
                   <Chip key={s} selected={formSubject === s} onPress={() => setFormSubject(s)} compact style={styles.chip}>
@@ -964,6 +1382,128 @@ export default function KnowledgeGraphScreen() {
         </Modal>
       </Portal>
 
+      {/* ============ Recognize Children Modal ============ */}
+      <Portal>
+        <Modal
+          visible={recognizeChildrenModalVisible}
+          onDismiss={() => setRecognizeChildrenModalVisible(false)}
+          contentContainerStyle={styles.modalWide}
+        >
+          <Text variant="titleMedium" style={styles.modalTitle}>
+            {recognizeChildrenParent ? `为 "${recognizeChildrenParent.label}" 添加子节点` : '添加子节点'}
+          </Text>
+
+          {recognizedChildren.length === 0 ? (
+            <View style={styles.recognizeChildrenEmpty}>
+              <Text style={styles.emptyText}>选择图片来源</Text>
+              <View style={styles.recognizeChildrenButtons}>
+                <Button
+                  mode="contained"
+                  icon="camera"
+                  onPress={() => handleRecognizeChildrenImage('camera')}
+                  style={styles.recognizeChildrenBtn}
+                  disabled={recognizeChildrenBusy}
+                >
+                  拍照
+                </Button>
+                <Button
+                  mode="contained"
+                  icon="image"
+                  onPress={() => handleRecognizeChildrenImage('library')}
+                  style={styles.recognizeChildrenBtn}
+                  disabled={recognizeChildrenBusy}
+                >
+                  相册
+                </Button>
+              </View>
+              {recognizeChildrenBusy && (
+                <Text style={styles.recognizingText}>正在识别...</Text>
+              )}
+            </View>
+          ) : (
+            <ScrollView
+              style={styles.recognizeList}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            >
+              <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.recognizeHint}>
+                    已识别 {recognizedChildren.length} 个顶层知识点，请选择要添加的：
+                  </Text>
+                  {(() => {
+                    // 递归渲染所有节点
+                    const renderItems = (items: RecognizedPoint[], startIndex: number = 0, depth: number = 0): { element: JSX.Element; nextIndex: number }[] => {
+                      const result: { element: JSX.Element; nextIndex: number }[] = []
+                      let currentIndex = startIndex
+
+                      for (let i = 0; i < items.length; i++) {
+                        const item = items[i]
+                        const index = currentIndex
+
+                        result.push({
+                          element: (
+                            <View key={index} style={[styles.recognizedChildItem, { marginLeft: depth * 20 }]}>
+                              <Checkbox
+                                status={recognizedChildrenSelected.has(index) ? 'checked' : 'unchecked'}
+                                onPress={() => toggleRecognizedChildSelect(index)}
+                              />
+                              <View style={styles.recognizedChildContent}>
+                                <TextInput
+                                  value={recognizedChildrenEdited[index] || item.title}
+                                  onChangeText={(text) => updateRecognizedChildTitle(index, text)}
+                                  mode="flat"
+                                  style={styles.recognizedChildInput}
+                                  dense
+                                />
+                                {item.formulas && item.formulas.length > 0 && (
+                                  <Text style={styles.recognizedChildFormulas}>
+                                    公式: {item.formulas.join(', ')}
+                                  </Text>
+                                )}
+                              </View>
+                            </View>
+                          ),
+                          nextIndex: currentIndex
+                        })
+
+                        // 递归渲染子节点
+                        if (item.children && item.children.length > 0) {
+                          const childResults = renderItems(item.children, currentIndex + 1, depth + 1)
+                          result.push(...childResults)
+                        }
+
+                        currentIndex += 1 + (item.children?.length || 0)
+                      }
+
+                      return result
+                    }
+
+                    return renderItems(recognizedChildren).map(r => r.element)
+                  })()}
+                </View>
+              </TouchableWithoutFeedback>
+            </ScrollView>
+          )}
+
+          <View style={styles.modalActions}>
+            <Button onPress={() => setRecognizeChildrenModalVisible(false)}>
+              取消
+            </Button>
+            {recognizedChildren.length > 0 && (
+              <Button
+                mode="contained"
+                onPress={handleCreateRecognizedChildren}
+                buttonColor={colors.primary}
+                disabled={recognizedChildrenSelected.size === 0}
+              >
+                添加 ({recognizedChildrenSelected.size})
+              </Button>
+            )}
+          </View>
+        </Modal>
+      </Portal>
+
       {/* ============ Error Book Picker Modal ============ */}
       <Portal>
         <Modal
@@ -1052,6 +1592,98 @@ export default function KnowledgeGraphScreen() {
         </Modal>
       </Portal>
 
+      {/* ============ Parent Picker Modal ============ */}
+      <Portal>
+        <Modal
+          visible={showParentPicker}
+          onDismiss={() => setShowParentPicker(false)}
+          contentContainerStyle={styles.modalWide}
+        >
+          <Text variant="titleMedium" style={styles.modalTitle}>选择父节点</Text>
+          <TextInput
+            label="搜索知识点"
+            value={formParentSearch}
+            onChangeText={(text) => {
+              setFormParentSearch(text)
+              searchParentNodes(text)
+            }}
+            mode="outlined"
+            style={styles.input}
+            placeholder="输入知识点名称搜索..."
+          />
+          <ScrollView style={styles.parentList}>
+            {/* Top-level option */}
+            <TouchableOpacity
+              style={styles.parentListItem}
+              onPress={() => {
+                setFormParentId(null)
+                setShowParentPicker(false)
+              }}
+            >
+              <View style={[styles.radioButton, formParentId === null && styles.radioButtonActive]}>
+                {formParentId === null && <View style={styles.radioButtonInner} />}
+              </View>
+              <Text style={styles.parentListItemText}>作为顶层知识点（无父节点）</Text>
+            </TouchableOpacity>
+
+            {/* Show root nodes section */}
+            <Text style={styles.parentSectionHeader}>顶层知识点</Text>
+            {graph.nodes
+              .filter(n => n.parent_id === null || n.parent_id === undefined)
+              .map(node => (
+                <TouchableOpacity
+                  key={node.id}
+                  style={styles.parentListItem}
+                  onPress={() => {
+                    setFormParentId(Number(node.id))
+                    setShowParentPicker(false)
+                  }}
+                >
+                  <View style={[styles.radioButton, formParentId === Number(node.id) && styles.radioButtonActive]}>
+                    {formParentId === Number(node.id) && <View style={styles.radioButtonInner} />}
+                  </View>
+                  <View style={styles.parentListItemContent}>
+                    <Text style={styles.parentListItemText}>{node.label}</Text>
+                    <Chip compact textStyle={{ fontSize: 10 }}>{SUBJECTS[node.subject] || node.subject}</Chip>
+                  </View>
+                </TouchableOpacity>
+              ))}
+
+            {/* Search results */}
+            {formParentSearch && parentSearchResults.length > 0 && (
+              <>
+                <Text style={styles.parentSectionHeader}>搜索结果</Text>
+                {parentSearchResults.map(node => (
+                  <TouchableOpacity
+                    key={node.id}
+                    style={styles.parentListItem}
+                    onPress={() => {
+                      setFormParentId(Number(node.id))
+                      setShowParentPicker(false)
+                    }}
+                  >
+                    <View style={[styles.radioButton, formParentId === Number(node.id) && styles.radioButtonActive]}>
+                      {formParentId === Number(node.id) && <View style={styles.radioButtonInner} />}
+                    </View>
+                    <View style={styles.parentListItemContent}>
+                      <Text style={styles.parentListItemText}>{node.label}</Text>
+                      <Text style={styles.parentPathText}>{getNodePath(node)}</Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </>
+            )}
+
+            {formParentSearch && parentSearchResults.length === 0 && (
+              <Text style={styles.emptyText}>未找到匹配的知识点</Text>
+            )}
+          </ScrollView>
+          <View style={styles.modalActions}>
+            <Button onPress={() => setShowParentPicker(false)}>取消</Button>
+          </View>
+        </Modal>
+      </Portal>
+
       {/* Legend */}
       <View style={styles.legend}>
         <View style={styles.legendItem}>
@@ -1082,6 +1714,52 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0a0a1a' },
+  focusBar: {
+    backgroundColor: 'rgba(10,10,26,0.95)',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    zIndex: 11,
+  },
+  focusBarContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  focusChip: {
+    backgroundColor: 'rgba(99,102,241,0.3)',
+  },
+  focusText: {
+    fontSize: 12,
+    color: '#9ca3af',
+    flex: 1,
+  },
+  depthSelector: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginTop: spacing.sm,
+  },
+  depthLabel: {
+    fontSize: 12,
+    color: '#9ca3af',
+  },
+  depthButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+  },
+  depthButtonActive: {
+    backgroundColor: '#6366f1',
+  },
+  depthButtonText: {
+    fontSize: 11,
+    color: '#9ca3af',
+  },
+  depthButtonTextActive: {
+    color: '#fff',
+    fontWeight: '600',
+  },
   filterBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1164,6 +1842,52 @@ const styles = StyleSheet.create({
   formulaSection: { marginTop: spacing.sm, paddingLeft: spacing.md },
   formulaLabel: { fontSize: 12, color: colors.textSecondary, marginBottom: 4 },
   formulaRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
+  // Parent selection styles
+  parentSection: { marginBottom: spacing.md },
+  parentOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
+  },
+  parentOptionText: { fontSize: 14, color: colors.textPrimary },
+  radioButton: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: colors.textSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioButtonActive: {
+    borderColor: colors.primary,
+  },
+  radioButtonInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: colors.primary,
+  },
+  parentList: { maxHeight: 400 },
+  parentListItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
+    borderRadius: 8,
+    paddingHorizontal: spacing.xs,
+  },
+  parentListItemContent: { flex: 1 },
+  parentListItemText: { fontSize: 14, color: colors.textPrimary },
+  parentPathText: { fontSize: 11, color: colors.textSecondary, marginTop: 2 },
+  parentSectionHeader: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+    marginBottom: spacing.xs,
+    fontWeight: '600',
+  },
   legend: {
     position: 'absolute',
     top: 60,
@@ -1174,4 +1898,14 @@ const styles = StyleSheet.create({
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   legendText: { fontSize: 10, color: '#9ca3af' },
+  // Recognize children styles
+  recognizeChildrenEmpty: { padding: spacing.lg, alignItems: 'center' },
+  recognizeChildrenButtons: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
+  recognizeChildrenBtn: { flex: 1 },
+  recognizingText: { marginTop: spacing.md, color: colors.textSecondary },
+  recognizeHint: { marginBottom: spacing.md, color: colors.textSecondary, fontSize: 14 },
+  recognizedChildItem: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: spacing.xs, gap: spacing.sm },
+  recognizedChildContent: { flex: 1 },
+  recognizedChildInput: { backgroundColor: 'transparent', fontSize: 14 },
+  recognizedChildFormulas: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
 })
