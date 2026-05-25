@@ -245,9 +245,27 @@ async def update_knowledge_point(
     for field, value in update_fields.items():
         setattr(point, field, value)
 
+    # If grade is updated, recursively update all children's grade
+    if 'grade' in update_fields:
+        await _update_children_grade(db, point_id, update_fields['grade'])
+
     await db.commit()
     await db.refresh(point)
     return point
+
+
+async def _update_children_grade(db: AsyncSession, parent_id: int, grade: int):
+    """递归更新所有子节点的年级"""
+    # Get all direct children
+    result = await db.execute(
+        select(KnowledgePoint).where(KnowledgePoint.parent_id == parent_id)
+    )
+    children = result.scalars().all()
+
+    for child in children:
+        child.grade = grade
+        # Recursively update grandchildren
+        await _update_children_grade(db, child.id, grade)
 
 
 @router.delete("/points/{point_id}", status_code=status.HTTP_204_NO_CONTENT)
