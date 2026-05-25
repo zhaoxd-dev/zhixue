@@ -830,11 +830,8 @@ async def get_knowledge_graph(
         external_points_stmt = select(KnowledgePoint).where(
             KnowledgePoint.id.in_(external_point_ids)
         )
-        # 外部节点也应该遵守年级筛选规则
-        if grade is not None:
-            external_points_stmt = external_points_stmt.where(KnowledgePoint.grade == grade)
-        elif max_grade is not None:
-            external_points_stmt = external_points_stmt.where(KnowledgePoint.grade <= max_grade)
+        # 注意：外部节点不应用年级/科目筛选，因为它们是为了显示连接关系而额外查询的
+        # 这样可以显示跨年级、跨学科的连接
         external_points_result = await db.execute(external_points_stmt)
         external_points = external_points_result.scalars().all()
 
