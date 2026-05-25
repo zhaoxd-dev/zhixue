@@ -45,10 +45,16 @@ export default function KnowledgePage() {
   const { activeChild } = useChildStore();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [subject, setSubject] = useState<string>(searchParams.get('subject') || 'math');
-  const [grade, setGrade] = useState<number | undefined>(
-    searchParams.get('grade') ? Number(searchParams.get('grade')) : undefined
-  );
+
+  // 默认使用孩子的配置：科目默认第一个关心科目或数学，年级默认孩子当前年级
+  const defaultSubject = searchParams.get('subject') ||
+    (activeChild?.subjects && activeChild.subjects.length > 0 ? activeChild.subjects[0] : 'math');
+  const defaultGrade = searchParams.get('grade')
+    ? Number(searchParams.get('grade'))
+    : activeChild?.grade;
+
+  const [subject, setSubject] = useState<string>(defaultSubject);
+  const [grade, setGrade] = useState<number | undefined>(defaultGrade);
   const [loading, setLoading] = useState(false);
   const [graphNodes, setGraphNodes] = useState<GNode[]>([]);
   const [graphEdges, setGraphEdges] = useState<GraphEdge[]>([]);
