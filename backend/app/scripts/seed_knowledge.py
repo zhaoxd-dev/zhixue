@@ -102,7 +102,19 @@ async def load_seed_file(db: AsyncSession, filepath: str):
             continue
 
         for rel in relations:
-            to_title = rel.get("to_title", "")
+            # Handle case where rel might be a string (legacy format) or dict
+            if isinstance(rel, str):
+                # If rel is just a string, treat it as the title with default type
+                to_title = rel
+                rel_type = "prerequisite"
+                rel_weight = 1.0
+                rel_description = None
+            else:
+                to_title = rel.get("to_title", "")
+                rel_type = rel.get("type", "prerequisite")
+                rel_weight = rel.get("weight", 1.0)
+                rel_description = rel.get("description")
+
             to_id = title_to_id.get(to_title)
             if not to_id:
                 continue
@@ -120,9 +132,9 @@ async def load_seed_file(db: AsyncSession, filepath: str):
             relation = KnowledgeRelation(
                 from_point_id=from_id,
                 to_point_id=to_id,
-                relation_type=rel.get("type", "prerequisite"),
-                weight=rel.get("weight", 1.0),
-                description=rel.get("description"),
+                relation_type=rel_type,
+                weight=rel_weight,
+                description=rel_description,
             )
             db.add(relation)
             relation_count += 1
@@ -134,7 +146,18 @@ async def load_seed_file(db: AsyncSession, filepath: str):
             if not child_from_id:
                 continue
             for rel in child_relations:
-                to_title = rel.get("to_title", "")
+                # Handle case where rel might be a string (legacy format) or dict
+                if isinstance(rel, str):
+                    to_title = rel
+                    rel_type = "prerequisite"
+                    rel_weight = 1.0
+                    rel_description = None
+                else:
+                    to_title = rel.get("to_title", "")
+                    rel_type = rel.get("type", "prerequisite")
+                    rel_weight = rel.get("weight", 1.0)
+                    rel_description = rel.get("description")
+
                 to_id = title_to_id.get(to_title)
                 if not to_id:
                     continue
@@ -149,9 +172,9 @@ async def load_seed_file(db: AsyncSession, filepath: str):
                 relation = KnowledgeRelation(
                     from_point_id=child_from_id,
                     to_point_id=to_id,
-                    relation_type=rel.get("type", "prerequisite"),
-                    weight=rel.get("weight", 1.0),
-                    description=rel.get("description"),
+                    relation_type=rel_type,
+                    weight=rel_weight,
+                    description=rel_description,
                 )
                 db.add(relation)
                 relation_count += 1
