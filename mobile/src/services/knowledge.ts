@@ -49,6 +49,7 @@ export const knowledgeService = {
     parent_id?: number
     tags?: string[]
     subject?: string
+    grade?: number
     formulas?: string[]
   }): Promise<KnowledgePoint> {
     const { data: res } = await api.put(`/knowledge/points/${pointId}`, data)

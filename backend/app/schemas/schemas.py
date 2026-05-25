@@ -84,6 +84,7 @@ class KnowledgePointUpdate(BaseModel):
     formulas: Optional[List[str]] = None  # Unicode math formulas
     parent_id: Optional[int] = None
     subject: Optional[str] = None
+    grade: Optional[int] = Field(None, ge=1, le=12)
 
 
 class KnowledgePointResponse(BaseModel):

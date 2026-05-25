@@ -47,6 +47,7 @@ export default function KnowledgeGraphScreen() {
   const activeChild = useChildStore((s) => s.activeChild)
   const [graph, setGraph] = useState<KnowledgeGraph>({ nodes: [], edges: [] })
   const [filterSubject, setFilterSubject] = useState<string | undefined>()
+  const [filterGrade, setFilterGrade] = useState<number | undefined>()
   const [focusedId, setFocusedId] = useState<string | null>(null)
   const [operationType, setOperationType] = useState<OperationType>(null)
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null)
@@ -68,6 +69,7 @@ export default function KnowledgeGraphScreen() {
   // Create / Edit form state
   const [formTitle, setFormTitle] = useState('')
   const [formSubject, setFormSubject] = useState('math')
+  const [formGrade, setFormGrade] = useState<number>(7)
   const [formDifficulty, setFormDifficulty] = useState(3)
 
   // Connect form state
@@ -112,8 +114,7 @@ export default function KnowledgeGraphScreen() {
     if (!activeChild) return null
     const data = await knowledgeService.getGraph(activeChild.id, {
       subject: filterSubject,
-      // 显示当前年级的知识点（grade为0也是有效值，需要特殊处理）
-      ...(activeChild.grade !== null && activeChild.grade !== undefined ? { grade: activeChild.grade } : {}),
+      grade: filterGrade,
     })
     setGraph(data)
 
@@ -127,7 +128,7 @@ export default function KnowledgeGraphScreen() {
     }
 
     return data
-  }, [activeChild?.id, activeChild?.grade, filterSubject, selectedNode])
+  }, [activeChild?.id, activeChild?.grade, filterSubject, filterGrade, selectedNode])
 
   // Compute visible nodes based on focus mode
   const visibleGraph = useMemo(() => {
@@ -230,12 +231,20 @@ export default function KnowledgeGraphScreen() {
     }
   }
 
-  // Long press → highlight node + connected, NO info panel
+  // Long press → edit parent nodes (with children), otherwise highlight
   const handleNodeLongPress = (nodeId: string) => {
-    if (focusedId === nodeId) {
-      setFocusedId(null)
+    const node = graph.nodes.find((n) => n.id === nodeId)
+    if (node && node.children_count > 0) {
+      // Long press parent node → open edit
+      setSelectedNode(node)
+      openEdit()
     } else {
-      setFocusedId(nodeId)
+      // Long press leaf node → highlight
+      if (focusedId === nodeId) {
+        setFocusedId(null)
+      } else {
+        setFocusedId(nodeId)
+      }
     }
   }
 
@@ -288,6 +297,7 @@ export default function KnowledgeGraphScreen() {
     setOperationType('create')
     setFormTitle('')
     setFormSubject('math')
+    setFormGrade(filterGrade || activeChild?.grade || 7)
     setFormDifficulty(3)
     setFormFormulas([])
     // Default parent: if a node is selected, use it as parent; otherwise null (top-level)
@@ -334,6 +344,7 @@ export default function KnowledgeGraphScreen() {
     setOperationType('edit')
     setFormTitle(selectedNode.label)
     setFormSubject(selectedNode.subject)
+    setFormGrade(selectedNode.grade)
     setFormDifficulty(selectedNode.difficulty)
     setFormContent(selectedNode.content || '')
     setFormFormulas(selectedNode.formulas || [])
@@ -348,13 +359,14 @@ export default function KnowledgeGraphScreen() {
           title: formTitle.trim(),
           difficulty: formDifficulty,
           subject: formSubject,
+          grade: formGrade,
           content: formContent.trim() || undefined,
           formulas: formFormulas.filter(f => f.trim()),
         })
       } else {
         await knowledgeService.createPoint({
           subject: formSubject,
-          grade: activeChild.grade || 7,
+          grade: formGrade,
           title: formTitle.trim(),
           difficulty: formDifficulty,
           parent_id: formParentId ?? undefined, // null means top-level
@@ -994,7 +1006,7 @@ export default function KnowledgeGraphScreen() {
         )}
       </View>
 
-      {/* Subject filter chips + export */}
+      {/* Subject filter chips + grade selector + export */}
       <View style={styles.filterBar}>
         <View style={styles.filterChips}>
           <Chip selected={!filterSubject} onPress={() => setFilterSubject(undefined)} compact style={styles.chip}>
@@ -1011,6 +1023,32 @@ export default function KnowledgeGraphScreen() {
               {label}
             </Chip>
           ))}
+          {/* Grade selector */}
+          <TouchableOpacity
+            style={styles.gradeSelector}
+            onPress={() => {
+              Alert.alert(
+                '选择年级',
+                '',
+                [
+                  { text: '全部年级', onPress: () => setFilterGrade(undefined) },
+                  ...Object.entries(GRADE_LABELS).map(([grade, label]) => ({
+                    text: label,
+                    onPress: () => setFilterGrade(Number(grade)),
+                  })),
+                ],
+                { cancelable: true }
+              )
+            }}
+          >
+            <Chip
+              compact
+              style={styles.chip}
+              icon="school"
+            >
+              {filterGrade !== undefined ? GRADE_LABELS[filterGrade] : '年级'}
+            </Chip>
+          </TouchableOpacity>
         </View>
         <IconButton
           icon="download"
@@ -1240,6 +1278,17 @@ export default function KnowledgeGraphScreen() {
                   </Chip>
                 ))}
               </View>
+
+              {/* Grade selector */}
+              <View style={styles.formRow}>
+                <Text style={styles.infoText}>年级: </Text>
+                {[7, 8, 9, 10, 11, 12].map((g) => (
+                  <Chip key={g} selected={formGrade === g} onPress={() => setFormGrade(g)} compact style={styles.chip}>
+                    {GRADE_LABELS[g]}
+                  </Chip>
+                ))}
+              </View>
+
               <View style={styles.formRow}>
                 <Text style={styles.infoText}>难度: </Text>
                 {[1, 2, 3, 4, 5].map((d) => (
@@ -1773,6 +1822,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: spacing.sm,
     padding: spacing.md,
+  },
+  gradeSelector: {
+    marginLeft: spacing.xs,
   },
   chip: { marginBottom: 2 },
   infoPanel: {
