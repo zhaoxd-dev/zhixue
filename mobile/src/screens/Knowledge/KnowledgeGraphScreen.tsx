@@ -46,8 +46,8 @@ export default function KnowledgeGraphScreen() {
   const navigation = useNavigation<any>()
   const activeChild = useChildStore((s) => s.activeChild)
   const [graph, setGraph] = useState<KnowledgeGraph>({ nodes: [], edges: [] })
-  const [filterSubject, setFilterSubject] = useState<string | undefined>()
-  const [filterGrade, setFilterGrade] = useState<number | undefined>()
+  const [filterSubject, setFilterSubject] = useState<string | undefined>('math')
+  const [filterGrade, setFilterGrade] = useState<number | undefined>(activeChild?.grade)
   const [focusedId, setFocusedId] = useState<string | null>(null)
   const [operationType, setOperationType] = useState<OperationType>(null)
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null)
@@ -123,15 +123,17 @@ export default function KnowledgeGraphScreen() {
 
     // 如果当前有选中的节点，更新 selectedNode 为新的节点对象
     // 这样 info panel 和徽章都会自动刷新
-    if (selectedNode) {
-      const updatedNode = data.nodes.find(n => n.id === selectedNode.id)
-      if (updatedNode) {
-        setSelectedNode(updatedNode)
+    // 注意：这里使用函数式更新，避免依赖 selectedNode
+    setSelectedNode(prevNode => {
+      if (prevNode) {
+        const updatedNode = data.nodes.find(n => n.id === prevNode.id)
+        return updatedNode || prevNode
       }
-    }
+      return prevNode
+    })
 
     return data
-  }, [activeChild?.id, activeChild?.grade, filterSubject, filterGrade, selectedNode])
+  }, [activeChild?.id, activeChild?.grade, filterSubject, filterGrade])
 
   // Compute visible nodes based on focus mode
   const visibleGraph = useMemo(() => {
@@ -190,6 +192,13 @@ export default function KnowledgeGraphScreen() {
 
   useFocusEffect(useCallback(() => { loadGraph() }, [loadGraph]))
 
+  // Update default grade when activeChild changes
+  useEffect(() => {
+    if (activeChild?.grade && filterGrade === undefined) {
+      setFilterGrade(activeChild.grade)
+    }
+  }, [activeChild?.id, activeChild?.grade])
+
   // Handle focusKpId route param
   useEffect(() => {
     const focusKpId = route.params?.focusKpId
@@ -216,15 +225,15 @@ export default function KnowledgeGraphScreen() {
     }
   }, [activeChild?.id])
 
-  // Tap → show info panel; if in root mode and node has children, enter focus mode
+  // Tap → show info panel; if node has children, enter focus mode
   const handleNodePress = (nodeId: string) => {
     const node = graph.nodes.find((n) => n.id === nodeId) || null
 
-    if (focusMode === 'root' && node && node.children_count > 0) {
-      // In root mode, clicking a parent node enters focus mode
+    if (node && node.children_count > 0) {
+      // Clicking a parent node (with children) enters focus mode
       enterFocusMode(nodeId)
     } else {
-      // Otherwise just show info panel
+      // Leaf node - just show info panel
       setFocusedId(null)
       if (selectedNode?.id === nodeId) {
         setSelectedNode(null)
@@ -866,29 +875,47 @@ export default function KnowledgeGraphScreen() {
     }
 
     try {
-      // 扁平化所有节点，收集选中的项
-      const flattenItems = (items: RecognizedPoint[], startIndex: number = 0): { index: number; item: RecognizedPoint }[] => {
-        const result: { index: number; item: RecognizedPoint }[] = []
+      // 递归构建选中项的层级结构
+      const buildHierarchy = (items: RecognizedPoint[], startIndex: number = 0): { index: number; item: RecognizedPoint; children: any[] }[] => {
+        const result: { index: number; item: RecognizedPoint; children: any[] }[] = []
         let currentIndex = startIndex
         for (const item of items) {
-          result.push({ index: currentIndex, item })
+          const isSelected = recognizedChildrenSelected.has(currentIndex)
+          const children: any[] = []
+
+          // 递归处理子节点
           if (item.children && item.children.length > 0) {
-            const childResults = flattenItems(item.children, currentIndex + 1)
-            result.push(...childResults)
+            const childResults = buildHierarchy(item.children, currentIndex + 1)
+            // 只包含被选中的子节点
+            children.push(...childResults.filter(c => recognizedChildrenSelected.has(c.index) || c.children.length > 0))
           }
+
+          // 如果当前节点被选中，或者它有被选中的子节点，则包含它
+          if (isSelected || children.length > 0) {
+            result.push({ index: currentIndex, item, children })
+          }
+
           currentIndex += 1 + (item.children?.length || 0)
         }
         return result
       }
 
-      const allItems = flattenItems(recognizedChildren)
-      const selectedItems = allItems.filter(({ index }) => recognizedChildrenSelected.has(index))
+      // 构建顶层选中项的层级结构
+      const hierarchy = buildHierarchy(recognizedChildren)
 
-      // 构建扁平化的创建数据
-      const selectedChildren = selectedItems.map(({ index, item }) => ({
-        title: recognizedChildrenEdited[index] || item.title,
-        formulas: item.formulas || [],
-      }))
+      // 只保留被选中的顶层节点（或者包含被选中子节点的节点）
+      const selectedHierarchy = hierarchy.filter(h => recognizedChildrenSelected.has(h.index) || h.children.length > 0)
+
+      // 转换为 API 需要的格式，保持层级
+      const buildApiData = (nodes: typeof selectedHierarchy): any[] => {
+        return nodes.map(({ index, item, children }) => ({
+          title: recognizedChildrenEdited[index] || item.title,
+          formulas: item.formulas || [],
+          children: children.length > 0 ? buildApiData(children) : undefined,
+        }))
+      }
+
+      const selectedChildren = buildApiData(selectedHierarchy)
 
       await knowledgeService.batchCreateChildren(
         Number(recognizeChildrenParent.id),
@@ -1065,110 +1092,112 @@ export default function KnowledgeGraphScreen() {
       {/* Selected node info panel */}
       {nodeInfo && (
         <Card style={styles.infoPanel}>
-          <Card.Content>
-            <View style={styles.infoPanelHeader}>
-              <Text variant="titleMedium" style={{ flex: 1 }}>{nodeInfo.node.label}</Text>
-              <IconButton icon="close" size={18} onPress={() => { setFocusedId(null); setSelectedNode(null) }} />
-            </View>
-            <View style={styles.infoRow}>
-              <Chip compact>{SUBJECTS[nodeInfo.node.subject] || nodeInfo.node.subject}</Chip>
-              <Text style={styles.infoText}>难度 {nodeInfo.node.difficulty}/5</Text>
-              <Text style={styles.infoText}>连接 {nodeInfo.connections.length}</Text>
-              {nodeInfo.node.error_count > 0 && (
-                <TouchableOpacity onPress={() => loadNodeErrors(Number(nodeInfo.node.id))}>
-                  <Chip compact textStyle={{ color: '#f59e0b' }} icon="book-alert">错题 {nodeInfo.node.error_count}</Chip>
-                </TouchableOpacity>
-              )}
-            </View>
-            {nodeInfo.node.content && (
-              <View style={styles.contentRow}>
-                <Text style={styles.contentLabel}>感悟</Text>
-                <Text style={styles.contentText}>{nodeInfo.node.content}</Text>
+          <ScrollView style={{ maxHeight: 320 }} keyboardShouldPersistTaps="handled">
+            <Card.Content>
+              <View style={styles.infoPanelHeader}>
+                <Text variant="titleMedium" style={{ flex: 1 }}>{nodeInfo.node.label}</Text>
+                <IconButton icon="close" size={18} onPress={() => { setFocusedId(null); setSelectedNode(null) }} />
               </View>
-            )}
-            {/* Formulas display */}
-            {nodeInfo.node.formulas && nodeInfo.node.formulas.length > 0 && (
-              <View style={styles.formulasDisplay}>
-                <Text style={styles.formulasDisplayLabel}>相关公式</Text>
-                {nodeInfo.node.formulas.map((formula, idx) => (
-                  <Text key={idx} style={styles.formulaDisplayText}>{formula}</Text>
-                ))}
-              </View>
-            )}
-            <View style={styles.masteryRow}>
-              <Text style={styles.infoText}>掌握度</Text>
-              <ProgressBar
-                progress={nodeInfo.node.mastery_level / 5}
-                color={nodeInfo.node.mastery_level >= 4 ? colors.success : colors.primary}
-                style={styles.masteryBar}
-              />
-              <Text style={styles.infoText}>{nodeInfo.node.mastery_level}/5</Text>
-            </View>
-
-            {/* Children nodes list */}
-            {nodeInfo.children.length > 0 && (
-              <View style={styles.childrenSection}>
-                <Text style={styles.sectionLabel}>子知识点 ({nodeInfo.children.length})</Text>
-                {nodeInfo.children.map((child) => (
-                  <TouchableOpacity
-                    key={child.id}
-                    style={styles.childItem}
-                    onPress={() => {
-                      setSelectedNode(child)
-                      setFocusedId(child.id)
-                    }}
-                  >
-                    <View style={styles.childRow}>
-                      <View style={[styles.childDot, { backgroundColor: SUBJECT_COLORS[child.subject] || colors.primary }]} />
-                      <Text style={styles.childText}>{child.label}</Text>
-                      <Chip compact style={styles.childChip}>{SUBJECTS[child.subject] || child.subject}</Chip>
-                    </View>
+              <View style={styles.infoRow}>
+                <Chip compact>{SUBJECTS[nodeInfo.node.subject] || nodeInfo.node.subject}</Chip>
+                <Text style={styles.infoText}>难度 {nodeInfo.node.difficulty}/5</Text>
+                <Text style={styles.infoText}>连接 {nodeInfo.connections.length}</Text>
+                {nodeInfo.node.error_count > 0 && (
+                  <TouchableOpacity onPress={() => loadNodeErrors(Number(nodeInfo.node.id))}>
+                    <Chip compact textStyle={{ color: '#f59e0b' }} icon="book-alert">错题 {nodeInfo.node.error_count}</Chip>
                   </TouchableOpacity>
-                ))}
+                )}
               </View>
-            )}
+              {nodeInfo.node.content && (
+                <View style={styles.contentRow}>
+                  <Text style={styles.contentLabel}>感悟</Text>
+                  <Text style={styles.contentText}>{nodeInfo.node.content}</Text>
+                </View>
+              )}
+              {/* Formulas display */}
+              {nodeInfo.node.formulas && nodeInfo.node.formulas.length > 0 && (
+                <View style={styles.formulasDisplay}>
+                  <Text style={styles.formulasDisplayLabel}>相关公式</Text>
+                  {nodeInfo.node.formulas.map((formula, idx) => (
+                    <Text key={idx} style={styles.formulaDisplayText}>{formula}</Text>
+                  ))}
+                </View>
+              )}
+              <View style={styles.masteryRow}>
+                <Text style={styles.infoText}>掌握度</Text>
+                <ProgressBar
+                  progress={nodeInfo.node.mastery_level / 5}
+                  color={nodeInfo.node.mastery_level >= 4 ? colors.success : colors.primary}
+                  style={styles.masteryBar}
+                />
+                <Text style={styles.infoText}>{nodeInfo.node.mastery_level}/5</Text>
+              </View>
 
-            {/* Connection descriptions & errors */}
-            {nodeInfo.connections.length > 0 && (
-              <View style={styles.connectionSection}>
-                {nodeInfo.connections.map((edge) => {
-                  const otherId = edge.source === selectedNode?.id ? edge.target : edge.source
-                  const otherNode = graph.nodes.find((n) => n.id === otherId)
-                  const relLabel = { prerequisite: '前置', extension: '拓展', parallel: '平行', parent_child: '父子' }[edge.relation_type] || edge.relation_type
-                  return (
-                    <View key={edge.id} style={styles.connectionItem}>
-                      <View style={styles.connectionRow}>
-                        <Text style={styles.connectionText}>
-                          {relLabel} → {otherNode?.label || otherId}
-                        </Text>
-                        <TouchableOpacity
-                          onPress={() => handleDisconnect(edge.id)}
-                          style={styles.disconnectButton}
-                        >
-                          <Text style={styles.disconnectText}>断开</Text>
-                        </TouchableOpacity>
+              {/* Children nodes list */}
+              {nodeInfo.children.length > 0 && (
+                <View style={styles.childrenSection}>
+                  <Text style={styles.sectionLabel}>子知识点 ({nodeInfo.children.length})</Text>
+                  {nodeInfo.children.map((child) => (
+                    <TouchableOpacity
+                      key={child.id}
+                      style={styles.childItem}
+                      onPress={() => {
+                        setSelectedNode(child)
+                        setFocusedId(child.id)
+                      }}
+                    >
+                      <View style={styles.childRow}>
+                        <View style={[styles.childDot, { backgroundColor: SUBJECT_COLORS[child.subject] || colors.primary }]} />
+                        <Text style={styles.childText}>{child.label}</Text>
+                        <Chip compact style={styles.childChip}>{SUBJECTS[child.subject] || child.subject}</Chip>
                       </View>
-                      {edge.description && (
-                        <Text style={styles.connectionDesc}>{edge.description}</Text>
-                      )}
-                      {edge.linked_error_book_ids && edge.linked_error_book_ids.length > 0 && (
-                        <Text style={styles.connectionError}>关联错题 #{edge.linked_error_book_ids.join(', #')}</Text>
-                      )}
-                    </View>
-                  )
-                })}
-              </View>
-            )}
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
 
-            {/* Actions */}
-            <View style={styles.infoActions}>
-              <Button compact mode="text" icon="pencil" onPress={openEdit}>编辑</Button>
-              <Button compact mode="text" icon="plus" onPress={openCreate}>子节点</Button>
-              <Button compact mode="text" icon="camera" onPress={() => openRecognizeChildren(selectedNode)}>识别</Button>
-              <Button compact mode="text" icon="link" onPress={openConnect}>连接</Button>
-              <Button compact mode="text" icon="delete" textColor={colors.danger} onPress={handleDelete}>删除</Button>
-            </View>
-          </Card.Content>
+              {/* Connection descriptions & errors */}
+              {nodeInfo.connections.length > 0 && (
+                <View style={styles.connectionSection}>
+                  {nodeInfo.connections.map((edge) => {
+                    const otherId = edge.source === selectedNode?.id ? edge.target : edge.source
+                    const otherNode = graph.nodes.find((n) => n.id === otherId)
+                    const relLabel = { prerequisite: '前置', extension: '拓展', parallel: '平行', parent_child: '父子' }[edge.relation_type] || edge.relation_type
+                    return (
+                      <View key={edge.id} style={styles.connectionItem}>
+                        <View style={styles.connectionRow}>
+                          <Text style={styles.connectionText}>
+                            {relLabel} → {otherNode?.label || otherId}
+                          </Text>
+                          <TouchableOpacity
+                            onPress={() => handleDisconnect(edge.id)}
+                            style={styles.disconnectButton}
+                          >
+                            <Text style={styles.disconnectText}>断开</Text>
+                          </TouchableOpacity>
+                        </View>
+                        {edge.description && (
+                          <Text style={styles.connectionDesc}>{edge.description}</Text>
+                        )}
+                        {edge.linked_error_book_ids && edge.linked_error_book_ids.length > 0 && (
+                          <Text style={styles.connectionError}>关联错题 #{edge.linked_error_book_ids.join(', #')}</Text>
+                        )}
+                      </View>
+                    )
+                  })}
+                </View>
+              )}
+
+              {/* Actions */}
+              <View style={styles.infoActions}>
+                <Button compact mode="text" icon="pencil" onPress={openEdit}>编辑</Button>
+                <Button compact mode="text" icon="plus" onPress={openCreate}>子节点</Button>
+                <Button compact mode="text" icon="camera" onPress={() => openRecognizeChildren(selectedNode)}>识别</Button>
+                <Button compact mode="text" icon="link" onPress={openConnect}>连接</Button>
+                <Button compact mode="text" icon="delete" textColor={colors.danger} onPress={handleDelete}>删除</Button>
+              </View>
+            </Card.Content>
+          </ScrollView>
         </Card>
       )}
 
