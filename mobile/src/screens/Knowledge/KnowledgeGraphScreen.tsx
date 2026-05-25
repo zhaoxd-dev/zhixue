@@ -1042,7 +1042,11 @@ export default function KnowledgeGraphScreen() {
           <Chip selected={!filterSubject} onPress={() => setFilterSubject(undefined)} compact style={styles.chip}>
             全部
           </Chip>
-          {Object.entries(SUBJECTS).slice(0, 5).map(([key, label]) => (
+          {/* 显示孩子配置的关心科目，如果没有配置则显示默认科目 */}
+          {(activeChild?.subjects && activeChild.subjects.length > 0
+            ? activeChild.subjects
+            : ['math', 'chinese', 'english', 'physics', 'chemistry']
+          ).map((key) => (
             <Chip
               key={key}
               selected={filterSubject === key}
@@ -1050,7 +1054,7 @@ export default function KnowledgeGraphScreen() {
               compact
               style={styles.chip}
             >
-              {label}
+              {SUBJECTS[key] || key}
             </Chip>
           ))}
           {/* Grade selector */}
