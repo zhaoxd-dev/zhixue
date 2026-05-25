@@ -231,8 +231,10 @@ class DBManager:
 
             return roots
 
-    async def clear_subject(self, subject: str):
+    async def clear_subject(self, subject: str | None = None):
         """清除指定科目的所有知识点和相关数据
+
+        如果 subject 为 None，则清除所有科目的数据
 
         会删除：
         1. 该科目的所有知识点（包括子知识点）
@@ -241,10 +243,14 @@ class DBManager:
         4. 相关的错题关联
         """
         async with AsyncSessionLocal() as session:
-            # 1. 获取该科目的所有知识点ID
-            result = await session.execute(
-                select(KnowledgePoint.id).where(KnowledgePoint.subject == subject)
-            )
+            # 1. 获取要删除的知识点ID
+            if subject:
+                result = await session.execute(
+                    select(KnowledgePoint.id).where(KnowledgePoint.subject == subject)
+                )
+            else:
+                # 清除所有科目
+                result = await session.execute(select(KnowledgePoint.id))
             point_ids = [r[0] for r in result.all()]
 
             if not point_ids:
@@ -270,17 +276,26 @@ class DBManager:
 
             # 5. 删除知识点（先删除子节点，再删除父节点）
             # 由于有外键约束，需要先删除子节点
-            await session.execute(
-                delete(KnowledgePoint).where(
-                    (KnowledgePoint.subject == subject) &
-                    (KnowledgePoint.parent_id.is_not(None))
+            if subject:
+                await session.execute(
+                    delete(KnowledgePoint).where(
+                        (KnowledgePoint.subject == subject) &
+                        (KnowledgePoint.parent_id.is_not(None))
+                    )
                 )
-            )
-
-            # 6. 删除顶层知识点
-            await session.execute(
-                delete(KnowledgePoint).where(KnowledgePoint.subject == subject)
-            )
+                # 6. 删除顶层知识点
+                await session.execute(
+                    delete(KnowledgePoint).where(KnowledgePoint.subject == subject)
+                )
+            else:
+                # 清除所有科目：先删除所有有父节点的（子节点）
+                await session.execute(
+                    delete(KnowledgePoint).where(
+                        KnowledgePoint.parent_id.is_not(None)
+                    )
+                )
+                # 再删除所有顶层节点
+                await session.execute(delete(KnowledgePoint))
 
             await session.commit()
             return len(point_ids)
@@ -308,14 +323,15 @@ async def main():
   circular                 查找循环关系
   clean                    清理无效关系
   export [subject]         导出知识树（可指定学科）
-  clear-subject <subject>  清除指定科目的所有数据
+  clear-subject [subject]  清除指定科目的所有数据（不提供参数则清除全部）
   sql "<SQL语句>"          执行自定义SQL
 
 示例:
   python db_manager.py stats
   python db_manager.py deep 3
   python db_manager.py export math
-  python db_manager.py clear-subject math
+  python db_manager.py clear-subject math    # 清除数学科目
+  python db_manager.py clear-subject          # 清除所有科目
   python db_manager.py sql "SELECT * FROM knowledge_points WHERE subject='math'"
 """)
         return
@@ -340,7 +356,7 @@ async def main():
   circular                 查找循环关系
   clean                    清理无效关系
   export [subject]         导出知识树（可指定学科）
-  clear-subject <subject>  清除指定科目的所有数据
+  clear-subject [subject]  清除指定科目的所有数据（不提供参数则清除全部）
   sql "<SQL语句>"          执行自定义SQL
   help                     显示此帮助信息
 
@@ -348,7 +364,8 @@ async def main():
   python db_manager.py stats
   python db_manager.py deep 3
   python db_manager.py export math
-  python db_manager.py clear-subject math
+  python db_manager.py clear-subject math    # 清除数学科目
+  python db_manager.py clear-subject          # 清除所有科目
   python db_manager.py sql "SELECT * FROM knowledge_points WHERE subject='math'"
 """)
 
@@ -387,12 +404,13 @@ async def main():
             print(f"知识树已导出到: {output_file}")
 
         elif cmd == 'clear-subject':
-            if len(sys.argv) < 3:
-                print("请提供科目名称，例如: python db_manager.py clear-subject math")
-                return
-            subject = sys.argv[2]
-            count = await db.clear_subject(subject)
-            print(f"已清除科目 '{subject}' 的 {count} 个知识点")
+            subject = sys.argv[2] if len(sys.argv) > 2 else None
+            if subject:
+                count = await db.clear_subject(subject)
+                print(f"已清除科目 '{subject}' 的 {count} 个知识点")
+            else:
+                count = await db.clear_subject()
+                print(f"已清除所有科目的 {count} 个知识点")
 
         elif cmd == 'sql':
             if len(sys.argv) < 3:
