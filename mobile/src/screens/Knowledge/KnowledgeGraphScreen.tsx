@@ -107,6 +107,9 @@ export default function KnowledgeGraphScreen() {
   const [errorEntries, setErrorEntries] = useState<ErrorBookItem[]>([])
   const [errorPickerVisible, setErrorPickerVisible] = useState(false)
 
+  // Grade picker state
+  const [gradePickerVisible, setGradePickerVisible] = useState(false)
+
   // Export busy state
   const [exportBusy, setExportBusy] = useState(false)
 
@@ -1026,20 +1029,7 @@ export default function KnowledgeGraphScreen() {
           {/* Grade selector */}
           <TouchableOpacity
             style={styles.gradeSelector}
-            onPress={() => {
-              Alert.alert(
-                '选择年级',
-                '',
-                [
-                  { text: '全部年级', onPress: () => setFilterGrade(undefined) },
-                  ...Object.entries(GRADE_LABELS).map(([grade, label]) => ({
-                    text: label,
-                    onPress: () => setFilterGrade(Number(grade)),
-                  })),
-                ],
-                { cancelable: true }
-              )
-            }}
+            onPress={() => setGradePickerVisible(true)}
           >
             <Chip
               compact
@@ -1729,6 +1719,89 @@ export default function KnowledgeGraphScreen() {
           </ScrollView>
           <View style={styles.modalActions}>
             <Button onPress={() => setShowParentPicker(false)}>取消</Button>
+          </View>
+        </Modal>
+      </Portal>
+
+      {/* ============ Grade Picker Modal ============ */}
+      <Portal>
+        <Modal
+          visible={gradePickerVisible}
+          onDismiss={() => setGradePickerVisible(false)}
+          contentContainerStyle={styles.modal}
+        >
+          <Text variant="titleMedium" style={styles.modalTitle}>选择年级</Text>
+          <ScrollView style={{ maxHeight: 400 }}>
+            {/* 全部年级选项 */}
+            <TouchableOpacity
+              style={styles.parentListItem}
+              onPress={() => {
+                setFilterGrade(undefined)
+                setGradePickerVisible(false)
+              }}
+            >
+              <View style={[styles.radioButton, filterGrade === undefined && styles.radioButtonActive]}>
+                {filterGrade === undefined && <View style={styles.radioButtonInner} />}
+              </View>
+              <Text style={styles.parentListItemText}>全部年级</Text>
+            </TouchableOpacity>
+
+            {/* 小学 */}
+            <Text style={styles.parentSectionHeader}>小学</Text>
+            {[1, 2, 3, 4, 5, 6].map((g) => (
+              <TouchableOpacity
+                key={g}
+                style={styles.parentListItem}
+                onPress={() => {
+                  setFilterGrade(g)
+                  setGradePickerVisible(false)
+                }}
+              >
+                <View style={[styles.radioButton, filterGrade === g && styles.radioButtonActive]}>
+                  {filterGrade === g && <View style={styles.radioButtonInner} />}
+                </View>
+                <Text style={styles.parentListItemText}>{GRADE_LABELS[g]}</Text>
+              </TouchableOpacity>
+            ))}
+
+            {/* 初中 */}
+            <Text style={styles.parentSectionHeader}>初中</Text>
+            {[7, 8, 9].map((g) => (
+              <TouchableOpacity
+                key={g}
+                style={styles.parentListItem}
+                onPress={() => {
+                  setFilterGrade(g)
+                  setGradePickerVisible(false)
+                }}
+              >
+                <View style={[styles.radioButton, filterGrade === g && styles.radioButtonActive]}>
+                  {filterGrade === g && <View style={styles.radioButtonInner} />}
+                </View>
+                <Text style={styles.parentListItemText}>{GRADE_LABELS[g]}</Text>
+              </TouchableOpacity>
+            ))}
+
+            {/* 高中 */}
+            <Text style={styles.parentSectionHeader}>高中</Text>
+            {[10, 11, 12].map((g) => (
+              <TouchableOpacity
+                key={g}
+                style={styles.parentListItem}
+                onPress={() => {
+                  setFilterGrade(g)
+                  setGradePickerVisible(false)
+                }}
+              >
+                <View style={[styles.radioButton, filterGrade === g && styles.radioButtonActive]}>
+                  {filterGrade === g && <View style={styles.radioButtonInner} />}
+                </View>
+                <Text style={styles.parentListItemText}>{GRADE_LABELS[g]}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <View style={styles.modalActions}>
+            <Button onPress={() => setGradePickerVisible(false)}>取消</Button>
           </View>
         </Modal>
       </Portal>
