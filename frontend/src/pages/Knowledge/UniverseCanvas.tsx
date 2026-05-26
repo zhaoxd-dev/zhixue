@@ -919,13 +919,6 @@ export default function UniverseCanvas({
       const cam = cameraRef.current;
       const { w, h } = sizeRef.current;
 
-      //
-      if (screen.x - finalR * 3 < -50 || screen.x + finalR * 3 > w + 50) return;
-      if (screen.y - finalR * 3 < -50 || screen.y + finalR * 3 > h + 50) return;
-
-      ctx.save();
-      ctx.globalAlpha = opacity;
-
       // Determine node type based on filter criteria
       const nodeType = getNodeType(node, currentSubject, currentGrade);
       const nodeStyle = getNodeStyle(node, nodeType, isExternalNode(node));
@@ -933,6 +926,13 @@ export default function UniverseCanvas({
       // Apply node-specific styling
       const finalRadius = nodeStyle.radius;
       const finalR = finalRadius * cam.zoom;
+
+      //
+      if (screen.x - finalR * 3 < -50 || screen.x + finalR * 3 > w + 50) return;
+      if (screen.y - finalR * 3 < -50 || screen.y + finalR * 3 > h + 50) return;
+
+      ctx.save();
+      ctx.globalAlpha = opacity;
 
       // Glow effect
       const glowRadius = finalR * (isSelected ? 3.5 : isConnected ? 2.8 : 2.2);
