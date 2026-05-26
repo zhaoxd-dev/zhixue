@@ -1088,6 +1088,8 @@ export default function KnowledgeGraphScreen() {
         focusedNodeId={focusedId}
         focusNodeId={focusNodeId}
         visibleDepth={visibleDepth}
+        filterGrade={filterGrade}
+        filterSubject={filterSubject}
         onNodePress={handleNodePress}
         onNodeLongPress={handleNodeLongPress}
         onCanvasPress={handleCanvasPress}

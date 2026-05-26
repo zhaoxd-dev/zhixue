@@ -45,6 +45,8 @@ interface ForceGraphProps {
   focusedNodeId?: string | null
   focusNodeId?: string | null
   visibleDepth?: number
+  filterGrade?: number
+  filterSubject?: string
   onNodePress?: (nodeId: string) => void
   onNodeLongPress?: (nodeId: string) => void
   onCanvasPress?: () => void
@@ -86,7 +88,7 @@ const STARS = Array.from({ length: 150 }, (_, i) => ({
 
 const AnimatedG = Animated.createAnimatedComponent(G)
 
-export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, visibleDepth = 2, onNodePress, onNodeLongPress, onCanvasPress }: ForceGraphProps) {
+export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, visibleDepth = 2, filterGrade, filterSubject, onNodePress, onNodeLongPress, onCanvasPress }: ForceGraphProps) {
   const [dimensions, setDimensions] = useState({ width: Dimensions.get('window').width, height: 400 })
   const [simNodes, setSimNodes] = useState<SimNode[]>([])
   const [simLinks, setSimLinks] = useState<SimLink[]>([])
@@ -530,15 +532,52 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, v
                 const isChild = node.parent_id !== null
                 const isParent = node.children_count > 0
 
-                // Determine dash pattern based on depth from focus
-                let strokeDasharray: string | undefined
-                if (focusNodeId) {
-                  if (depthFromFocus >= 2) {
-                    strokeDasharray = '3,2'
-                  }
-                } else if (isChild && !isParent) {
-                  strokeDasharray = '4,2'
+                // Determine node category based on filter
+                const isMatchingGrade = filterGrade === undefined || node.grade === filterGrade
+                const isMatchingSubject = filterSubject === undefined || node.subject === filterSubject
+                const isCrossGrade = filterGrade !== undefined && node.grade !== filterGrade
+                const isCrossSubject = filterSubject !== undefined && node.subject !== filterSubject
+
+                // Node type classification
+                let nodeType: 'parent' | 'child' | 'cross' = 'child'
+                if (isCrossGrade || isCrossSubject) {
+                  nodeType = 'cross'
+                } else if (isParent) {
+                  nodeType = 'parent'
                 }
+
+                // Visual styling based on node type
+                let nodeRadius = node.radius
+                let nodeOpacity = opacity
+                let borderStyle: 'solid' | 'dashed' | 'dotted' = 'solid'
+                let glowIntensity = 0
+
+                if (nodeType === 'parent') {
+                  // Parent nodes: larger, solid border
+                  nodeRadius = node.radius * 1.15
+                  borderStyle = 'solid'
+                  glowIntensity = 0.3
+                } else if (nodeType === 'child') {
+                  // Child nodes: normal size, slightly transparent
+                  nodeRadius = node.radius * 0.9
+                  borderStyle = 'dashed'
+                } else if (nodeType === 'cross') {
+                  // Cross-grade/subject nodes: smaller, dotted border, more transparent
+                  nodeRadius = node.radius * 0.75
+                  nodeOpacity = opacity * 0.7
+                  borderStyle = 'dotted'
+                }
+
+                // Convert border style to strokeDasharray
+                let strokeDasharray: string | undefined
+                if (borderStyle === 'dashed') {
+                  strokeDasharray = '4,2'
+                } else if (borderStyle === 'dotted') {
+                  strokeDasharray = '1,2'
+                }
+
+                // Cross-grade/subject indicator
+                const showCrossIndicator = isCrossGrade || isCrossSubject
 
                 // Glow effect for focus center
                 const showGlow = isFocusCenter
@@ -567,53 +606,77 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, v
                     <Circle
                       cx={node.x}
                       cy={node.y}
-                      r={node.radius + 3}
+                      r={nodeRadius + 3}
                       fill="none"
                       stroke={ringColor}
                       strokeWidth={2.5}
                       strokeOpacity={0.7}
-                      opacity={opacity}
+                      opacity={nodeOpacity}
                     />
                     {/* Main node circle */}
                     <Circle
                       cx={node.x}
                       cy={node.y}
-                      r={node.radius}
+                      r={nodeRadius}
                       fill={fillColor}
                       stroke={strokeColor}
                       strokeWidth={strokeWidth}
-                      opacity={opacity}
+                      opacity={nodeOpacity}
                       strokeDasharray={strokeDasharray}
                     />
+                    {/* Cross-grade/subject indicator - small diamond */}
+                    {showCrossIndicator && (
+                      <>
+                        <Circle
+                          cx={node.x! + nodeRadius - 3}
+                          cy={node.y! - nodeRadius + 3}
+                          r={4}
+                          fill="#ef4444"
+                          opacity={nodeOpacity}
+                        />
+                        <SvgText
+                          x={node.x! + nodeRadius - 3}
+                          y={node.y! - nodeRadius + 4}
+                          fontSize={5}
+                          fill="#fff"
+                          textAnchor="middle"
+                          alignmentBaseline="central"
+                          fontWeight="700"
+                          opacity={nodeOpacity}
+                        >
+                          {isCrossSubject ? '跨' : '异'}
+                        </SvgText>
+                      </>
+                    )}
                     {/* Parent indicator - small dot at bottom */}
-                    {isParent && (
+                    {isParent && nodeType !== 'cross' && (
                       <Circle
                         cx={node.x}
-                        cy={node.y! + node.radius - 4}
+                        cy={node.y! + nodeRadius - 4}
                         r={3}
                         fill="#fff"
-                        opacity={opacity * 0.8}
+                        opacity={nodeOpacity * 0.8}
                       />
                     )}
                     {/* Child count badge for parent nodes */}
-                    {isParent && (
+                    {isParent && nodeType !== 'cross' && (
                       <>
                         <Circle
-                          cx={node.x! + node.radius - 2}
-                          cy={node.y! - node.radius + 2}
+                          cx={node.x! + nodeRadius - 2}
+                          cy={node.y! - nodeRadius + 2}
                           r={9}
                           fill="#f59e0b"
-                          opacity={opacity}
+                          opacity={nodeOpacity}
                         />
                         <SvgText
-                          x={node.x! + node.radius - 2}
-                          y={node.y! - node.radius + 4}
+                          x={node.x! + nodeRadius - 2}
+                          y={node.y! - nodeRadius + 4}
                           fontSize={8}
                           fill="#fff"
                           textAnchor="middle"
                           alignmentBaseline="central"
                           fontWeight="700"
-                          opacity={opacity}
+                          opacity={nodeOpacity}
                         >
                           {node.children_count > 9 ? '9+' : node.children_count}
                         </SvgText>
@@ -623,12 +686,12 @@ export default function ForceGraph({ nodes, edges, focusedNodeId, focusNodeId, v
                     <SvgText
                       x={node.x}
                       y={node.y! + 1}
-                      fontSize={node.radius > 24 ? 11 : node.radius > 20 ? 10 : 9}
+                      fontSize={nodeRadius > 24 ? 11 : nodeRadius > 20 ? 10 : 9}
                       fill="#fff"
                       textAnchor="middle"
                       alignmentBaseline="central"
-                      fontWeight={isParent ? "700" : "600"}
-                      opacity={opacity}
+                      fontWeight={isParent && nodeType !== 'cross' ? "700" : "600"}
+                      opacity={nodeOpacity}
                     >
                       {node.label.length > 4 ? node.label.slice(0, 4) + '…' : node.label}
                     </SvgText>
