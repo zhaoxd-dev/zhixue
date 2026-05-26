@@ -137,7 +137,7 @@ function getNodeStyle(
         borderStyle: 'dotted',
         borderWidth: 2,
         showIndicator: true,
-        indicatorText: node.subject !== currentSubject ? '跨' : '异',
+        indicatorText: '', // Will be set in drawNode based on current filter
       };
     default:
       return {
@@ -923,6 +923,13 @@ export default function UniverseCanvas({
       const nodeType = getNodeType(node, currentSubject, currentGrade);
       const nodeStyle = getNodeStyle(node, nodeType, isExternalNode(node));
 
+      // Calculate indicator text for cross nodes
+      let indicatorText = nodeStyle.indicatorText;
+      if (nodeType === 'cross') {
+        const isCrossSubject = currentSubject !== undefined && node.subject !== currentSubject;
+        indicatorText = isCrossSubject ? '跨' : '异';
+      }
+
       // Apply node-specific styling
       const finalRadius = nodeStyle.radius;
       const finalR = finalRadius * cam.zoom;
@@ -1093,7 +1100,7 @@ export default function UniverseCanvas({
         ctx.font = `bold ${indicatorR * 0.8}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(nodeStyle.indicatorText, indicatorScreen.x, indicatorScreen.y);
+        ctx.fillText(indicatorText, indicatorScreen.x, indicatorScreen.y);
       }
 
       // Child count badge for parent nodes
