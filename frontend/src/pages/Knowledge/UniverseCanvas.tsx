@@ -917,12 +917,11 @@ export default function UniverseCanvas({
     ) => {
       const screen = worldToScreen(node.x, node.y);
       const cam = cameraRef.current;
-      const r = node.radius * cam.zoom;
       const { w, h } = sizeRef.current;
 
       //
-      if (screen.x - r * 3 < -50 || screen.x + r * 3 > w + 50) return;
-      if (screen.y - r * 3 < -50 || screen.y + r * 3 > h + 50) return;
+      if (screen.x - finalR * 3 < -50 || screen.x + finalR * 3 > w + 50) return;
+      if (screen.y - finalR * 3 < -50 || screen.y + finalR * 3 > h + 50) return;
 
       ctx.save();
       ctx.globalAlpha = opacity;
@@ -990,7 +989,7 @@ export default function UniverseCanvas({
 
       //
       if (pulsePhase !== undefined) {
-        const pulseR = r + 10 + Math.sin(pulsePhase) * 4;
+        const pulseR = finalR + 10 + Math.sin(pulsePhase) * 4;
         ctx.globalAlpha = opacity * (0.4 + Math.sin(pulsePhase) * 0.2);
         ctx.strokeStyle = COLORS.selected;
         ctx.lineWidth = 1.5;
@@ -1006,7 +1005,7 @@ export default function UniverseCanvas({
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(screen.x, screen.y, r + 4, 0, Math.PI * 2);
+        ctx.arc(screen.x, screen.y, finalR + 4, 0, Math.PI * 2);
         ctx.stroke();
       }
 
@@ -1016,7 +1015,7 @@ export default function UniverseCanvas({
         ctx.strokeStyle = COLORS.hover;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(screen.x, screen.y, r + 3, 0, Math.PI * 2);
+        ctx.arc(screen.x, screen.y, finalR + 3, 0, Math.PI * 2);
         ctx.stroke();
       }
 
@@ -1028,7 +1027,7 @@ export default function UniverseCanvas({
         ctx.lineWidth = 2;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.arc(screen.x, screen.y, r + 6, 0, Math.PI * 2);
+        ctx.arc(screen.x, screen.y, finalR + 6, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -1044,9 +1043,9 @@ export default function UniverseCanvas({
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         const label = node.label.length > 14 ? node.label.slice(0, 14) + '...' : node.label;
-        ctx.fillText(label, screen.x, screen.y + r + 7);
+        ctx.fillText(label, screen.x, screen.y + finalR + 7);
 
-        let yOffset = screen.y + r + 7;
+        let yOffset = screen.y + finalR + 7;
 
         //
         if (!node.parent_id) {
