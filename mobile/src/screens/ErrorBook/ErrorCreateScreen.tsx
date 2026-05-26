@@ -245,6 +245,7 @@ export default function ErrorCreateScreen() {
               <ZoomableImage
                 uri={fullUrl(imageUrl) || imageUrl}
                 height={200}
+                autoRotate
               />
               <IconButton
                 icon="close"

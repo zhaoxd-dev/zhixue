@@ -22,6 +22,7 @@ import {
   ExclamationCircleOutlined,
   DragOutlined,
   DisconnectOutlined,
+  FilePdfOutlined,
 } from '@ant-design/icons';
 import { useChildStore } from '../../stores';
 import { knowledgeService } from '../../services';
@@ -419,6 +420,30 @@ export default function KnowledgePage() {
     }
   };
 
+  const handleExportPdf = async () => {
+    if (!activeChild) return;
+    try {
+      const blob = await knowledgeService.exportPdf(
+        activeChild.id,
+        subject || undefined,
+        grade || undefined
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      let filename = `knowledge_${activeChild.id}`;
+      if (subject) filename += `_${subject}`;
+      if (grade) filename += `_grade${grade}`;
+      filename += '.pdf';
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      message.success('PDF已导出');
+    } catch {
+      message.error('导出PDF失败');
+    }
+  };
+
   const handleNavigateToPoint = useCallback((pointId: string) => {
     setFocusedNodeId(pointId);
   }, []);
@@ -633,6 +658,13 @@ export default function KnowledgePage() {
             style={{ color: '#e0e0ff', borderColor: '#6366f1' }}
           >
             导出思维导图
+          </Button>
+          <Button
+            icon={<FilePdfOutlined />}
+            onClick={handleExportPdf}
+            style={{ color: '#e0e0ff', borderColor: '#6366f1' }}
+          >
+            导出PDF
           </Button>
         </Space>
       </div>

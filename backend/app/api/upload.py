@@ -7,7 +7,7 @@ import os
 import uuid
 import aiofiles
 from datetime import datetime
-from PIL import Image
+from PIL import Image, ImageOps
 
 router = APIRouter()
 
@@ -171,6 +171,7 @@ async def crop_image(
 
     try:
         img = Image.open(file_path)
+        img = ImageOps.exif_transpose(img)  # Apply EXIF rotation so pixel data matches visual orientation
         img.load()  # Force load pixel data, releases file handle on Windows
     except Exception as e:
         logger.error(f"[crop-image] Failed to open image: {e}")

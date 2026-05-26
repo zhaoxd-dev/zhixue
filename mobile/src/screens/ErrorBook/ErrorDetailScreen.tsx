@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useLayoutEffect } from 'react'
-import { ScrollView, View, StyleSheet, Image, Text, Alert, TouchableOpacity } from 'react-native'
-import { Card, Text as PaperText, Button, Chip, Divider, TextInput, Portal, Modal, IconButton } from 'react-native-paper'
+import { ScrollView, View, StyleSheet, Text, Alert, TouchableOpacity } from 'react-native'
+import { Card, Text as PaperText, Button, Chip, TextInput, Portal, Modal, IconButton } from 'react-native-paper'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { errorBookService } from '../../services/errorbook'
 import { knowledgeService } from '../../services/knowledge'
 import { fullUrl } from '../../services/api'
 import { colors, spacing, borderRadius } from '../../theme'
-import { MathText } from '../../components'
+import { MathText, ZoomableImage } from '../../components'
 import type { ErrorBookItem, KnowledgePoint } from '../../types'
 import { STATUS_LABELS, SUBJECTS } from '../../types'
 
@@ -123,7 +123,11 @@ export default function ErrorDetailScreen() {
         <Card.Title title="题目" />
         <Card.Content>
           {entry.problem_image_url && (
-            <Image source={{ uri: fullUrl(entry.problem_image_url) }} style={styles.image} resizeMode="contain" />
+            <ZoomableImage
+              uri={fullUrl(entry.problem_image_url) || entry.problem_image_url}
+              height={200}
+              autoRotate
+            />
           )}
           {entry.problem_content && renderMathText(entry.problem_content)}
         </Card.Content>
@@ -135,7 +139,11 @@ export default function ErrorDetailScreen() {
           <Card.Title title="我的解答" />
           <Card.Content>
             {entry.child_attempt_image_url && (
-              <Image source={{ uri: fullUrl(entry.child_attempt_image_url) }} style={styles.image} resizeMode="contain" />
+              <ZoomableImage
+                uri={fullUrl(entry.child_attempt_image_url) || entry.child_attempt_image_url}
+                height={200}
+                autoRotate
+              />
             )}
             {entry.child_attempt && renderMathText(entry.child_attempt)}
           </Card.Content>
@@ -297,7 +305,6 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, paddingBottom: 40 },
   headerRow: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.lg },
   card: { marginBottom: spacing.lg, backgroundColor: colors.surface },
-  image: { width: '100%', height: 200, borderRadius: borderRadius.md, marginBottom: spacing.md },
   bodyText: { fontSize: 14, lineHeight: 22, color: colors.textPrimary },
   tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   kpChip: { backgroundColor: '#e8e4fc' },

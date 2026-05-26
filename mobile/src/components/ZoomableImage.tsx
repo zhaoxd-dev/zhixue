@@ -1,9 +1,12 @@
-import React, { useRef, useCallback } from 'react'
-import { View, Image, StyleSheet, GestureResponderEvent } from 'react-native'
+import React, { useRef, useCallback, useState, useEffect } from 'react'
+import { View, Image, StyleSheet, GestureResponderEvent, Image as RNImage, LayoutChangeEvent, TouchableOpacity } from 'react-native'
+import { IconButton } from 'react-native-paper'
 
 interface Props {
   uri: string
   height?: number
+  /** Auto-rotate portrait images (height > width) to landscape for better readability */
+  autoRotate?: boolean
 }
 
 /**
@@ -13,9 +16,31 @@ interface Props {
  * - Double-tap to toggle between 1x and 2.5x
  * - Bounces back to fit when zoomed out below 1x
  * - Captures touch responder to prevent ScrollView scrolling while interacting
+ * - Optionally auto-rotate portrait images to landscape
+ * - Manual rotation button when autoRotate is active
  */
-export default function ZoomableImage({ uri, height = 200 }: Props) {
+export default function ZoomableImage({ uri, height = 200, autoRotate = false }: Props) {
   const innerRef = useRef<View>(null)
+  const [needsRotation, setNeedsRotation] = useState(false)
+  const [imgAspect, setImgAspect] = useState(1)
+  const [containerWidth, setContainerWidth] = useState(0)
+  // Manual rotation: 0, 90, 180, 270 degrees. When autoRotate detects portrait, starts at 90.
+  const [rotationDeg, setRotationDeg] = useState(0)
+
+  // Detect image dimensions and determine if rotation is needed
+  useEffect(() => {
+    if (!uri) return
+    RNImage.getSize(uri, (width, imgHeight) => {
+      setImgAspect(width / imgHeight)
+      if (autoRotate && imgHeight > width * 1.2) {
+        setNeedsRotation(true)
+        setRotationDeg(90)
+      } else {
+        setNeedsRotation(false)
+        setRotationDeg(0)
+      }
+    }, () => {})
+  }, [uri, autoRotate])
 
   const scale = useRef(1)
   const translateX = useRef(0)
@@ -122,7 +147,7 @@ export default function ZoomableImage({ uri, height = 200 }: Props) {
   // Responder: claim touch so ScrollView doesn't scroll
   const handleStartShouldSetResponder = useCallback(() => true, [])
 
-  const handleResponderTerminationRequest = useCallback(() => false, [])
+  const handleResponderTerminationRequest = useCallback((_e: GestureResponderEvent) => false, [])
 
   const handleResponderRelease = useCallback(() => {
     // Double-tap detection
@@ -150,8 +175,25 @@ export default function ZoomableImage({ uri, height = 200 }: Props) {
     resetTouchState()
   }, [applyTransform, resetTouchState])
 
+  const handleLayout = useCallback((e: LayoutChangeEvent) => {
+    setContainerWidth(e.nativeEvent.layout.width)
+  }, [])
+
+  const handleRotate = useCallback(() => {
+    setRotationDeg(prev => (prev + 90) % 360)
+  }, [])
+
+  // Compute container height based on rotation
+  // When rotated 90 or 270, portrait image becomes landscape and vice versa
+  const isSideways = rotationDeg === 90 || rotationDeg === 270
+  let containerHeight = height
+  if (isSideways && containerWidth > 0) {
+    const rotatedDisplayHeight = containerWidth * imgAspect
+    containerHeight = Math.min(Math.max(rotatedDisplayHeight, height * 0.6), 300)
+  }
+
   return (
-    <View style={[styles.container, { height }]}>
+    <View style={[styles.container, { height: containerHeight }]} onLayout={handleLayout}>
       <View
         style={styles.touchArea}
         onTouchStart={handleTouchStart}
@@ -168,11 +210,31 @@ export default function ZoomableImage({ uri, height = 200 }: Props) {
         >
           <Image
             source={{ uri }}
-            style={styles.image}
+            style={[
+              styles.image,
+              rotationDeg !== 0 && {
+                transform: [{ rotate: `${rotationDeg}deg` }],
+              },
+            ]}
             resizeMode="contain"
           />
         </View>
       </View>
+      {/* Rotation button — only shown when autoRotate is active and image is portrait */}
+      {needsRotation && (
+        <TouchableOpacity
+          style={styles.rotateButton}
+          onPress={handleRotate}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <IconButton
+            icon="rotate-right"
+            size={18}
+            iconColor="#fff"
+            style={styles.rotateIcon}
+          />
+        </TouchableOpacity>
+      )}
     </View>
   )
 }
@@ -189,9 +251,21 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   image: {
     width: '100%',
     height: '100%',
+  },
+  rotateButton: {
+    position: 'absolute',
+    bottom: 6,
+    right: 6,
+    borderRadius: 16,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+  },
+  rotateIcon: {
+    margin: 0,
   },
 })

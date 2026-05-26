@@ -98,6 +98,15 @@ export const knowledgeService = {
     return data
   },
 
+  async exportPdf(childId: number, subject?: string, grade?: number): Promise<ArrayBuffer> {
+    const { data } = await api.get(`/knowledge/export/pdf/${childId}`, {
+      params: { subject, grade },
+      responseType: 'arraybuffer',
+      timeout: 120000,
+    })
+    return data
+  },
+
   async getPointErrors(pointId: number, childId: number): Promise<ErrorBookBrief[]> {
     const { data } = await api.get(`/knowledge/points/${pointId}/errors`, {
       params: { child_id: childId },

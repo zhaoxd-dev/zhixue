@@ -204,6 +204,19 @@ export const knowledgeService = {
     return res.data;
   },
 
+  async exportPdf(childId: number, subject?: string, grade?: number): Promise<Blob> {
+    const params: { subject?: string; grade?: number } = {};
+    if (subject) params.subject = subject;
+    if (grade) params.grade = grade;
+
+    const res = await api.get(`/knowledge/export/pdf/${childId}`, {
+      params: Object.keys(params).length ? params : undefined,
+      responseType: 'blob',
+      timeout: 120000,
+    });
+    return res.data;
+  },
+
   async updateMastery(data: {
     child_id: number;
     knowledge_point_id: number;

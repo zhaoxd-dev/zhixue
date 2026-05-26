@@ -109,6 +109,7 @@ export default function KnowledgeGraphScreen() {
 
   // Grade picker state
   const [gradePickerVisible, setGradePickerVisible] = useState(false)
+  const [subjectPickerVisible, setSubjectPickerVisible] = useState(false)
 
   // Export busy state
   const [exportBusy, setExportBusy] = useState(false)
@@ -965,6 +966,32 @@ export default function KnowledgeGraphScreen() {
     }
   }
 
+  const handleExportPdf = async () => {
+    if (!activeChild) return
+    setExportBusy(true)
+    try {
+      const buffer = await knowledgeService.exportPdf(activeChild.id, filterSubject, filterGrade)
+
+      const fileName = `知识图谱_${activeChild.name}${filterSubject ? '_' + SUBJECTS[filterSubject] : ''}${filterGrade ? `_${GRADE_LABELS[filterGrade]}` : ''}.pdf`
+      const filePath = `${RNFS.CachesDirectoryPath}/${fileName}`
+      const base64 = arrayBufferToBase64(buffer)
+      await RNFS.writeFile(filePath, base64, 'base64')
+
+      await Share.open({
+        url: `file://${filePath}`,
+        type: 'application/pdf',
+        filename: fileName,
+        title: '导出PDF',
+      })
+    } catch (err: any) {
+      if (err.message !== 'User did not share') {
+        Alert.alert('导出失败', err.response?.data?.detail || err.message || '请稍后重试')
+      }
+    } finally {
+      setExportBusy(false)
+    }
+  }
+
   // ============ Node info panel ============
 
   const nodeInfo = useMemo(() => {
@@ -1036,41 +1063,27 @@ export default function KnowledgeGraphScreen() {
         )}
       </View>
 
-      {/* Subject filter chips + grade selector + export */}
+      {/* Subject + Grade selectors + export */}
       <View style={styles.filterBar}>
-        <View style={styles.filterChips}>
-          <Chip selected={!filterSubject} onPress={() => setFilterSubject(undefined)} compact style={styles.chip}>
-            全部
+        <TouchableOpacity onPress={() => setSubjectPickerVisible(true)}>
+          <Chip compact style={styles.chip} icon="book-open-variant">
+            {filterSubject ? SUBJECTS[filterSubject] || filterSubject : '科目'}
           </Chip>
-          {/* 显示孩子配置的关心科目，如果没有配置则显示默认科目 */}
-          {(activeChild?.subjects && activeChild.subjects.length > 0
-            ? activeChild.subjects
-            : ['math', 'chinese', 'english', 'physics', 'chemistry']
-          ).map((key) => (
-            <Chip
-              key={key}
-              selected={filterSubject === key}
-              onPress={() => setFilterSubject(filterSubject === key ? undefined : key)}
-              compact
-              style={styles.chip}
-            >
-              {SUBJECTS[key] || key}
-            </Chip>
-          ))}
-          {/* Grade selector */}
-          <TouchableOpacity
-            style={styles.gradeSelector}
-            onPress={() => setGradePickerVisible(true)}
-          >
-            <Chip
-              compact
-              style={styles.chip}
-              icon="school"
-            >
-              {filterGrade !== undefined ? GRADE_LABELS[filterGrade] : '年级'}
-            </Chip>
-          </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setGradePickerVisible(true)}>
+          <Chip compact style={styles.chip} icon="school">
+            {filterGrade !== undefined ? GRADE_LABELS[filterGrade] : '年级'}
+          </Chip>
+        </TouchableOpacity>
+        <View style={{ flex: 1 }} />
+        <IconButton
+          icon="file-pdf-box"
+          size={20}
+          onPress={handleExportPdf}
+          loading={exportBusy}
+          disabled={exportBusy}
+          iconColor="#fff"
+        />
         <IconButton
           icon="download"
           size={20}
@@ -1097,13 +1110,12 @@ export default function KnowledgeGraphScreen() {
 
       {/* Selected node info panel */}
       {nodeInfo && (
-        <Card style={styles.infoPanel}>
-          <ScrollView style={{ maxHeight: 330 }} keyboardShouldPersistTaps="handled">
-            <Card.Content>
-              <View style={styles.infoPanelHeader}>
-                <Text variant="titleMedium" style={{ flex: 1 }}>{nodeInfo.node.label}</Text>
-                <IconButton icon="close" size={18} onPress={() => { setFocusedId(null); setSelectedNode(null) }} />
-              </View>
+        <View style={styles.infoPanel}>
+            <View style={styles.infoPanelHeader}>
+              <Text variant="titleMedium" numberOfLines={2} style={{ flex: 1, marginRight: spacing.xs }}>{nodeInfo.node.label}</Text>
+              <IconButton icon="close" size={20} onPress={() => { setFocusedId(null); setSelectedNode(null) }} />
+            </View>
+          <ScrollView style={styles.infoPanelScroll} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.infoPanelInner}>
               <View style={styles.infoRow}>
                 <Chip compact>{SUBJECTS[nodeInfo.node.subject] || nodeInfo.node.subject}</Chip>
                 <Chip compact>{GRADE_LABELS[nodeInfo.node.grade] || `年级${nodeInfo.node.grade}`}</Chip>
@@ -1203,9 +1215,8 @@ export default function KnowledgeGraphScreen() {
                 <Button compact mode="text" icon="link" onPress={openConnect}>连接</Button>
                 <Button compact mode="text" icon="delete" textColor={colors.danger} onPress={handleDelete}>删除</Button>
               </View>
-            </Card.Content>
           </ScrollView>
-        </Card>
+        </View>
       )}
 
       {/* FAB Group */}
@@ -1217,6 +1228,7 @@ export default function KnowledgeGraphScreen() {
           { icon: 'plus', label: '创建知识点', onPress: () => { setSelectedNode(null); openCreate() } },
           { icon: 'camera', label: '拍照识别', onPress: () => handleRecognizeImage('camera') },
           { icon: 'image', label: '从相册识别', onPress: () => handleRecognizeImage('gallery') },
+          { icon: 'file-pdf-box', label: '导出PDF', onPress: handleExportPdf },
           { icon: 'download', label: '导出思维导图', onPress: handleExport },
         ]}
         onStateChange={({ open }) => setFabOpen(open)}
@@ -1842,7 +1854,51 @@ export default function KnowledgeGraphScreen() {
         </Modal>
       </Portal>
 
-      {/* Legend */}
+      {/* ============ Subject Picker Modal ============ */}
+      <Portal>
+        <Modal
+          visible={subjectPickerVisible}
+          onDismiss={() => setSubjectPickerVisible(false)}
+          contentContainerStyle={styles.modal}
+        >
+          <Text variant="titleMedium" style={styles.modalTitle}>选择科目</Text>
+          <ScrollView style={{ maxHeight: 400 }}>
+            <TouchableOpacity
+              style={styles.parentListItem}
+              onPress={() => {
+                setFilterSubject(undefined)
+                setSubjectPickerVisible(false)
+              }}
+            >
+              <View style={[styles.radioButton, filterSubject === undefined && styles.radioButtonActive]}>
+                {filterSubject === undefined && <View style={styles.radioButtonInner} />}
+              </View>
+              <Text style={styles.parentListItemText}>全部科目</Text>
+            </TouchableOpacity>
+            {(activeChild?.subjects && activeChild.subjects.length > 0
+              ? activeChild.subjects
+              : ['math', 'chinese', 'english', 'physics', 'chemistry', 'biology', 'history', 'geography', 'politics']
+            ).map((key) => (
+              <TouchableOpacity
+                key={key}
+                style={styles.parentListItem}
+                onPress={() => {
+                  setFilterSubject(key)
+                  setSubjectPickerVisible(false)
+                }}
+              >
+                <View style={[styles.radioButton, filterSubject === key && styles.radioButtonActive]}>
+                  {filterSubject === key && <View style={styles.radioButtonInner} />}
+                </View>
+                <Text style={styles.parentListItemText}>{SUBJECTS[key] || key}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+          <View style={styles.modalActions}>
+            <Button onPress={() => setSubjectPickerVisible(false)}>取消</Button>
+          </View>
+        </Modal>
+      </Portal>
       <View style={styles.legend}>
         <View style={styles.legendItem}>
           <View style={[styles.legendDot, { backgroundColor: '#f59e0b' }]} />
@@ -1923,14 +1979,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(10,10,26,0.95)',
     zIndex: 10,
-    paddingRight: spacing.xs,
-  },
-  filterChips: {
-    flex: 1,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    padding: spacing.sm,
     gap: spacing.sm,
-    padding: spacing.md,
   },
   gradeSelector: {
     marginLeft: spacing.xs,
@@ -1943,11 +1993,22 @@ const styles = StyleSheet.create({
     right: spacing.md,
     backgroundColor: colors.surface,
     borderRadius: 12,
-    elevation: 6,
-    maxHeight: 340,
-    overflow: 'hidden',
+    elevation: 8,
+    maxHeight: 380,
+    zIndex: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
-  infoPanelHeader: { flexDirection: 'row', alignItems: 'center' },
+  infoPanelHeader: { flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.md, paddingTop: spacing.sm },
+  infoPanelScroll: {
+    flex: 1,
+  },
+  infoPanelInner: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.lg,
+  },
   infoRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
   infoText: { fontSize: 12, color: colors.textSecondary },
   masteryRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },

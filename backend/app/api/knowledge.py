@@ -1604,6 +1604,385 @@ async def export_xmind(
     )
 
 
+# ====================== PDF Export ======================
+
+
+@router.get("/export/pdf/{child_id}")
+async def export_knowledge_pdf(
+    child_id: int,
+    subject: Optional[str] = Query(None, description="学科筛选"),
+    grade: Optional[int] = Query(None, description="年级筛选"),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
+):
+    """导出知识图谱为PDF文件，包含层级结构和关联错题"""
+    from fpdf import FPDF
+    import httpx
+    from PIL import Image
+    import tempfile
+    import os
+    import io
+    from datetime import datetime
+
+    # 验证子女归属
+    result = await db.execute(
+        select(ChildProfile).where(ChildProfile.id == child_id)
+    )
+    child = result.scalar_one_or_none()
+    if not child:
+        raise HTTPException(status_code=404, detail="子女档案不存在")
+    if child.user_id != user_id:
+        raise HTTPException(status_code=403, detail="无权访问该子女档案")
+
+    # --- 查询知识点（复用XMind导出逻辑） ---
+    core_points_stmt = select(KnowledgePoint)
+    if subject:
+        core_points_stmt = core_points_stmt.where(KnowledgePoint.subject == subject)
+    if grade:
+        core_points_stmt = core_points_stmt.where(KnowledgePoint.grade == grade)
+    core_points_result = await db.execute(core_points_stmt)
+    core_points = core_points_result.scalars().all()
+
+    if not core_points:
+        raise HTTPException(status_code=404, detail="没有知识点数据可导出")
+
+    core_point_ids = [p.id for p in core_points]
+
+    # 递归获取所有核心节点的子节点
+    all_child_points = []
+    current_parent_ids = set(core_point_ids)
+    visited_ids = set(core_point_ids)
+    max_depth = 5
+
+    for _ in range(max_depth):
+        if not current_parent_ids:
+            break
+        child_stmt = select(KnowledgePoint).where(
+            KnowledgePoint.parent_id.in_(current_parent_ids)
+        )
+        if subject:
+            child_stmt = child_stmt.where(KnowledgePoint.subject == subject)
+        child_result = await db.execute(child_stmt)
+        child_points = child_result.scalars().all()
+
+        new_parent_ids = set()
+        for cp in child_points:
+            if cp.id not in visited_ids:
+                all_child_points.append(cp)
+                visited_ids.add(cp.id)
+                new_parent_ids.add(cp.id)
+        current_parent_ids = new_parent_ids
+
+    core_points.extend(all_child_points)
+    core_point_ids = [p.id for p in core_points]
+
+    # 查询掌握度
+    mastery_result = await db.execute(
+        select(KnowledgeMastery).where(
+            KnowledgeMastery.child_id == child_id,
+            KnowledgeMastery.knowledge_point_id.in_(core_point_ids),
+        )
+    )
+    mastery_map = {m.knowledge_point_id: m.mastery_level for m in mastery_result.scalars().all()}
+
+    # 构建ID->知识点映射和父子关系映射
+    point_map = {p.id: p for p in core_points}
+    children_map: dict[int, list] = {}
+    for p in core_points:
+        if p.parent_id and p.parent_id in point_map:
+            children_map.setdefault(p.parent_id, []).append(p)
+
+    # 查询关联的错题本条目
+    error_entries_map: dict[int, list] = {}
+    all_point_ids_set = set(core_point_ids)
+    if all_point_ids_set:
+        # 逐个知识点查询关联错题（JSON contains查询）
+        for point_id in all_point_ids_set:
+            err_stmt = select(ErrorBookEntry).where(
+                ErrorBookEntry.child_id == child_id,
+                ErrorBookEntry.knowledge_point_ids.contains([point_id]),
+            )
+            err_result = await db.execute(err_stmt)
+            entries = err_result.scalars().all()
+            if entries:
+                error_entries_map[point_id] = entries
+                logger.info(f"[PDF Export] Point {point_id}: found {len(entries)} error entries")
+
+    # 按章节分组顶层知识点
+    chapter_groups: dict[str, list] = {}
+    for p in core_points:
+        if p.parent_id is not None:
+            continue
+        if p.id not in {cp.id for cp in core_points[:len(core_points) - len(all_child_points)]}:
+            continue
+        chapter = p.chapter or "其他"
+        chapter_groups.setdefault(chapter, []).append(p)
+
+    # --- 检测中文字体 ---
+    font_paths = [
+        "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/simsun.ttc",
+        "C:/Windows/Fonts/simhei.ttf",
+    ]
+    chinese_font_path = None
+    for fp in font_paths:
+        if os.path.isfile(fp):
+            chinese_font_path = fp
+            break
+    use_chinese = chinese_font_path is not None
+    ff = "Chinese" if use_chinese else "Helvetica"
+
+    # --- 构建 PDF ---
+    class KnowledgePDF(FPDF):
+        def __init__(self):
+            super().__init__()
+            self.use_chinese = use_chinese
+
+        def header(self):
+            if self.page_no() == 1:
+                return
+            self.set_font(ff, "I", 8)
+            self.set_text_color(150, 150, 150)
+            title = f"{child.name}的知识图谱"
+            self.cell(0, 8, title, align="C", new_x="LMARGIN", new_y="NEXT")
+            self.set_draw_color(200, 200, 200)
+            self.line(10, self.get_y(), 200, self.get_y())
+            self.ln(3)
+
+        def footer(self):
+            self.set_y(-15)
+            self.set_font(ff, "I", 8)
+            self.set_text_color(150, 150, 150)
+            self.cell(0, 10, f"Page {self.page_no()}/{{nb}}", align="C")
+
+    def add_image_to_pdf(pdf_obj: FPDF, image_url: str, max_width: float = 160, max_height: float = 120):
+        try:
+            if image_url.startswith("http://") or image_url.startswith("https://"):
+                with httpx.Client(verify=False, timeout=10.0) as client:
+                    response = client.get(image_url)
+                    response.raise_for_status()
+                    img_data = io.BytesIO(response.content)
+            else:
+                local_path = image_url
+                if local_path.startswith("/uploads/"):
+                    local_path = "uploads/" + local_path[9:]
+                if not os.path.isfile(local_path):
+                    return
+                with open(local_path, "rb") as f:
+                    img_data = io.BytesIO(f.read())
+
+            img = Image.open(img_data)
+
+            # 根据EXIF信息自动旋转图片（修复手机拍照方向问题）
+            try:
+                from PIL import ImageOps
+                img = ImageOps.exif_transpose(img)
+            except Exception:
+                pass
+
+            # 如果图片是竖向的（高>宽），旋转为横向以便PDF中文字正向可读
+            if img.height > img.width * 1.2:
+                img = img.rotate(-90, expand=True)
+
+            if img.mode in ('RGBA', 'LA', 'P'):
+                img = img.convert('RGB')
+
+            img_width, img_height = img.size
+            # 同时限制宽度和高度，确保图片不会占满整页
+            scale_w = min(max_width / img_width, 1.0)
+            scale_h = min(max_height / img_height, 1.0)
+            scale = min(scale_w, scale_h)
+            pdf_img_width = img_width * scale
+            pdf_img_height = img_height * scale
+
+            if pdf_obj.get_y() + pdf_img_height > pdf_obj.h - pdf_obj.b_margin:
+                pdf_obj.add_page()
+
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".png") as tmp:
+                img.save(tmp.name, format="PNG")
+                tmp_path = tmp.name
+
+            # 居中显示图片
+            x_offset = 10 + (max_width - pdf_img_width) / 2
+            pdf_obj.image(tmp_path, x=x_offset, y=pdf_obj.get_y(), w=pdf_img_width)
+            pdf_obj.ln(pdf_img_height + 3)
+
+            try:
+                os.unlink(tmp_path)
+            except:
+                pass
+        except Exception as e:
+            logger.warning(f"[PDF Export] Failed to add image: {e}")
+
+    grade_labels = {
+        1: "一年级", 2: "二年级", 3: "三年级", 4: "四年级", 5: "五年级", 6: "六年级",
+        7: "七年级", 8: "八年级", 9: "九年级", 10: "高一", 11: "高二", 12: "高三"
+    }
+
+    status_labels = {
+        "unresolved": "未解决", "resolved": "已解决", "mastered": "已掌握",
+    }
+
+    def write_point(pdf: FPDF, point, depth: int = 0):
+        """递归写入知识点及其子节点和关联错题"""
+        indent = depth * 8
+        mastery = mastery_map.get(point.id, 0)
+        has_errors = point.id in error_entries_map
+
+        # 检查空间，不够则换页
+        needed = 20 + (30 if has_errors else 0)
+        if pdf.get_y() + needed > pdf.h - pdf.b_margin:
+            pdf.add_page()
+
+        # 知识点标题
+        pdf.set_font(ff, "B", max(14 - depth * 2, 9))
+        pdf.set_text_color(30, 30, 30)
+        prefix = "  " * depth + ("● " if depth == 0 else "├─ ")
+        title = prefix + point.title
+
+        # 附加信息
+        meta_parts = []
+        if mastery > 0:
+            meta_parts.append(f"掌握度:{mastery}%")
+        if point.difficulty:
+            meta_parts.append(f"难度:{'★' * point.difficulty}{'☆' * (5 - point.difficulty)}")
+        if point.grade:
+            meta_parts.append(grade_labels.get(point.grade, f"{point.grade}年级"))
+        if point.subject:
+            meta_parts.append(SUBJECTS_MAP.get(point.subject, point.subject))
+        meta_str = f"  [{' | '.join(meta_parts)}]" if meta_parts else ""
+
+        pdf.cell(0, 8, title + meta_str, new_x="LMARGIN", new_y="NEXT")
+
+        # 知识点内容
+        if point.content:
+            pdf.set_font(ff, "", max(10 - depth, 8))
+            pdf.set_text_color(80, 80, 80)
+            content_indent = "  " * (depth + 1)
+            pdf.multi_cell(0, 5, content_indent + point.content)
+            pdf.ln(1)
+
+        # 相关公式
+        formulas = getattr(point, 'formulas', None)
+        if formulas:
+            pdf.set_font(ff, "", max(10 - depth, 8))
+            pdf.set_text_color(50, 50, 150)
+            for formula in formulas:
+                pdf.cell(0, 5, "  " * (depth + 1) + f"📐 {formula}", new_x="LMARGIN", new_y="NEXT")
+            pdf.ln(1)
+
+        # 关联错题
+        if has_errors:
+            pdf.set_font(ff, "B", max(10 - depth, 8))
+            pdf.set_text_color(200, 100, 0)
+            error_count = len(error_entries_map[point.id])
+            pdf.cell(0, 6, "  " * (depth + 1) + f"关联错题 ({error_count}题)", new_x="LMARGIN", new_y="NEXT")
+
+            for entry in error_entries_map[point.id]:
+                if pdf.get_y() + 30 > pdf.h - pdf.b_margin:
+                    pdf.add_page()
+
+                pdf.set_font(ff, "", max(9 - depth, 7))
+                pdf.set_text_color(60, 60, 60)
+
+                status_text = status_labels.get(entry.status, entry.status)
+                pdf.cell(0, 5, "  " * (depth + 2) + f"[{status_text}]", new_x="LMARGIN", new_y="NEXT")
+
+                if entry.problem_content:
+                    pdf.multi_cell(0, 5, "  " * (depth + 2) + f"题目: {entry.problem_content}")
+
+                if entry.problem_image_url:
+                    add_image_to_pdf(pdf, entry.problem_image_url, max_width=140, max_height=100)
+
+                if entry.child_attempt:
+                    pdf.multi_cell(0, 5, "  " * (depth + 2) + f"学生解答: {entry.child_attempt}")
+
+                if entry.child_attempt_image_url:
+                    add_image_to_pdf(pdf, entry.child_attempt_image_url, max_width=140, max_height=100)
+
+                if entry.analysis:
+                    pdf.multi_cell(0, 5, "  " * (depth + 2) + f"分析: {entry.analysis}")
+
+                if entry.correct_solution:
+                    pdf.multi_cell(0, 5, "  " * (depth + 2) + f"正确答案: {entry.correct_solution}")
+
+                pdf.ln(2)
+
+        pdf.ln(2)
+
+        # 递归写入子节点
+        for child_point in children_map.get(point.id, []):
+            write_point(pdf, child_point, depth + 1)
+
+    # --- 生成 PDF ---
+    pdf = KnowledgePDF()
+    if chinese_font_path:
+        pdf.add_font("Chinese", "", chinese_font_path)
+        pdf.add_font("Chinese", "B", chinese_font_path)
+        pdf.add_font("Chinese", "I", chinese_font_path)
+
+    pdf.alias_nb_pages()
+    pdf.set_auto_page_break(auto=True, margin=20)
+
+    # 封面页
+    pdf.add_page()
+    pdf.ln(40)
+    pdf.set_font(ff, "B", 28)
+    pdf.set_text_color(30, 30, 30)
+    pdf.cell(0, 15, f"{child.name}的知识图谱", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(10)
+
+    pdf.set_font(ff, "", 14)
+    pdf.set_text_color(80, 80, 80)
+    subtitle_parts = []
+    if subject:
+        subtitle_parts.append(SUBJECTS_MAP.get(subject, subject))
+    if grade:
+        subtitle_parts.append(grade_labels.get(grade, f"{grade}年级"))
+    if subtitle_parts:
+        pdf.cell(0, 10, " · ".join(subtitle_parts), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(5)
+    pdf.set_font(ff, "", 11)
+    pdf.cell(0, 8, f"导出时间: {datetime.now().strftime('%Y-%m-%d %H:%M')}", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    total_errors = sum(len(v) for v in error_entries_map.values())
+    pdf.cell(0, 8, f"知识点: {len(core_points)}个 | 关联错题: {total_errors}道", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    # 内容页：按章节分组
+    for chapter_name, chapter_points in chapter_groups.items():
+        pdf.add_page()
+
+        # 章节标题
+        pdf.set_font(ff, "B", 18)
+        pdf.set_text_color(99, 102, 241)
+        pdf.cell(0, 12, f"◆ {chapter_name}", new_x="LMARGIN", new_y="NEXT")
+        pdf.set_draw_color(99, 102, 241)
+        pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+        pdf.ln(5)
+
+        for p in chapter_points:
+            write_point(pdf, p, 0)
+
+    # 输出
+    pdf_bytes = pdf.output()
+    buffer = io.BytesIO(pdf_bytes)
+    buffer.seek(0)
+
+    filename = f"knowledge_{child.id}"
+    if subject:
+        filename += f"_{subject}"
+    if grade:
+        filename += f"_grade{grade}"
+    filename += ".pdf"
+
+    return StreamingResponse(
+        buffer,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename={filename}"},
+    )
+
+
 # ====================== Recognize and Create Children ======================
 
 
