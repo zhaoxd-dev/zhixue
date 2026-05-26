@@ -134,6 +134,13 @@ export default function KnowledgePage() {
     }
   }, [subject, grade]);
 
+  // Update grade when activeChild changes (if not already set)
+  useEffect(() => {
+    if (activeChild?.grade && grade === undefined) {
+      setGrade(activeChild.grade);
+    }
+  }, [activeChild?.id, activeChild?.grade]);
+
   useEffect(() => {
     if (activeChild) {
       loadGraph();
