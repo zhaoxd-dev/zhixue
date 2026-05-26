@@ -1,6 +1,7 @@
 from typing import List, Optional
 import logging
 import re
+import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status, UploadFile, File, Form
 from fastapi.responses import StreamingResponse
@@ -1248,6 +1249,38 @@ async def export_xmind(
 
     core_point_ids = [p.id for p in core_points]
 
+    # 递归获取所有核心节点的子节点（无论子节点的年级），确保导出的层级结构完整
+    all_child_points = []
+    current_parent_ids = set(core_point_ids)
+    visited_ids = set(core_point_ids)
+    max_depth = 5  # 限制递归深度防止无限循环
+
+    for depth in range(max_depth):
+        if not current_parent_ids:
+            break
+        child_stmt = select(KnowledgePoint).where(
+            KnowledgePoint.parent_id.in_(current_parent_ids)
+        )
+        if subject:
+            child_stmt = child_stmt.where(KnowledgePoint.subject == subject)
+        # 不限制子节点的年级，这样可以完整导出跨年级的知识点层级
+        child_result = await db.execute(child_stmt)
+        child_points = child_result.scalars().all()
+
+        # 收集新的子节点
+        new_parent_ids = set()
+        for cp in child_points:
+            if cp.id not in visited_ids:
+                all_child_points.append(cp)
+                visited_ids.add(cp.id)
+                new_parent_ids.add(cp.id)
+
+        current_parent_ids = new_parent_ids
+
+    # 将子节点加入核心节点列表，确保层级完整
+    core_points.extend(all_child_points)
+    core_point_ids = [p.id for p in core_points]
+
     # 查询与核心知识点有关联的所有关系
     relations_stmt = select(KnowledgeRelation).where(
         or_(
@@ -1352,21 +1385,12 @@ async def export_xmind(
         relation_notes[r.from_point_id].append(note_text)
 
     def build_xmind_topic(point, children_points, related_points=None):
-        """构建单个知识点的XMind topic
-
-        Args:
-            point: 当前知识点
-            children_points: 原有的子知识点 (parent_id 关系)
-            related_points: 通过关联关系连接的知识点 (跨年级/跨章节)
-        """
+        """构建单个知识点的XMind topic (XMind Zen/2020 JSON格式)"""
         mastery = mastery_map.get(point.id, 0)
         error_count = error_count_map.get(point.id, 0)
-        is_related = point.id not in core_point_ids_set  # 是否为关联知识点
+        is_related = point.id not in core_point_ids_set
 
-        # 构建标题: 知识点名称 + 年级/科目标记 (如果是关联知识点) + 掌握度 + 错题标记
         title_parts = [point.title]
-
-        # 如果是关联知识点, 添加年级/科目标记
         if is_related:
             grade_labels = {
                 1: "一年级", 2: "二年级", 3: "三年级", 4: "四年级", 5: "五年级", 6: "六年级",
@@ -1383,15 +1407,13 @@ async def export_xmind(
         error_label = f" ⚠️{error_count}题" if error_count > 0 else ""
 
         topic = {
-            "id": f"kp_{point.id}",
+            "id": str(uuid.uuid4()),
+            "class": "topic",
             "title": "".join(title_parts) + mastery_label + error_label,
             "children": {"attached": []},
         }
 
-        # 添加备注 (知识点内容 + 错题信息 + 关联信息)
         notes_parts = []
-
-        # 如果是关联知识点, 在备注开头说明
         if is_related:
             info_parts = []
             if point.grade:
@@ -1411,28 +1433,27 @@ async def export_xmind(
 
         if point.content:
             notes_parts.append(f"\n📖 知识点内容:\n{point.content}")
-
         if error_count > 0:
             notes_parts.append(f"\n⚠️ 错题关联: {error_count} 道错题")
-
         if point.id in relation_notes:
             notes_parts.append("\n🔗 知识点关联:")
             notes_parts.extend(relation_notes[point.id])
 
         if notes_parts:
-            topic["note"] = "\n".join(notes_parts)
+            topic["notes"] = {"plain": {"content": "\n".join(notes_parts)}}
 
-        # 添加原有的子知识点 (parent_id 关系)
+        # 添加原有的子知识点
         for cp in children_points:
             cp_mastery = mastery_map.get(cp.id, 0)
             cp_error_count = error_count_map.get(cp.id, 0)
-
             cp_mastery_label = f" [{cp_mastery}%]" if cp_mastery > 0 else ""
             cp_error_label = f" ⚠️{cp_error_count}题" if cp_error_count > 0 else ""
 
             child_topic = {
-                "id": f"kp_{cp.id}",
+                "id": str(uuid.uuid4()),
+                "class": "topic",
                 "title": f"{cp.title}{cp_mastery_label}{cp_error_label}",
+                "children": {"attached": []},
             }
 
             cp_notes = []
@@ -1445,17 +1466,15 @@ async def export_xmind(
                 cp_notes.extend(relation_notes[cp.id])
 
             if cp_notes:
-                child_topic["note"] = "\n".join(cp_notes)
+                child_topic["notes"] = {"plain": {"content": "\n".join(cp_notes)}}
 
             topic["children"]["attached"].append(child_topic)
 
-        # 添加关联的知识点 (跨年级/跨章节) 作为子节点
+        # 添加关联的知识点
         if related_points:
             for rp in related_points:
                 rp_mastery = mastery_map.get(rp.id, 0)
                 rp_error_count = error_count_map.get(rp.id, 0)
-
-                # 构建标题, 添加年级/科目标记
                 rp_title_parts = [rp.title]
                 grade_labels = {
                     1: "一年级", 2: "二年级", 3: "三年级", 4: "四年级", 5: "五年级", 6: "六年级",
@@ -1472,14 +1491,13 @@ async def export_xmind(
                 rp_error_label = f" ⚠️{rp_error_count}题" if rp_error_count > 0 else ""
 
                 related_topic = {
-                    "id": f"kp_{rp.id}",
+                    "id": str(uuid.uuid4()),
+                    "class": "topic",
                     "title": "".join(rp_title_parts) + rp_mastery_label + rp_error_label,
+                    "children": {"attached": []},
                 }
 
-                # 添加备注
                 rp_notes = []
-
-                # 添加关联知识点信息
                 info_parts = []
                 if rp.grade:
                     grade_label = grade_labels.get(rp.grade, f"{rp.grade}年级")
@@ -1491,25 +1509,22 @@ async def export_xmind(
                     info_parts.append(f"章节: {rp.chapter}")
                 if info_parts:
                     rp_notes.append(f"ℹ️ 关联知识点信息:\n  + " + " | ".join(info_parts))
-
                 if rp.content:
                     rp_notes.append(f"\n📖 知识点内容:\n{rp.content}")
-
                 if rp_error_count > 0:
                     rp_notes.append(f"\n⚠️ 错题关联: {rp_error_count} 道错题")
-
                 if rp.id in relation_notes:
                     rp_notes.append("\n🔗 知识点关联:")
                     rp_notes.extend(relation_notes[rp.id])
-        
+
                 if rp_notes:
-                    related_topic["note"] = "\n".join(rp_notes)
-        
+                    related_topic["notes"] = {"plain": {"content": "\n".join(rp_notes)}}
+
                 topic["children"]["attached"].append(related_topic)
 
         return topic
 
-    # 构建XMind JSON结构
+    # 构建XMind Zen/2020 JSON结构
     subject_name = SUBJECTS_MAP.get(subject, subject) if subject else "全部科目"
     grade_labels = {
         1: "一年级", 2: "二年级", 3: "三年级", 4: "四年级", 5: "五年级", 6: "六年级",
@@ -1522,48 +1537,55 @@ async def export_xmind(
         title_parts.append(grade_name)
 
     root_topic = {
-        "id": "root",
+        "id": str(uuid.uuid4()),
+        "class": "topic",
         "title": " - ".join(title_parts),
         "children": {"attached": []},
     }
 
     for chapter_name, chapter_points in chapter_groups.items():
         chapter_topic = {
-            "id": f"chapter_{hash(chapter_name) & 0xFFFFFF:06x}",
+            "id": str(uuid.uuid4()),
+            "class": "topic",
             "title": f"星系: {chapter_name}",
             "children": {"attached": []},
         }
 
         for p in chapter_points:
             children_pts = [cp for cp in points if cp.parent_id == p.id]
-            # 获取与该知识点关联的非核心知识点
             related_pts = related_children_map.get(p.id, [])
             point_topic = build_xmind_topic(p, children_pts, related_pts)
             chapter_topic["children"]["attached"].append(point_topic)
 
         root_topic["children"]["attached"].append(chapter_topic)
 
-    # 生成 XMind 8 兼容格式的 ZIP 文件
     xmind_content = [{
-        "id": "sheet1",
+        "id": str(uuid.uuid4()),
         "title": "知识宇宙",
         "rootTopic": root_topic,
     }]
 
+    # XMind Zen manifest.json
+    manifest_data = {
+        "file-entries": {
+            "content.json": {},
+            "metadata.json": {},
+            "manifest.json": {},
+        }
+    }
+
+    metadata = {
+        "creator": {"name": "ZhiXue", "version": "1.0.0"},
+    }
+
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("content.json", json_mod.dumps(xmind_content, ensure_ascii=False, indent=2))
-        zf.writestr("metadata.json", json_mod.dumps({
-            "creator": {"name": "ZhiXue", "version": "1.0.0"},
-        }, ensure_ascii=False))
-        zf.writestr("manifest.json", json_mod.dumps({
-            "file-entries": {
-                "content.json": {},
-                "metadata.json": {},
-            }
-        }))
+        zf.writestr("metadata.json", json_mod.dumps(metadata, ensure_ascii=False, indent=2))
+        zf.writestr("manifest.json", json_mod.dumps(manifest_data, ensure_ascii=False, indent=2))
 
     buffer.seek(0)
+    file_content = buffer.getvalue()
     filename = f"knowledge_universe_{child.id}"
     if subject:
         filename += f"_{subject}"
@@ -1572,9 +1594,13 @@ async def export_xmind(
     filename += ".xmind"
 
     return StreamingResponse(
-        buffer,
-        media_type="application/octet-stream",
-        headers={"Content-Disposition": f"attachment; filename={filename}"},
+        iter([file_content]),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f"attachment; filename*=UTF-8''{filename}",
+            "Content-Length": str(len(file_content)),
+            "Content-Type": "application/zip"
+        },
     )
 
 

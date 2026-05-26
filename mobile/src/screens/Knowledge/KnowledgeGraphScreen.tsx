@@ -943,16 +943,16 @@ export default function KnowledgeGraphScreen() {
     if (!activeChild) return
     setExportBusy(true)
     try {
-      const buffer = await knowledgeService.exportXmind(activeChild.id, filterSubject)
+      const buffer = await knowledgeService.exportXmind(activeChild.id, filterSubject, filterGrade)
 
-      const fileName = `知识图谱_${activeChild.name}${filterSubject ? '_' + SUBJECTS[filterSubject] : ''}.xmind`
+      const fileName = `知识图谱_${activeChild.name}${filterSubject ? '_' + SUBJECTS[filterSubject] : ''}${filterGrade ? `_${GRADE_LABELS[filterGrade]}` : ''}.xmind`
       const filePath = `${RNFS.CachesDirectoryPath}/${fileName}`
       const base64 = arrayBufferToBase64(buffer)
       await RNFS.writeFile(filePath, base64, 'base64')
 
       await Share.open({
         url: `file://${filePath}`,
-        type: 'application/octet-stream',
+        type: 'application/zip',
         filename: fileName,
         title: '导出思维导图',
       })
