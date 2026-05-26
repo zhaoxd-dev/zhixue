@@ -109,7 +109,7 @@ function getNodeStyle(
   showIndicator: boolean;
   indicatorText: string;
 } {
-  const baseRadius = isExternal ? 16 : 20;
+  const baseRadius = isExternal ? 22 : 28;
 
   switch (nodeType) {
     case 'parent':

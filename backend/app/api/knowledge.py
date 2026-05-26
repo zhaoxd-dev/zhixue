@@ -730,12 +730,18 @@ async def get_knowledge_graph(
 
     base_point_ids = {p.id for p in base_points}
 
-    # 额外查询：获取所有基础节点的子节点（无论子节点的年级）
-    # 这样才能在图谱中显示完整的父子关系
-    child_points = []
-    if base_point_ids:
+    # 额外查询：递归获取所有基础节点的子节点（无论子节点的年级）
+    # 这样才能在图谱中显示完整的父子关系，包括跨年级知识点的子知识点
+    all_child_points = []
+    current_parent_ids = base_point_ids.copy()
+    visited_ids = base_point_ids.copy()
+    max_depth = 5  # 限制递归深度防止无限循环
+
+    for depth in range(max_depth):
+        if not current_parent_ids:
+            break
         child_stmt = select(KnowledgePoint).where(
-            KnowledgePoint.parent_id.in_(base_point_ids)
+            KnowledgePoint.parent_id.in_(current_parent_ids)
         )
         if subject:
             child_stmt = child_stmt.where(KnowledgePoint.subject == subject)
@@ -743,9 +749,19 @@ async def get_knowledge_graph(
         child_result = await db.execute(child_stmt)
         child_points = child_result.scalars().all()
 
-    # 合并基础节点和子节点
+        # 收集新的子节点
+        new_parent_ids = set()
+        for cp in child_points:
+            if cp.id not in visited_ids:
+                all_child_points.append(cp)
+                visited_ids.add(cp.id)
+                new_parent_ids.add(cp.id)
+
+        current_parent_ids = new_parent_ids
+
+    # 合并基础节点和所有子节点
     all_points_map = {p.id: p for p in base_points}
-    for cp in child_points:
+    for cp in all_child_points:
         if cp.id not in all_points_map:
             all_points_map[cp.id] = cp
     points = list(all_points_map.values())
