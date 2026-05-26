@@ -1104,6 +1104,7 @@ export default function KnowledgeGraphScreen() {
               </View>
               <View style={styles.infoRow}>
                 <Chip compact>{SUBJECTS[nodeInfo.node.subject] || nodeInfo.node.subject}</Chip>
+                <Chip compact>{GRADE_LABELS[nodeInfo.node.grade] || `年级${nodeInfo.node.grade}`}</Chip>
                 <Text style={styles.infoText}>难度 {nodeInfo.node.difficulty}/5</Text>
                 <Text style={styles.infoText}>连接 {nodeInfo.connections.length}</Text>
                 {nodeInfo.node.error_count > 0 && (
