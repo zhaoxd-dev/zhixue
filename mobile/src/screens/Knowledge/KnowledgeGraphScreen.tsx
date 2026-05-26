@@ -1098,7 +1098,7 @@ export default function KnowledgeGraphScreen() {
       {/* Selected node info panel */}
       {nodeInfo && (
         <Card style={styles.infoPanel}>
-          <ScrollView style={{ maxHeight: 330 }} contentContainerStyle={{ paddingTop: 4 }} keyboardShouldPersistTaps="handled">
+          <ScrollView style={{ maxHeight: 330 }} keyboardShouldPersistTaps="handled">
             <Card.Content>
               <View style={styles.infoPanelHeader}>
                 <Text variant="titleMedium" style={{ flex: 1 }}>{nodeInfo.node.label}</Text>
@@ -1945,7 +1945,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     elevation: 6,
     maxHeight: 340,
-    paddingTop: spacing.sm,
+    overflow: 'hidden',
   },
   infoPanelHeader: { flexDirection: 'row', alignItems: 'center' },
   infoRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
