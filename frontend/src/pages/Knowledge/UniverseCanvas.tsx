@@ -75,6 +75,82 @@ const TRANSITION_SPEED = 0.06; // Camera lerp speed per frame
 
 // —— Helpers
 
+// Node type classification based on filter criteria
+type NodeType = 'parent' | 'child' | 'cross';
+
+function getNodeType(
+  node: GraphNode,
+  currentSubject?: string,
+  currentGrade?: number
+): NodeType {
+  const isMatchingGrade = currentGrade === undefined || node.grade === currentGrade;
+  const isMatchingSubject = currentSubject === undefined || node.subject === currentSubject;
+  const isCrossGrade = currentGrade !== undefined && node.grade !== currentGrade;
+  const isCrossSubject = currentSubject !== undefined && node.subject !== currentSubject;
+  const isParent = node.children_count > 0;
+
+  if (isCrossGrade || isCrossSubject) {
+    return 'cross';
+  } else if (isParent) {
+    return 'parent';
+  }
+  return 'child';
+}
+
+function getNodeStyle(
+  node: GraphNode,
+  nodeType: NodeType,
+  isExternal: boolean
+): {
+  radius: number;
+  opacity: number;
+  borderStyle: 'solid' | 'dashed' | 'dotted';
+  borderWidth: number;
+  showIndicator: boolean;
+  indicatorText: string;
+} {
+  const baseRadius = isExternal ? 16 : 20;
+
+  switch (nodeType) {
+    case 'parent':
+      return {
+        radius: baseRadius * 1.2,
+        opacity: 1,
+        borderStyle: 'solid',
+        borderWidth: 3,
+        showIndicator: false,
+        indicatorText: '',
+      };
+    case 'child':
+      return {
+        radius: baseRadius * 0.95,
+        opacity: 0.95,
+        borderStyle: 'dashed',
+        borderWidth: 2,
+        showIndicator: false,
+        indicatorText: '',
+      };
+    case 'cross':
+      return {
+        radius: baseRadius * 0.8,
+        opacity: 0.75,
+        borderStyle: 'dotted',
+        borderWidth: 2,
+        showIndicator: true,
+        indicatorText: node.subject !== currentSubject ? '跨' : '异',
+      };
+    default:
+      return {
+        radius: baseRadius,
+        opacity: 1,
+        borderStyle: 'solid',
+        borderWidth: 2,
+        showIndicator: false,
+        indicatorText: '',
+      };
+  }
+}
+
 function getMasteryColor(level: number): string {
   if (level >= 80) return COLORS.mastered;
   if (level >= 50) return COLORS.learning;
@@ -851,10 +927,18 @@ export default function UniverseCanvas({
       ctx.save();
       ctx.globalAlpha = opacity;
 
-      //
-      const glowRadius = r * (isSelected ? 3.5 : isConnected ? 2.8 : 2.2);
+      // Determine node type based on filter criteria
+      const nodeType = getNodeType(node, currentSubject, currentGrade);
+      const nodeStyle = getNodeStyle(node, nodeType, isExternalNode(node));
+
+      // Apply node-specific styling
+      const finalRadius = nodeStyle.radius;
+      const finalR = finalRadius * cam.zoom;
+
+      // Glow effect
+      const glowRadius = finalR * (isSelected ? 3.5 : isConnected ? 2.8 : 2.2);
       const glow = ctx.createRadialGradient(
-        screen.x, screen.y, r * 0.3,
+        screen.x, screen.y, finalR * 0.3,
         screen.x, screen.y, glowRadius,
       );
       glow.addColorStop(0, node.glowColor);
@@ -864,25 +948,43 @@ export default function UniverseCanvas({
       ctx.arc(screen.x, screen.y, glowRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      //
+      // Body with gradient
       const bodyGradient = ctx.createRadialGradient(
-        screen.x - r * 0.2, screen.y - r * 0.2, r * 0.1,
-        screen.x, screen.y, r,
+        screen.x - finalR * 0.2, screen.y - finalR * 0.2, finalR * 0.1,
+        screen.x, screen.y, finalR,
       );
       bodyGradient.addColorStop(0, lightenColor(node.color, 40));
       bodyGradient.addColorStop(1, node.color);
       ctx.fillStyle = bodyGradient;
       ctx.beginPath();
-      ctx.arc(screen.x, screen.y, r, 0, Math.PI * 2);
+      ctx.arc(screen.x, screen.y, finalR, 0, Math.PI * 2);
       ctx.fill();
 
-      //
+      // Border style based on node type
+      if (nodeStyle.borderStyle !== 'solid' || isSelected) {
+        ctx.strokeStyle = isSelected ? COLORS.selected : '#fff';
+        ctx.lineWidth = nodeStyle.borderWidth;
+        if (nodeStyle.borderStyle === 'dashed') {
+          ctx.setLineDash([6, 4]);
+        } else if (nodeStyle.borderStyle === 'dotted') {
+          ctx.setLineDash([2, 3]);
+        } else {
+          ctx.setLineDash([]);
+        }
+        ctx.globalAlpha = nodeStyle.opacity;
+        ctx.beginPath();
+        ctx.arc(screen.x, screen.y, finalR + 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Selection ring
       if (isSelected) {
         ctx.strokeStyle = COLORS.selected;
         ctx.lineWidth = 3;
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.arc(screen.x, screen.y, r + 5, 0, Math.PI * 2);
+        ctx.arc(screen.x, screen.y, finalR + 5, 0, Math.PI * 2);
         ctx.stroke();
       }
 
@@ -976,14 +1078,33 @@ export default function UniverseCanvas({
         }
       }
 
-      //
-      if (!node.parent_id && node.children_count > 0 && !isSelected) {
+      // Draw node type indicator for cross-grade/subject nodes
+      if (nodeStyle.showIndicator) {
+        const indicatorScreen = worldToScreen(
+          node.x + finalRadius * 0.7,
+          node.y - finalRadius * 0.7,
+        );
+        const indicatorR = Math.max(8, 10 * cam.zoom);
+        ctx.globalAlpha = nodeStyle.opacity;
+        ctx.fillStyle = '#ef4444'; // Red for cross indicator
+        ctx.beginPath();
+        ctx.arc(indicatorScreen.x, indicatorScreen.y, indicatorR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${indicatorR * 0.8}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(nodeStyle.indicatorText, indicatorScreen.x, indicatorScreen.y);
+      }
+
+      // Child count badge for parent nodes
+      if (nodeType === 'parent' && node.children_count > 0 && !isSelected) {
         const badgeScreen = worldToScreen(
-          node.x + node.radius * 0.55,
-          node.y - node.radius * 0.55,
+          node.x + finalRadius * 0.55,
+          node.y - finalRadius * 0.55,
         );
         const badgeR = Math.max(7, 9 * cam.zoom);
-        ctx.globalAlpha = opacity;
+        ctx.globalAlpha = nodeStyle.opacity;
         ctx.fillStyle = '#6366f1';
         ctx.beginPath();
         ctx.arc(badgeScreen.x, badgeScreen.y, badgeR, 0, Math.PI * 2);
@@ -997,7 +1118,7 @@ export default function UniverseCanvas({
 
       ctx.restore();
     },
-    [worldToScreen, isExternalNode]
+    [worldToScreen, isExternalNode, currentSubject, currentGrade]
   );
 
   const drawEdge = useCallback((
