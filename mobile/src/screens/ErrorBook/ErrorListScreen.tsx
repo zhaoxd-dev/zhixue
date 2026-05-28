@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { View, FlatList, StyleSheet, RefreshControl, TouchableOpacity, Alert } from 'react-native'
-import { Card, Text, Button, Chip, ProgressBar, Divider, FAB, IconButton, Checkbox } from 'react-native-paper'
+import { Card, Text, Button, Chip, ProgressBar, FAB, IconButton, Checkbox, Portal, Modal } from 'react-native-paper'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import Share from 'react-native-share'
 import RNFS from 'react-native-fs'
@@ -9,7 +9,6 @@ import { useChildStore } from '../../stores/childStore'
 import { colors, spacing } from '../../theme'
 import type { ErrorBookItem, ErrorBookStats } from '../../types'
 import { SUBJECTS, STATUS_LABELS } from '../../types'
-import dayjs from 'dayjs'
 
 const STATUS_COLORS = { unresolved: '#f5222d', resolved: '#52c41a', mastered: '#1890ff' }
 
@@ -30,6 +29,8 @@ export default function ErrorListScreen() {
   const [refreshing, setRefreshing] = useState(false)
   const [filterStatus, setFilterStatus] = useState<string | undefined>(undefined)
   const [filterSubject, setFilterSubject] = useState<string | undefined>(undefined)
+  const [subjectPickerVisible, setSubjectPickerVisible] = useState(false)
+  const [statusPickerVisible, setStatusPickerVisible] = useState(false)
 
   // Multi-select state
   const [selectMode, setSelectMode] = useState(false)
@@ -109,7 +110,6 @@ export default function ErrorListScreen() {
         title: '导出错题本',
       })
 
-      // Exit select mode after successful export
       setSelectMode(false)
       setSelectedIds(new Set())
     } catch (err: any) {
@@ -179,32 +179,19 @@ export default function ErrorListScreen() {
         </Card>
       )}
 
-      {/* Filters + select toggle */}
+      {/* Filters */}
       <View style={styles.filterRow}>
-        <View style={styles.filters}>
-          {['unresolved', 'resolved', 'mastered'].map((s) => (
-            <Chip
-              key={s}
-              selected={filterStatus === s}
-              onPress={() => setFilterStatus(filterStatus === s ? undefined : s)}
-              compact
-              style={styles.filterChip}
-            >
-              {STATUS_LABELS[s]}
-            </Chip>
-          ))}
-          {Object.entries(SUBJECTS).slice(0, 4).map(([key, label]) => (
-            <Chip
-              key={key}
-              selected={filterSubject === key}
-              onPress={() => setFilterSubject(filterSubject === key ? undefined : key)}
-              compact
-              style={styles.filterChip}
-            >
-              {label}
-            </Chip>
-          ))}
-        </View>
+        <TouchableOpacity onPress={() => setStatusPickerVisible(true)}>
+          <Chip compact style={styles.chip} icon="flag">
+            {filterStatus ? STATUS_LABELS[filterStatus] : '状态'}
+          </Chip>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setSubjectPickerVisible(true)}>
+          <Chip compact style={styles.chip} icon="book-open-variant">
+            {filterSubject ? SUBJECTS[filterSubject] || filterSubject : '科目'}
+          </Chip>
+        </TouchableOpacity>
+        <View style={{ flex: 1 }} />
         <IconButton
           icon={selectMode ? 'close' : 'checkbox-multiple-marked-outline'}
           size={22}
@@ -335,6 +322,90 @@ export default function ErrorListScreen() {
           </View>
         </View>
       )}
+
+      {/* Status picker modal */}
+      <Portal>
+        <Modal
+          visible={statusPickerVisible}
+          onDismiss={() => setStatusPickerVisible(false)}
+          contentContainerStyle={styles.pickerModal}
+        >
+          <Text variant="titleMedium" style={styles.pickerTitle}>选择状态</Text>
+          {['unresolved', 'resolved', 'mastered'].map((s) => (
+            <TouchableOpacity
+              key={s}
+              style={styles.pickerItem}
+              onPress={() => {
+                setFilterStatus(filterStatus === s ? undefined : s)
+                setStatusPickerVisible(false)
+              }}
+            >
+              <View style={[styles.radioButton, filterStatus === s && styles.radioButtonActive]}>
+                {filterStatus === s && <View style={styles.radioButtonInner} />}
+              </View>
+              <View style={styles.radioButtonLabel}>
+                <Text>{STATUS_LABELS[s]}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+          <TouchableOpacity
+            style={styles.pickerItem}
+            onPress={() => {
+              setFilterStatus(undefined)
+              setStatusPickerVisible(false)
+            }}
+          >
+            <View style={[styles.radioButton, filterStatus === undefined && styles.radioButtonActive]}>
+              {filterStatus === undefined && <View style={styles.radioButtonInner} />}
+            </View>
+            <Text style={styles.radioButtonLabel}>全部状态</Text>
+          </TouchableOpacity>
+          <View style={styles.pickerActions}>
+            <Button onPress={() => setStatusPickerVisible(false)}>取消</Button>
+          </View>
+        </Modal>
+      </Portal>
+
+      {/* Subject picker modal */}
+      <Portal>
+        <Modal
+          visible={subjectPickerVisible}
+          onDismiss={() => setSubjectPickerVisible(false)}
+          contentContainerStyle={styles.pickerModal}
+        >
+          <Text variant="titleMedium" style={styles.pickerTitle}>选择科目</Text>
+          {Object.entries(SUBJECTS).map(([key, label]) => (
+            <TouchableOpacity
+              key={key}
+              style={styles.pickerItem}
+              onPress={() => {
+                setFilterSubject(filterSubject === key ? undefined : key)
+                setSubjectPickerVisible(false)
+              }}
+            >
+              <View style={[styles.radioButton, filterSubject === key && styles.radioButtonActive]}>
+                {filterSubject === key && <View style={styles.radioButtonInner} />}
+              </View>
+              <Text style={styles.radioButtonLabel}>{label}</Text>
+            </TouchableOpacity>
+          ))}
+          <TouchableOpacity
+            style={styles.pickerItem}
+            onPress={() => {
+              setFilterSubject(undefined)
+              setSubjectPickerVisible(false)
+            }}
+          >
+            <View style={[styles.radioButton, filterSubject === undefined && styles.radioButtonActive]}>
+              {filterSubject === undefined && <View style={styles.radioButtonInner} />}
+            </View>
+            <Text style={styles.radioButtonLabel}>全部科目</Text>
+          </TouchableOpacity>
+          <View style={styles.pickerActions}>
+            <Button onPress={() => setSubjectPickerVisible(false)}>取消</Button>
+          </View>
+        </Modal>
+      </Portal>
     </View>
   )
 }
@@ -348,9 +419,8 @@ const styles = StyleSheet.create({
   statNum: { fontSize: 22, fontWeight: '700' },
   statLabel: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
   rateText: { fontSize: 12, color: colors.textSecondary, textAlign: 'right', marginTop: 4 },
-  filterRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.lg },
-  filters: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  filterChip: { marginBottom: 4 },
+  filterRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.lg, gap: spacing.sm },
+  chip: { marginBottom: 2 },
   card: { marginBottom: spacing.md, backgroundColor: colors.surface },
   cardFlex: { flex: 1 },
   cardRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md, gap: spacing.xs },
@@ -378,4 +448,25 @@ const styles = StyleSheet.create({
     borderTopColor: '#e5e7eb',
   },
   selectedCount: { fontSize: 13, color: colors.textSecondary },
+  pickerModal: { backgroundColor: colors.surface, margin: 20, padding: 20, borderRadius: 12, maxHeight: '80%' },
+  pickerTitle: { marginBottom: spacing.lg },
+  pickerItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm, gap: spacing.sm },
+  pickerActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: spacing.md },
+  radioButton: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: colors.textSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioButtonActive: { borderColor: colors.primary },
+  radioButtonInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: colors.primary,
+  },
+  radioButtonLabel: { fontSize: 14, color: colors.textPrimary },
 })
