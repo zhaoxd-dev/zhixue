@@ -97,6 +97,8 @@ export default function HomeworkPage() {
         child_id: activeChild.id,
         status: filterStatus,
         subject: filterSubject,
+        limit: 100,
+        offset: 0,
       });
       setEntries(data);
     } catch {

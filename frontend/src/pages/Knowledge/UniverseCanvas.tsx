@@ -83,8 +83,6 @@ function getNodeType(
   currentSubject?: string,
   currentGrade?: number
 ): NodeType {
-  const isMatchingGrade = currentGrade === undefined || node.grade === currentGrade;
-  const isMatchingSubject = currentSubject === undefined || node.subject === currentSubject;
   const isCrossGrade = currentGrade !== undefined && node.grade !== currentGrade;
   const isCrossSubject = currentSubject !== undefined && node.subject !== currentSubject;
   const isParent = node.children_count > 0;
@@ -98,7 +96,7 @@ function getNodeType(
 }
 
 function getNodeStyle(
-  node: GraphNode,
+  _node: GraphNode,
   nodeType: NodeType,
   isExternal: boolean
 ): {
@@ -298,7 +296,7 @@ function forceDirectedLayout(
 
   // Force-directed simulation parameters
   const iterations = 400; // 进一步增加迭代次数
-  const k = 180;
+  // const k = 180; // 未使用，注释掉
   const c_rep = 8000; // 大幅增加斥力系数
   const c_spring = 0.12; // 降低弹簧系数
   const c_chapter = 0.05; // 降低章节内聚力

@@ -7,12 +7,17 @@
 默认创建: admin / admin123456
 """
 import sys
+import os
 import asyncio
 from pathlib import Path
 
 # 添加 backend 到路径
-backend_dir = str(Path(__file__).parent.parent / "backend")
+project_root = Path(__file__).parent.parent
+backend_dir = str(project_root / "backend")
 sys.path.insert(0, backend_dir)
+
+# 设置环境变量，指向 backend/.env
+os.environ.setdefault("ENV_FILE", str(project_root / "backend" / ".env"))
 
 from sqlalchemy import select
 from app.core.database import AsyncSessionLocal, engine, Base

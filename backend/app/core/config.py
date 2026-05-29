@@ -1,3 +1,4 @@
+import os
 from pydantic_settings import BaseSettings
 from functools import lru_cache
 
@@ -73,7 +74,7 @@ class Settings(BaseSettings):
     def QWEN_TEXT_MODEL(self) -> str:
         return "qwen-max"
 
-    model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
+    model_config = {"env_file": os.environ.get("ENV_FILE", ".env"), "env_file_encoding": "utf-8"}
 
 
 @lru_cache
